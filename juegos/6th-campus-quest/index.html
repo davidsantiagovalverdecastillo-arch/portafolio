@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Quest: New Student Welcome Tour! | 6th Grade EFL</title>
+  <style>
+    :root {
+      --sky-500: #0ea5e9;
+      --sky-600: #0284c7;
+      --sky-100: #e0f2fe;
+      --sunny-400: #facc15;
+      --sunny-500: #eab308;
+      --green-500: #22c55e;
+      --green-600: #16a34a;
+      --green-100: #dcfce7;
+      --red-500: #ef4444;
+      --red-600: #dc2626;
+      --red-100: #fee2e2;
+      --blue-100: #dbeafe;
+      --blue-700: #1d4ed8;
+      --purple-600: #7c3aed;
+      --ink: #1e293b;
+      --muted: #475569;
+      --cream: #fffdf7;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --cartoon-shadow: 0 6px 0 rgba(15, 23, 42, 0.16);
+      --font-sans: "Comic Sans MS", "Trebuchet MS", system-ui, -apple-system, sans-serif;
+      --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(250, 204, 21, 0.25), transparent 32%),
+        radial-gradient(circle at 88% 18%, rgba(34, 197, 94, 0.2), transparent 34%),
+        linear-gradient(180deg, #bae6fd 0%, #e0f2fe 45%, #fef9c3 100%);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+
+    :focus-visible {
+      outline: 3px solid #1d4ed8;
+      outline-offset: 3px;
+    }
+
+    /* Top Institutional Header */
+    .school-header {
+      background: linear-gradient(135deg, #0369a1, #0284c7);
+      color: #fff;
+      border-bottom: 5px solid var(--sunny-400);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.28);
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: clamp(1.08rem, 2.5vw, 1.48rem);
+      color: var(--sunny-400);
+      text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-title p {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: #e0f2fe;
+      font-weight: 600;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .score-pill {
+      background: #0f172a;
+      color: var(--sunny-400);
+      border: 2px solid var(--sunny-400);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    /* Accessible Switch */
+    .dua-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--ink);
+      border: 2px solid var(--sunny-400);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    input[type="checkbox"][switch] {
+      accent-color: var(--green-600);
+      margin: 0;
+      cursor: pointer;
+    }
+
+    input[type="checkbox"][switch].poly-switch {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 40px;
+      height: 22px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      position: relative;
+      transition: background 0.2s ease;
+    }
+
+    input[type="checkbox"][switch].poly-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+      transition: transform 0.2s ease;
+    }
+
+    input[type="checkbox"][switch].poly-switch:checked {
+      background: var(--green-500);
+    }
+
+    input[type="checkbox"][switch].poly-switch:checked::after {
+      transform: translateX(18px);
+    }
+
+    /* Main Container */
+    .quest-main {
+      max-width: 1100px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+
+    /* Progress Bar */
+    .progress-card {
+      background: #fff;
+      border: 3px solid var(--sky-600);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--cartoon-shadow);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green-500), var(--sunny-400));
+      transition: width 0.3s ease;
+    }
+
+    /* Tabs */
+    .tablist {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+    }
+
+    .tablist button[role="tab"] {
+      position: relative;
+      flex: none;
+      background: #fff;
+      color: var(--ink);
+      border: 2px solid var(--sky-600);
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .tablist button[aria-selected="true"] {
+      background: var(--sunny-400);
+      color: #0f172a;
+    }
+
+    .tablist button[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 4px solid var(--sky-600);
+    }
+
+    /* Cards & Buttons */
+    .mission-card {
+      background: var(--cream);
+      border: 3px solid var(--sky-600);
+      border-radius: var(--radius-lg);
+      padding: clamp(16px, 3vw, 26px);
+      box-shadow: var(--cartoon-shadow);
+    }
+
+    .mission-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px dashed #cbd5e1;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .mission-header h2 {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+      color: var(--sky-600);
+    }
+
+    .btn {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.95rem;
+      border: 2px solid rgba(15, 23, 42, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.18);
+      transition: transform 0.1s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.18);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-sky { background: var(--sky-500); color: #fff; }
+    .btn-sunny { background: var(--sunny-400); color: #0f172a; }
+    .btn-green { background: var(--green-500); color: #fff; }
+    .btn-red { background: var(--red-500); color: #fff; }
+
+    /* Highlighted Speech Stage */
+    .speech-stage {
+      background: #fff;
+      border: 3px solid var(--sky-500);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .speaker-tag {
+      display: inline-block;
+      background: var(--sky-100);
+      color: var(--sky-600);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .dialogue-text {
+      font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+      font-weight: 700;
+      margin: 6px 0 12px;
+      color: var(--ink);
+    }
+
+    /* L1-Free Green (Singular) & Blue (Plural) Highlights */
+    .hl-singular {
+      background: var(--green-100);
+      color: #166534;
+      border-bottom: 3px solid var(--green-500);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    .hl-plural {
+      background: var(--blue-100);
+      color: var(--blue-700);
+      border-bottom: 3px solid #3b82f6;
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    /* DUA Visual Support Icons */
+    .dua-icons-strip {
+      display: none;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #f0f9ff;
+      border: 2px solid var(--sky-500);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    body.dua-active .dua-icons-strip {
+      display: flex;
+    }
+
+    .dua-icon-chip {
+      background: #fff;
+      border: 2px solid #bae6fd;
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dua-question-visual {
+      display: none;
+      font-size: 2.5rem;
+      margin-bottom: 6px;
+    }
+
+    body.dua-active .dua-question-visual {
+      display: block;
+    }
+
+    /* Mission 1 Checklist */
+    .checklist-btns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .checklist-btns .btn {
+      padding: 16px;
+      font-size: 1.15rem;
+    }
+
+    /* Mission 2 Options */
+    .m2-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .m2-options .btn {
+      padding: 15px;
+      font-size: 1.05rem;
+    }
+
+    /* Mission 3 Teleprompter */
+    .roleplay-card {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      border: 3px solid var(--sunny-400);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .role-line {
+      margin: 10px 0;
+      font-size: 1.15rem;
+      line-height: 1.5;
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .feedback-box.ok {
+      background: var(--green-100);
+      border: 2px solid var(--green-600);
+      color: #14532d;
+    }
+
+    .feedback-box.err {
+      background: var(--red-100);
+      border: 2px solid var(--red-600);
+      color: #7f1d1d;
+    }
+
+    /* Always-Visible L1-Free Survival Button */
+    .survival-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 45;
+      background: linear-gradient(135deg, var(--purple-600), #4f46e5);
+      color: #fff;
+      border: 3px solid var(--sunny-400);
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.35);
+      cursor: pointer;
+    }
+
+    .survival-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+
+    /* Badges & Summary */
+    .badge-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .badge-pill {
+      background: var(--sunny-400);
+      color: #0f172a;
+      border: 2px solid var(--sky-600);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 640px) {
+      .survival-btn {
+        left: 12px;
+        right: 12px;
+        bottom: 10px;
+        text-align: center;
+      }
+      body {
+        padding-bottom: 92px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="school-header">
+    <div class="header-inner">
+      <div class="brand-title">
+        <h1>🏫 Campus Quest: New Student Welcome Tour!</h1>
+        <p>U.E. Particular "Gabriel Olmedo Arroba Espinoza" - 6th Grade EFL • Teacher: Mr. David</p>
+      </div>
+
+      <div class="header-controls">
+        <div class="score-pill" aria-live="polite">⭐ Points: <span id="hud-score">0</span></div>
+        <label class="dua-label" title="Toggle DUA / Visual Support Mode">
+          <span>🧩 DUA / Visual Support Mode</span>
+          <input id="dua-toggle" type="checkbox" switch />
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="quest-main">
+    <!-- Overall Progress Bar -->
+    <section class="progress-card" aria-label="Quest Progress">
+      <div class="progress-top">
+        <span>🚀 Campus Tour Progress</span>
+        <span id="progress-label">0 / 13 Tasks</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- Mission Tabs -->
+    <div class="tablist" role="tablist" aria-label="Campus Quest Missions">
+      <button type="button" role="tab" id="tab-m1" aria-selected="true">📋 Mission 1: Campus Audit</button>
+      <button type="button" role="tab" id="tab-m2" aria-selected="false">✌️ Mission 2: 1 Finger vs. 2 Hands!</button>
+      <button type="button" role="tab" id="tab-m3" aria-selected="false">🎤 Mission 3: Role-Play Tour</button>
+      <button type="button" role="tab" id="tab-sum" aria-selected="false">🏅 Ambassador Summary</button>
+    </div>
+
+    <!-- MISSION 1: CAMPUS CHECKLIST AUDIT -->
+    <section id="panel-m1" role="tabpanel" aria-labelledby="tab-m1">
+      <div class="mission-card">
+        <div class="mission-header">
+          <div>
+            <h2>Mission 1: Campus Checklist Audit (Listening ✓ / ✗)</h2>
+            <p style="margin:4px 0 0;color:var(--muted);">Listen to the Principal! Does our school have this place? Tap <strong>✓ YES, THERE IS/ARE</strong> or <strong>✗ NO, THERE ISN'T/AREN'T</strong>.</p>
+          </div>
+          <button type="button" id="m1-play-btn" class="btn btn-sunny">🔊 Listen to Principal</button>
+        </div>
+
+        <div class="dua-icons-strip" aria-label="Campus Visual Checklist">
+          <span class="dua-icon-chip">📚 Library ✓</span>
+          <span class="dua-icon-chip">🏊 Pool ✗</span>
+          <span class="dua-icon-chip">💻 20 Computers ✓</span>
+          <span class="dua-icon-chip">🗄️ Lockers ✗</span>
+          <span class="dua-icon-chip">🍎 Cafeteria ✓</span>
+        </div>
+
+        <div class="speech-stage">
+          <span class="speaker-tag" id="m1-progress">Item 1 of 5 • Principal Speaking</span>
+          <div id="m1-dua-emoji" class="dua-question-visual" aria-hidden="true">📚</div>
+          <p id="m1-text" class="dialogue-text">Click "Listen to Principal" to hear Item 1!</p>
+
+          <div class="checklist-btns">
+            <button type="button" id="m1-btn-yes" class="btn btn-green">✓ YES! (It's at school)</button>
+            <button type="button" id="m1-btn-no" class="btn btn-red">✗ NO! (Not at school)</button>
+          </div>
+        </div>
+
+        <div id="m1-feedback" class="feedback-box" hidden aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- MISSION 2: 1 FINGER VS. 2 HANDS! -->
+    <section id="panel-m2" role="tabpanel" aria-labelledby="tab-m2" hidden>
+      <div class="mission-card">
+        <div class="mission-header">
+          <div>
+            <h2>Mission 2: 1 Finger vs. 2 Hands! (Grammar Builder)</h2>
+            <p style="margin:4px 0 0;color:var(--muted);">👆 <strong>1 Finger = Singular</strong> (<em>There is a / There isn't a / Is there a</em>) • ✌️ <strong>2 Hands = Plural</strong> (<em>There are / There aren't any / Are there any</em>)</p>
+          </div>
+          <button type="button" id="m2-play-btn" class="btn btn-sunny">🔊 Hear Dialogue</button>
+        </div>
+
+        <div class="speech-stage">
+          <span class="speaker-tag" id="m2-progress">Dialogue 1 of 8</span>
+          <div id="m2-dua-emoji" class="dua-question-visual" aria-hidden="true">🗄️</div>
+          <p id="m2-prompt" class="dialogue-text"></p>
+          <div id="m2-options" class="m2-options"></div>
+        </div>
+
+        <div style="background:#eff6ff;border:2px solid #93c5fd;border-radius:10px;padding:10px 14px;font-size:0.9rem;">
+          💡 <strong>Tip:</strong> We use <strong>ANY</strong> with plural nouns in <em>questions</em> (<code>Are there any...?</code>) and <em>negatives</em> (<code>There aren't any...</code>)!
+        </div>
+
+        <div id="m2-feedback" class="feedback-box" hidden aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- MISSION 3: ROLE-PLAY TELEPROMPTER -->
+    <section id="panel-m3" role="tabpanel" aria-labelledby="tab-m3" hidden>
+      <div class="mission-card">
+        <div class="mission-header">
+          <div>
+            <h2>Mission 3: Role-Play Teleprompter (Speaking Practice)</h2>
+            <p style="margin:4px 0 0;color:var(--muted);">Practice in pairs! One student is the <strong>New Student</strong> and the other is the <strong>School Ambassador</strong>.</p>
+          </div>
+          <div class="score-pill" style="background:#0f172a;">⏱️ <span id="m3-timer">30s</span></div>
+        </div>
+
+        <div class="roleplay-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <span style="color:var(--sunny-400);font-weight:800;">🎙️ PAIR SPEAKING CARD</span>
+            <span id="m3-topic" style="background:rgba(255,255,255,0.14);padding:4px 10px;border-radius:999px;font-size:0.84rem;">Topic: Computer Lab</span>
+          </div>
+          <p class="role-line"><strong>🎒 New Student:</strong> <span id="m3-line-a"></span></p>
+          <p class="role-line"><strong>🌟 School Ambassador:</strong> <span id="m3-line-b"></span></p>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button type="button" id="m3-model-btn" class="btn btn-sunny">🔊 Model Audio</button>
+          <button type="button" id="m3-timer-btn" class="btn btn-sky">⏱️ Start 30s Practice</button>
+          <button type="button" id="m3-next-btn" class="btn btn-green">🎲 New Tour Card (+50 pts)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL SUMMARY -->
+    <section id="panel-sum" role="tabpanel" aria-labelledby="tab-sum" hidden>
+      <div class="mission-card" style="text-align:center;">
+        <h2 style="font-family:var(--font-sans);color:var(--sky-600);margin-top:0;">🏅 Official Campus Tour Summary</h2>
+        <p style="color:var(--muted);margin-top:0;">Show this screen to <strong>Mr. David</strong> at the end of your quest!</p>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;max-width:700px;margin:16px auto;">
+          <div class="score-pill" style="padding:12px;">Total Points: <span id="sum-score">0</span></div>
+          <div class="score-pill" style="padding:12px;">Mission 1: <span id="sum-m1">0 / 5</span></div>
+          <div class="score-pill" style="padding:12px;">Mission 2: <span id="sum-m2">0 / 8</span></div>
+          <div class="score-pill" style="padding:12px;">Role-Plays: <span id="sum-m3">0</span></div>
+        </div>
+
+        <div class="badge-grid" id="sum-badges">
+          <span class="badge-pill">🎒 Welcome Tour Explorer</span>
+        </div>
+
+        <button type="button" id="btn-restart" class="btn btn-sky" style="margin-top:10px;">🔄 Play Again</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Always-Visible L1-Free Survival Button -->
+  <button type="button" id="btn-survival" class="survival-btn">
+    🙋 I didn't understand, sorry!
+  </button>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const state = {
+        score: 0,
+        lastAudio: 'Welcome to Campus Quest: New Student Welcome Tour!',
+        duaMode: false,
+        activeTab: 'm1',
+        // Mission 1
+        m1Index: 0,
+        m1Correct: 0,
+        m1Done: new Set(),
+        // Mission 2
+        m2Index: 0,
+        m2Correct: 0,
+        m2Done: new Set(),
+        // Mission 3
+        m3Index: 0,
+        m3Practiced: 0,
+        m3TimerId: null,
+        m3Sec: 30
+      };
+
+      // Switch polyfill detection
+      const duaToggle = document.getElementById('dua-toggle');
+      if (!('switch' in HTMLInputElement.prototype)) {
+        duaToggle.classList.add('poly-switch');
+        duaToggle.setAttribute('role', 'switch');
+        duaToggle.setAttribute('aria-checked', 'false');
+      }
+
+      // Web Speech API
+      let voices = [];
+      function loadVoices() {
+        if (!('speechSynthesis' in window)) return;
+        voices = window.speechSynthesis.getVoices().filter(v => v.lang.startsWith('en'));
+      }
+      if ('speechSynthesis' in window) {
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+
+      function speak(text, rate = 0.95) {
+        state.lastAudio = text;
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = rate;
+        const enUS = voices.filter(v => v.lang === 'en-US' || v.lang === 'en_US');
+        if (enUS.length) u.voice = enUS[0];
+        window.speechSynthesis.speak(u);
+      }
+
+      function updateHUD() {
+        document.getElementById('hud-score').textContent = state.score;
+        const totalDone = state.m1Done.size + state.m2Done.size;
+        document.getElementById('progress-label').textContent = `${totalDone} / 13 Tasks`;
+        document.getElementById('progress-fill').style.width = `${Math.round((totalDone / 13) * 100)}%`;
+
+        document.getElementById('sum-score').textContent = state.score;
+        document.getElementById('sum-m1').textContent = `${state.m1Correct} / 5`;
+        document.getElementById('sum-m2').textContent = `${state.m2Correct} / 8`;
+        document.getElementById('sum-m3').textContent = state.m3Practiced;
+
+        const badges = ['🎒 Welcome Tour Explorer'];
+        if (state.m1Correct >= 4) badges.push('📋 Campus Auditor');
+        if (state.m2Correct >= 6) badges.push('✌️ Grammar Star');
+        if (state.m1Correct + state.m2Correct >= 10) badges.push('🏅 Junior Campus Ambassador');
+        document.getElementById('sum-badges').innerHTML = badges.map(b => `<span class="badge-pill">${b}</span>`).join('');
+      }
+
+      // Tabs
+      const tabs = [
+        { btn: document.getElementById('tab-m1'), panel: document.getElementById('panel-m1'), key: 'm1' },
+        { btn: document.getElementById('tab-m2'), panel: document.getElementById('panel-m2'), key: 'm2' },
+        { btn: document.getElementById('tab-m3'), panel: document.getElementById('panel-m3'), key: 'm3' },
+        { btn: document.getElementById('tab-sum'), panel: document.getElementById('panel-sum'), key: 'sum' }
+      ];
+      function selectTab(key) {
+        state.activeTab = key;
+        tabs.forEach(t => {
+          const active = t.key === key;
+          t.btn.setAttribute('aria-selected', String(active));
+          t.panel.hidden = !active;
+        });
+      }
+      tabs.forEach((t, i) => {
+        t.btn.addEventListener('click', () => selectTab(t.key));
+        t.btn.addEventListener('keydown', e => {
+          if (e.key === 'ArrowRight') { const n = tabs[(i + 1) % tabs.length]; n.btn.focus(); selectTab(n.key); }
+          if (e.key === 'ArrowLeft') { const p = tabs[(i - 1 + tabs.length) % tabs.length]; p.btn.focus(); selectTab(p.key); }
+        });
+      });
+
+      // DUA Mode Toggle
+      duaToggle.addEventListener('change', () => {
+        state.duaMode = duaToggle.checked;
+        if (!('switch' in HTMLInputElement.prototype)) {
+          duaToggle.setAttribute('aria-checked', String(state.duaMode));
+        }
+        document.body.classList.toggle('dua-active', state.duaMode);
+        renderM2();
+      });
+
+      // Survival Button: Slow 0.7x Audio + Green (Singular) / Blue (Plural) Highlights
+      function highlightKeywords(text) {
+        return text
+          .replace(/(There is a|There isn't a|Is there a|a big library|a swimming pool|a cafeteria|a projector|a whiteboard|a soccer field)/gi, '<span class="hl-singular">$1</span>')
+          .replace(/(There are|There aren't any|Are there any|twenty computers|hallway lockers|lockers|25 desks)/gi, '<span class="hl-plural">$1</span>');
+      }
+
+      document.getElementById('btn-survival').addEventListener('click', () => {
+        speak(state.lastAudio, 0.7);
+        if (state.activeTab === 'm1') {
+          document.getElementById('m1-text').innerHTML = highlightKeywords(m1Items[state.m1Index].audio);
+        } else if (state.activeTab === 'm2') {
+          document.getElementById('m2-prompt').innerHTML = highlightKeywords(m2Items[state.m2Index].prompt);
+        }
+      });
+
+      // ==========================================
+      // MISSION 1: CAMPUS CHECKLIST AUDIT
+      // ==========================================
+      const m1Items = [
+        { emoji: '📚', audio: 'Welcome to our school! There is a big library with colorful books.', hasIt: true, note: 'Yes! There IS a library (singular).' },
+        { emoji: '🏊', audio: "Sorry! There isn't a swimming pool at our school.", hasIt: false, note: "No! There ISN'T a swimming pool (singular negative)." },
+        { emoji: '💻', audio: 'Look! There are twenty computers in the computer lab.', hasIt: true, note: 'Yes! There ARE twenty computers (plural).' },
+        { emoji: '🗄️', audio: "In the hallways, there aren't any lockers.", hasIt: false, note: "No! There AREN'T any lockers (plural negative)." },
+        { emoji: '🍎', audio: 'And there is a cafeteria next to the playground!', hasIt: true, note: 'Yes! There IS a cafeteria (singular).' }
+      ];
+
+      function renderM1() {
+        const item = m1Items[state.m1Index];
+        document.getElementById('m1-progress').textContent = `Item ${state.m1Index + 1} of 5 • Principal Speaking`;
+        document.getElementById('m1-dua-emoji').textContent = `${item.emoji}`;
+        document.getElementById('m1-text').textContent = item.audio;
+        document.getElementById('m1-feedback').hidden = true;
+        document.getElementById('m1-btn-yes').disabled = false;
+        document.getElementById('m1-btn-no').disabled = false;
+      }
+
+      function judgeM1(pickedYes) {
+        const item = m1Items[state.m1Index];
+        document.getElementById('m1-btn-yes').disabled = true;
+        document.getElementById('m1-btn-no').disabled = true;
+        const fb = document.getElementById('m1-feedback');
+        fb.hidden = false;
+
+        if (pickedYes === item.hasIt) {
+          if (!state.m1Done.has(state.m1Index)) {
+            state.m1Correct += 1;
+            state.score += 100;
+          }
+          fb.className = 'feedback-box ok';
+          fb.innerHTML = `<span>✅ Great listening (+100)! ${item.note}</span>`;
+        } else {
+          fb.className = 'feedback-box err';
+          fb.innerHTML = `<span>❌ Listen carefully! ${item.note}</span>`;
+        }
+        state.m1Done.add(state.m1Index);
+        updateHUD();
+
+        const isLast = state.m1Index >= m1Items.length - 1;
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'btn btn-sunny';
+        nextBtn.textContent = isLast ? '✌️ Go to Mission 2' : 'Next Item ➡️';
+        nextBtn.addEventListener('click', () => {
+          if (isLast) {
+            selectTab('m2');
+            speak(m2Items[state.m2Index].speech);
+          } else {
+            state.m1Index += 1;
+            renderM1();
+            speak(m1Items[state.m1Index].audio);
+          }
+        });
+        fb.appendChild(nextBtn);
+      }
+
+      document.getElementById('m1-play-btn').addEventListener('click', () => speak(m1Items[state.m1Index].audio));
+      document.getElementById('m1-btn-yes').addEventListener('click', () => judgeM1(true));
+      document.getElementById('m1-btn-no').addEventListener('click', () => judgeM1(false));
+      renderM1();
+
+      // ==========================================
+      // MISSION 2: 1 FINGER VS. 2 HANDS!
+      // ==========================================
+      const m2Items = [
+        { emoji: '🗄️', prompt: 'New Student: "____ any lockers in the hallway?"', speech: 'Are there any lockers in the hallway?', options: ['Are there', 'Is there', 'There is'], correct: 'Are there', explain: 'Plural question with ANY -> "Are there any lockers?"' },
+        { emoji: '🗄️', prompt: 'Ambassador: "No, ____ any lockers."', speech: "No, there aren't any lockers.", options: ["there aren't", "there isn't", 'there are'], correct: "there aren't", explain: "Plural negative with ANY -> \"there aren't any lockers.\"" },
+        { emoji: '📽️', prompt: 'Ambassador: "Look! ____ a projector in our classroom."', speech: 'Look! There is a projector in our classroom.', options: ['There is', 'There are', 'Is there'], correct: 'There is', explain: '1 Finger (Singular) -> "There is a projector."' },
+        { emoji: '💻', prompt: 'Ambassador: "____ twenty computers in the computer lab!"', speech: 'There are twenty computers in the computer lab!', options: ['There are', 'There is', "There isn't"], correct: 'There are', explain: '2 Hands (Plural) -> "There are twenty computers."' },
+        { emoji: '🏊', prompt: 'New Student: "____ a swimming pool?"', speech: 'Is there a swimming pool?', options: ['Is there', 'Are there', 'There are'], correct: 'Is there', explain: '1 Finger (Singular Question) -> "Is there a swimming pool?"' },
+        { emoji: '🏊', prompt: 'Ambassador: "No, ____ a swimming pool."', speech: "No, there isn't a swimming pool.", options: ["there isn't", "there aren't", 'there is'], correct: "there isn't", explain: "1 Finger (Singular Negative) -> \"there isn't a swimming pool.\"" },
+        { emoji: '🪑', prompt: 'Ambassador: "____ 25 desks and a whiteboard here."', speech: 'There are 25 desks and a whiteboard here.', options: ['There are', 'There is', 'Are there'], correct: 'There are', explain: '2 Hands (Plural: 25 desks) -> "There are 25 desks."' },
+        { emoji: '⚽', prompt: 'New Student: "____ a soccer field outside?"', speech: 'Is there a soccer field outside?', options: ['Is there', 'Are there', "There aren't"], correct: 'Is there', explain: '1 Finger (Singular Question) -> "Is there a soccer field?"' }
+      ];
+
+      function renderM2() {
+        const item = m2Items[state.m2Index];
+        document.getElementById('m2-progress').textContent = `Dialogue ${state.m2Index + 1} of 8`;
+        document.getElementById('m2-dua-emoji').textContent = item.emoji;
+        document.getElementById('m2-prompt').textContent = item.prompt;
+        document.getElementById('m2-feedback').hidden = true;
+
+        const optsBox = document.getElementById('m2-options');
+        optsBox.innerHTML = '';
+
+        // In DUA Mode, reduce to 2 large green/red options!
+        const list = state.duaMode ? item.options.slice(0, 2) : item.options;
+        list.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = state.duaMode ? (idx === 0 ? 'btn btn-green' : 'btn btn-red') : 'btn btn-sky';
+          btn.textContent = opt;
+          btn.addEventListener('click', () => judgeM2(opt));
+          optsBox.appendChild(btn);
+        });
+      }
+
+      function judgeM2(picked) {
+        const item = m2Items[state.m2Index];
+        Array.from(document.getElementById('m2-options').children).forEach(b => b.disabled = true);
+        const fb = document.getElementById('m2-feedback');
+        fb.hidden = false;
+
+        if (picked === item.correct) {
+          if (!state.m2Done.has(state.m2Index)) {
+            state.m2Correct += 1;
+            state.score += 100;
+          }
+          speak(item.speech);
+          fb.className = 'feedback-box ok';
+          fb.innerHTML = `<span>🌟 Awesome (+100)! ${item.explain}</span>`;
+        } else {
+          fb.className = 'feedback-box err';
+          fb.innerHTML = `<span>❌ Not quite! ${item.explain}</span>`;
+        }
+        state.m2Done.add(state.m2Index);
+        updateHUD();
+
+        const isLast = state.m2Index >= m2Items.length - 1;
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'btn btn-sunny';
+        nextBtn.textContent = isLast ? '🎤 Go to Mission 3' : 'Next Dialogue ➡️';
+        nextBtn.addEventListener('click', () => {
+          if (isLast) {
+            selectTab('m3');
+          } else {
+            state.m2Index += 1;
+            renderM2();
+            speak(m2Items[state.m2Index].speech);
+          }
+        });
+        fb.appendChild(nextBtn);
+      }
+
+      document.getElementById('m2-play-btn').addEventListener('click', () => speak(m2Items[state.m2Index].speech));
+      renderM2();
+
+      // ==========================================
+      // MISSION 3: ROLE-PLAY TELEPROMPTER
+      // ==========================================
+      const m3Cards = [
+        { topic: 'Computer Lab 💻', a: 'Is there a computer lab in our school?', b: 'Yes! There are twenty computers and a projector in the lab.' },
+        { topic: 'Library & Lockers 📚', a: 'Are there any lockers in the hallway?', b: "No, there aren't any lockers, but there is a great library!" },
+        { topic: 'Cafeteria & Pool 🍎', a: 'Is there a swimming pool?', b: "No, there isn't a swimming pool, but there is a big cafeteria and a soccer field!" },
+        { topic: 'Classroom Tour 🏫', a: 'Are there many desks in your classroom?', b: 'Yes, there are 25 desks and there is a clean whiteboard!' }
+      ];
+
+      function renderM3() {
+        const card = m3Cards[state.m3Index];
+        document.getElementById('m3-topic').textContent = `Topic: ${card.topic}`;
+        document.getElementById('m3-line-a').textContent = card.a;
+        document.getElementById('m3-line-b').textContent = card.b;
+      }
+
+      document.getElementById('m3-model-btn').addEventListener('click', () => {
+        const card = m3Cards[state.m3Index];
+        speak(`${card.a} ${card.b}`);
+      });
+
+      document.getElementById('m3-timer-btn').addEventListener('click', () => {
+        clearInterval(state.m3TimerId);
+        state.m3Sec = 30;
+        document.getElementById('m3-timer').textContent = '30s';
+        state.m3TimerId = setInterval(() => {
+          state.m3Sec -= 1;
+          document.getElementById('m3-timer').textContent = `${state.m3Sec}s`;
+          if (state.m3Sec <= 0) clearInterval(state.m3TimerId);
+        }, 1000);
+      });
+
+      document.getElementById('m3-next-btn').addEventListener('click', () => {
+        state.m3Index = (state.m3Index + 1) % m3Cards.length;
+        state.m3Practiced += 1;
+        state.score += 50;
+        updateHUD();
+        renderM3();
+      });
+
+      document.getElementById('btn-restart').addEventListener('click', () => {
+        state.score = 0;
+        state.m1Index = 0; state.m1Correct = 0; state.m1Done.clear();
+        state.m2Index = 0; state.m2Correct = 0; state.m2Done.clear();
+        state.m3Practiced = 0;
+        renderM1();
+        renderM2();
+        renderM3();
+        updateHUD();
+        selectTab('m1');
+      });
+
+      renderM3();
+      updateHUD();
+    })();
+  </script>
+</body>
+</html>
