@@ -1,0 +1,27 @@
+CÓMO AGREGAR TUS INFOGRAFÍAS Y RECURSOS AL PORTAFOLIO
+=====================================================
+
+1. Guarda tus archivos en esta carpeta (`infografias/`):
+   - Formatos recomendados: `.png`, `.jpg`, `.webp` o `.pdf`.
+   - Usa nombres cortos y sin espacios ni tildes, por ejemplo:
+     - `guia-ia-docentes.png`
+     - `estrategias-dua-ingles.pdf`
+     - `gamificacion-egb.jpg`
+
+2. Abre el archivo `index.html` (en la carpeta principal) con el Bloc de notas o VS Code
+   y busca la sección `const INFOGRAFIAS = [`.
+
+3. Reemplaza el campo `archivo: ""` de cualquiera de las tarjetas listas, o agrega una nueva
+   entrada siguiendo este ejemplo:
+
+   {
+     titulo: "Guía Práctica de IA Generativa para Docentes",
+     categoria: "IA Educativa",
+     formato: "PDF", // o "PNG" / "JPG"
+     descripcion: "Resumen visual con prompts y herramientas de IAG para planificar clases y evaluar.",
+     archivo: "./infografias/guia-ia-docentes.pdf",
+     estado: "Disponible"
+   },
+
+¡Listo! Al recargar `index.html` en tu navegador, la tarjeta mostrará automáticamente la vista previa
+y el botón para ver o descargar tu infografía.
