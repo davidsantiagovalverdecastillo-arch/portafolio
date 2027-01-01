@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>History Channel Live: Time-Machine Press Conference! | 10.º EGB</title>
+  <style>
+    :root {
+      --navy-950: #060e1a;
+      --navy-900: #0a1628;
+      --navy-800: #10223d;
+      --navy-700: #173056;
+      --navy-600: #224475;
+      --gold-300: #f9e28c;
+      --gold-400: #f3d06b;
+      --gold-500: #d4af37;
+      --gold-600: #b0891e;
+      --crimson-500: #dc2626;
+      --crimson-600: #b91c1c;
+      --emerald-500: #10b981;
+      --emerald-700: #047857;
+      --sky-400: #38bdf8;
+      --sky-600: #0284c7;
+      --teal-500: #14b8a6;
+      --parchment: #fbf8ef;
+      --parchment-2: #f2ebd9;
+      --ink: #131c2e;
+      --muted: #526079;
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --shadow-studio: 0 18px 40px rgba(4, 10, 22, 0.45);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --focus-ring: #f3d06b;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: #f4f6fb;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.12), transparent 38%),
+        linear-gradient(160deg, var(--navy-950) 0%, var(--navy-900) 45%, var(--navy-800) 100%);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 24px;
+    }
+
+    body.board-mode-active {
+      padding-bottom: 138px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    /* Andean Chakana / Stepped Fret Decorative Strip */
+    .andean-border {
+      height: 10px;
+      width: 100%;
+      background-color: var(--navy-950);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10' viewBox='0 0 40 10'%3E%3Cpath d='M0 8h6V4h4V1h8v3h4v4h6V4h4V1h8v9H0z' fill='%23d4af37' fill-opacity='0.85'/%3E%3Crect x='13' y='4' width='4' height='4' fill='%23dc2626'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-size: 40px 10px;
+    }
+
+    /* Top Broadcast Header */
+    .studio-header {
+      background: rgba(6, 14, 26, 0.92);
+      border-bottom: 2px solid var(--border-gold);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(8px);
+    }
+
+    .studio-header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--crimson-600);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      box-shadow: 0 0 14px rgba(220, 38, 38, 0.65);
+      flex-shrink: 0;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+      animation: pulse-dot 1.2s infinite ease-in-out;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+
+    .brand-titles h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1rem, 2.2vw, 1.32rem);
+      color: var(--gold-300);
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-titles p {
+      margin: 2px 0 0;
+      font-size: 0.76rem;
+      color: #cbd5e1;
+    }
+
+    .studio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hud-chip {
+      background: var(--navy-800);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-sm);
+      padding: 6px 11px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-300);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-chip span.val {
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Accessible Switch Control (Modern Web Guidance) */
+    .dua-switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(23, 48, 86, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-300);
+      user-select: none;
+    }
+
+    input[type="checkbox"][switch] {
+      accent-color: var(--gold-500);
+      margin: 0;
+      cursor: pointer;
+      inline-size: 2.3rem;
+      block-size: 1.25rem;
+    }
+
+    /* Progressive visual enhancement for browsers without native [switch] */
+    input[type="checkbox"][switch].poly-switch {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 40px;
+      height: 22px;
+      border-radius: 999px;
+      background: #334155;
+      border: 1px solid rgba(255,255,255,0.25);
+      position: relative;
+      transition: background 0.2s ease;
+    }
+
+    input[type="checkbox"][switch].poly-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s ease;
+    }
+
+    input[type="checkbox"][switch].poly-switch:checked {
+      background: var(--gold-500);
+    }
+
+    input[type="checkbox"][switch].poly-switch:checked::after {
+      transform: translateX(18px);
+      background: var(--navy-950);
+    }
+
+    input[type="checkbox"][switch]:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 4px;
+    }
+
+    /* Breaking News Ticker */
+    .ticker-bar {
+      background: linear-gradient(90deg, var(--gold-600), var(--gold-500), var(--gold-600));
+      color: var(--navy-950);
+      font-weight: 800;
+      font-size: 0.82rem;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+    }
+
+    .ticker-tag {
+      background: var(--navy-950);
+      color: var(--gold-300);
+      padding: 6px 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    .ticker-track {
+      display: flex;
+      white-space: nowrap;
+      gap: 48px;
+      padding: 6px 16px;
+      animation: ticker-scroll 34s linear infinite;
+    }
+
+    .ticker-bar:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Main Container */
+    .studio-main {
+      max-width: 1160px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+
+    /* Voice & Survival Toolbar */
+    .broadcast-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(16, 34, 61, 0.9);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .voice-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, filter 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+      color: var(--navy-950);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .btn-navy {
+      background: var(--navy-700);
+      color: #fff;
+      border: 1px solid var(--border-gold);
+    }
+
+    .btn-navy:hover:not(:disabled) {
+      background: var(--navy-600);
+    }
+
+    .btn-survival {
+      background: linear-gradient(135deg, #0ea5e9, #0369a1);
+      color: #fff;
+      border: 2px solid #7dd3fc;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+    }
+
+    .btn-survival:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .btn-correct {
+      background: linear-gradient(135deg, #10b981, #047857);
+      color: #fff;
+    }
+
+    .btn-trap {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff;
+    }
+
+    .speed-select {
+      background: var(--navy-900);
+      color: #fff;
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    /* Round Tabs (Modern Web Guidance Tabs Pattern) */
+    .tabs-wrapper {
+      margin-bottom: 18px;
+    }
+
+    .tablist {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      border-bottom: 2px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .tablist button[role="tab"],
+    .tablist button {
+      position: relative;
+      flex: none;
+      background: rgba(16, 34, 61, 0.75);
+      color: #cbd5e1;
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-bottom: none;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tablist button[aria-selected="true"] {
+      background: var(--navy-700);
+      color: var(--gold-300);
+    }
+
+    .tablist button[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--gold-400);
+    }
+
+    /* Panel Card */
+    .panel-card {
+      background: var(--parchment);
+      color: var(--ink);
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--gold-500);
+      box-shadow: var(--shadow-studio);
+      padding: clamp(16px, 3vw, 28px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--navy-800), var(--gold-500), var(--crimson-600), var(--gold-500), var(--navy-800));
+    }
+
+    .round-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid rgba(10, 22, 40, 0.12);
+    }
+
+    .round-header h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+      color: var(--navy-900);
+    }
+
+    .round-subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Timer Bar */
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--navy-900);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--gold-500);
+      min-width: 190px;
+    }
+
+    .timer-seconds {
+      font-size: 1.35rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold-300);
+      min-width: 42px;
+      text-align: right;
+    }
+
+    .timer-seconds.urgent {
+      color: #f87171;
+      animation: pulse-dot 0.7s infinite;
+    }
+
+    .timer-track {
+      flex: 1;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--emerald-500), var(--gold-400));
+      transition: width 0.25s linear;
+    }
+
+    /* Broadcast Stage Box */
+    .stage-box {
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-800));
+      color: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      border: 1px solid var(--border-gold);
+      margin-bottom: 18px;
+    }
+
+    .speaker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid var(--gold-500);
+      color: var(--gold-300);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .quote-display {
+      font-family: var(--font-serif);
+      font-size: clamp(1.2rem, 2.6vw, 1.6rem);
+      line-height: 1.45;
+      margin: 6px 0 14px;
+      color: #fff;
+    }
+
+    .cue-did {
+      background: rgba(56, 189, 248, 0.22);
+      border-bottom: 2px solid var(--sky-400);
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+
+    .cue-be {
+      background: rgba(20, 184, 166, 0.25);
+      border-bottom: 2px solid var(--teal-500);
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+
+    .cue-past {
+      background: rgba(212, 175, 55, 0.25);
+      border-bottom: 2px solid var(--gold-400);
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .decision-grid .btn {
+      padding: 15px 18px;
+      font-size: 1.05rem;
+    }
+
+    .correction-box {
+      margin-top: 16px;
+      padding: 16px;
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      border-radius: var(--radius-md);
+      color: var(--ink);
+    }
+
+    .correction-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .feedback-banner {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .feedback-banner.ok {
+      background: #ecfdf5;
+      border: 2px solid var(--emerald-500);
+      color: #065f46;
+    }
+
+    .feedback-banner.err {
+      background: #fef2f2;
+      border: 2px solid var(--crimson-500);
+      color: #991b1b;
+    }
+
+    /* Round 2: Role-Play */
+    .guest-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .guest-card {
+      background: #fff;
+      border: 2px solid rgba(10, 22, 40, 0.16);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+      font-family: inherit;
+    }
+
+    .guest-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-500);
+    }
+
+    .guest-card[aria-pressed="true"] {
+      border-color: var(--navy-800);
+      background: linear-gradient(180deg, #fffdf5, #fef6da);
+      box-shadow: 0 6px 18px rgba(10, 22, 40, 0.14);
+    }
+
+    .guest-emoji {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .guest-name {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--navy-900);
+      display: block;
+    }
+
+    .guest-era {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .builder-slots {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px dashed rgba(212, 175, 55, 0.6);
+      border-radius: var(--radius-md);
+      min-height: 58px;
+      margin: 12px 0;
+    }
+
+    .word-chip {
+      background: var(--gold-400);
+      color: var(--navy-950);
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .bank-chip {
+      background: var(--navy-700);
+      color: #fff;
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .bank-chip:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .answer-choices {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .choice-btn {
+      text-align: left;
+      background: #fff;
+      color: var(--ink);
+      border: 2px solid rgba(10, 22, 40, 0.18);
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--navy-700);
+      background: #f8fafc;
+    }
+
+    /* Visual DUA Cards (Round 2 simplified view) */
+    .dua-visual-cards {
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+      padding: 14px;
+      background: #eef6ff;
+      border: 2px solid var(--sky-600);
+      border-radius: var(--radius-md);
+    }
+
+    body.board-mode-active .dua-visual-cards {
+      display: grid;
+    }
+
+    .visual-story-card {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Round 3: Flash-Echo */
+    .flash-deck {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .verb-flash-card {
+      background: linear-gradient(165deg, var(--navy-900), var(--navy-800));
+      color: #fff;
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.15s ease;
+    }
+
+    .verb-flash-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-400);
+    }
+
+    .verb-pair {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold-300);
+      margin: 4px 0;
+    }
+
+    .phonetic-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-top: 4px;
+    }
+
+    .silent-alert {
+      display: inline-block;
+      background: var(--crimson-600);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    .chronicle-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Native <dialog> Modal (Modern Web Guidance) */
+    dialog {
+      max-width: min(760px, calc(100vw - 24px));
+      border: 2px solid var(--gold-500);
+      border-radius: var(--radius-lg);
+      background: var(--parchment);
+      color: var(--ink);
+      padding: 0;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    dialog[open] {
+      display: block;
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgba(6, 14, 26, 0.78);
+      backdrop-filter: blur(3px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dialog-inner {
+      padding: 22px;
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid rgba(10, 22, 40, 0.12);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .dialog-header h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--navy-900);
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+      border: 1px solid rgba(10, 22, 40, 0.18);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .matrix-table th {
+      background: var(--navy-900);
+      color: var(--gold-300);
+    }
+
+    .tag-base {
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .tag-past {
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .tag-be {
+      background: #ccfbf1;
+      color: #115e59;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    /* Sticky DUA / NEE Board Plan Reference Bar */
+    .board-plan-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 35;
+      background: rgba(6, 14, 26, 0.97);
+      border-top: 3px solid var(--gold-500);
+      padding: 10px 16px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .board-plan-dock[hidden] {
+      display: none;
+    }
+
+    .board-plan-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .board-plan-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-300);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .board-plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+    }
+
+    .bp-chip {
+      background: var(--navy-800);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      color: #fff;
+    }
+
+    .bp-base {
+      color: #7dd3fc;
+      font-weight: 800;
+    }
+
+    .bp-past {
+      color: var(--gold-300);
+      font-weight: 800;
+    }
+
+    .bp-silent {
+      background: var(--crimson-600);
+      color: #fff;
+      font-size: 0.68rem;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+
+    /* Press Pass Summary */
+    .press-pass {
+      background: linear-gradient(135deg, #fffdf6, #f7ecd0);
+      border: 3px double var(--gold-600);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .earned-badge {
+      background: var(--navy-900);
+      color: var(--gold-300);
+      border: 1px solid var(--gold-500);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .studio-header-inner {
+        padding: 10px 12px;
+      }
+      .timer-box {
+        width: 100%;
+      }
+      .broadcast-toolbar {
+        padding: 10px 12px;
+      }
+      body.board-mode-active {
+        padding-bottom: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="andean-border" aria-hidden="true"></div>
+
+  <header class="studio-header">
+    <div class="studio-header-inner">
+      <div class="brand-cluster">
+        <span class="live-pill"><span class="live-dot" aria-hidden="true"></span> LIVE</span>
+        <div class="brand-titles">
+          <h1>History Channel Live: Time-Machine Press Conference!</h1>
+          <p>U.E.P. "Gabriel Olmedo Arroba Espinoza" • 10.º Grado EGB • Docente: Mr. David</p>
+        </div>
+      </div>
+
+      <div class="studio-controls">
+        <div class="hud-chip" aria-live="polite">
+          🏆 Score: <span id="hud-score" class="val">0</span>
+        </div>
+        <div class="hud-chip" aria-live="polite">
+          🔥 Streak: <span id="hud-streak" class="val">0</span>
+        </div>
+        <label class="dua-switch-label" title="Toggle DUA / NEE Board Plan Reference Mode">
+          <span>🧩 Board Plan (DUA/NEE)</span>
+          <input id="dua-toggle" type="checkbox" switch />
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <div class="ticker-bar" aria-label="Breaking Historical News Ticker">
+    <span class="ticker-tag">Breaking Past News</span>
+    <div class="ticker-track">
+      <span>🏛️ INCAS BUILT STONE TEMPLES ACROSS THE ANDES •</span>
+      <span>💎 GENERAL RUMIÑAHUI HID THE IMPERIAL GOLD •</span>
+      <span>🗽 SIMÓN BOLÍVAR LED FIVE NATIONS TO FREEDOM •</span>
+      <span>⚠️ GRAMMAR ALERT: DID / DIDN'T + BASE VERB (NOT PAST!) •</span>
+      <span>🔇 SILENT LETTERS: "U" IN BUILT • "GH" IN FOUGHT •</span>
+      <span>🏛️ INCAS BUILT STONE TEMPLES ACROSS THE ANDES •</span>
+      <span>💎 GENERAL RUMIÑAHUI HID THE IMPERIAL GOLD •</span>
+      <span>🗽 SIMÓN BOLÍVAR LED FIVE NATIONS TO FREEDOM •</span>
+    </div>
+  </div>
+
+  <main class="studio-main">
+    <!-- Voice & L1-Free Survival Toolbar -->
+    <section class="broadcast-toolbar" aria-label="Studio Audio and Survival Controls">
+      <div class="voice-controls">
+        <button type="button" id="btn-replay-audio" class="btn btn-navy">
+          🔊 Replay Audio
+        </button>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.85rem;font-weight:700;">
+          🎚️ Voice Speed:
+          <select id="voice-speed" class="speed-select">
+            <option value="0.95" selected>Normal (0.95x)</option>
+            <option value="0.75">Slow &amp; Clear (0.75x)</option>
+          </select>
+        </label>
+        <span id="speech-status" style="font-size:0.8rem;color:#cbd5e1;">🎙️ Web Speech en-US ready</span>
+      </div>
+
+      <button type="button" id="btn-survival" class="btn btn-survival">
+        🎙️ That's a great question! (+10s &amp; Help Matrix)
+      </button>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs-wrapper">
+      <div class="tablist" role="tablist" aria-label="Game Rounds">
+        <button type="button" role="tab" id="tab-r1" aria-selected="true">
+          🚨 Round 1: Grammar Trap Detector
+        </button>
+        <button type="button" role="tab" id="tab-r2" aria-selected="false">
+          🎤 Round 2: Live Press Conference
+        </button>
+        <button type="button" role="tab" id="tab-r3" aria-selected="false">
+          ⚡ Round 3: Irregular Verb Flash-Echo
+        </button>
+        <button type="button" role="tab" id="tab-summary" aria-selected="false">
+          🪪 Broadcast Press Pass
+        </button>
+      </div>
+
+      <!-- ROUND 1 PANEL -->
+      <section id="panel-r1" role="tabpanel" aria-labelledby="tab-r1">
+        <div class="panel-card">
+          <div class="round-header">
+            <div>
+              <h2>Round 1: Time-Machine Grammar Trap Detector</h2>
+              <p class="round-subtitle">Listen &amp; read each broadcast line (12s). Spot if it's <strong>✅ CORRECT</strong> or a <strong>🚨 GRAMMAR TRAP!</strong> Fix traps for <strong>DOUBLE POINTS (+200)</strong>.</p>
+            </div>
+            <div class="timer-box">
+              <span>⏱️ Time:</span>
+              <span id="r1-timer-text" class="timer-seconds">12s</span>
+              <div class="timer-track" aria-hidden="true">
+                <div id="r1-timer-fill" class="timer-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <span class="speaker-badge" id="r1-progress">Question 1 of 8</span>
+              <button type="button" id="r1-speak-btn" class="btn btn-gold" style="padding:6px 12px;font-size:0.82rem;">
+                🔊 Listen Again
+              </button>
+            </div>
+            <p class="quote-display" id="r1-sentence">Press "Start Broadcast" to hear the first historical question!</p>
+
+            <div class="decision-grid" id="r1-decision-btns">
+              <button type="button" id="r1-btn-start" class="btn btn-gold" style="grid-column:1 / -1;">
+                📡 Start Round 1 Broadcast (Audio + Timer)
+              </button>
+              <button type="button" id="r1-btn-correct" class="btn btn-correct" hidden>
+                ✅ CORRECT GRAMMAR
+              </button>
+              <button type="button" id="r1-btn-trap" class="btn btn-trap" hidden>
+                🚨 GRAMMAR TRAP!
+              </button>
+            </div>
+          </div>
+
+          <div id="r1-correction-box" class="correction-box" hidden>
+            <strong>🛠️ Double-Points Fix!</strong> What is the correct form to fix this trap?
+            <div id="r1-correction-options" class="correction-options"></div>
+          </div>
+
+          <div id="r1-feedback" class="feedback-banner" hidden aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ROUND 2 PANEL -->
+      <section id="panel-r2" role="tabpanel" aria-labelledby="tab-r2" hidden>
+        <div class="panel-card">
+          <div class="round-header">
+            <div>
+              <h2>Round 2: Live Press Conference Role-Play</h2>
+              <p class="round-subtitle">Choose a historical guest, build 3 journalist questions (<em>Why did...? What did...? Were...?</em>), and select their historical answer using connectors.</p>
+            </div>
+            <div class="hud-chip" style="background:var(--navy-900);">
+              🎙️ Interviews Done: <span id="r2-done-count" class="val">0 / 3</span>
+            </div>
+          </div>
+
+          <div class="guest-selector" role="group" aria-label="Select Historical Guest">
+            <button type="button" class="guest-card" data-guest="inca" aria-pressed="true">
+              <span class="guest-emoji">🏛️</span>
+              <span class="guest-name">An Inca Architect</span>
+              <span class="guest-era">Tawantinsuyu Empire • Built &amp; Chose</span>
+            </button>
+            <button type="button" class="guest-card" data-guest="ruminahui" aria-pressed="false">
+              <span class="guest-emoji">💎</span>
+              <span class="guest-name">General Rumiñahui</span>
+              <span class="guest-era">Quito Resistance • Hid &amp; Fought</span>
+            </button>
+            <button type="button" class="guest-card" data-guest="bolivar" aria-pressed="false">
+              <span class="guest-emoji">🗽</span>
+              <span class="guest-name">Simón Bolívar</span>
+              <span class="guest-era">Liberation • Led &amp; Freedom</span>
+            </button>
+          </div>
+
+          <!-- DUA / NEE Visual Historical Cards -->
+          <div class="dua-visual-cards" aria-label="Visual Historical Cards (DUA / NEE Support)">
+            <div class="visual-story-card">
+              <strong>🏛️ Incas BUILT temples</strong>
+              <span style="font-size:0.85rem;color:var(--muted);"><em>First</em>, they chose high mountains, <em>so</em> they built strong stone cities.</span>
+              <button type="button" class="btn btn-navy" style="padding:5px 10px;font-size:0.78rem;" onclick="speakText('First, the Incas chose high mountains, so they built strong stone temples.', 'guest')">🔊 Hear Card</button>
+            </div>
+            <div class="visual-story-card">
+              <strong>💎 Rumiñahui HID gold</strong>
+              <span style="font-size:0.85rem;color:var(--muted);"><em>Although</em> the enemy fought hard, he didn't surrender and hid the gold.</span>
+              <button type="button" class="btn btn-navy" style="padding:5px 10px;font-size:0.78rem;" onclick="speakText('Although the enemy fought hard, Rumiñahui hid the gold in the Andes.', 'guest')">🔊 Hear Card</button>
+            </div>
+            <div class="visual-story-card">
+              <strong>🗽 Bolívar LED freedom</strong>
+              <span style="font-size:0.85rem;color:var(--muted);">Bolívar led courageous armies, <em>then</em> five nations won freedom.</span>
+              <button type="button" class="btn btn-navy" style="padding:5px 10px;font-size:0.78rem;" onclick="speakText('Simón Bolívar led courageous armies, then five nations won freedom.', 'guest')">🔊 Hear Card</button>
+            </div>
+          </div>
+
+          <div class="stage-box" style="margin-top:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <span class="speaker-badge" id="r2-step-badge">Question 1 of 3 • Assemble Journalist Question</span>
+              <span id="r2-guest-tag" style="font-size:0.85rem;color:var(--gold-300);font-weight:700;">Guest: An Inca Architect</span>
+            </div>
+
+            <div id="r2-question-phase">
+              <p style="margin:8px 0 4px;font-size:0.95rem;color:#e2e8f0;">
+                Tap the word tiles in order to ask: <strong id="r2-prompt-hint" style="color:var(--gold-300);"></strong>
+              </p>
+              <div class="builder-slots" id="r2-slots" aria-label="Assembled Question"></div>
+              <div class="word-bank" id="r2-bank" aria-label="Word Bank"></div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">
+                <button type="button" id="r2-clear-btn" class="btn btn-navy">↩️ Clear Tiles</button>
+                <button type="button" id="r2-ask-btn" class="btn btn-gold">🎙️ Ask Question Live!</button>
+              </div>
+            </div>
+
+            <div id="r2-answer-phase" hidden>
+              <p class="quote-display" id="r2-asked-q" style="font-size:1.25rem;"></p>
+              <p style="margin:6px 0;color:var(--gold-300);font-weight:700;">Now select the guest's accurate historical answer:</p>
+              <div class="answer-choices" id="r2-answer-choices"></div>
+            </div>
+          </div>
+
+          <div id="r2-feedback" class="feedback-banner" hidden aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ROUND 3 PANEL -->
+      <section id="panel-r3" role="tabpanel" aria-labelledby="tab-r3" hidden>
+        <div class="panel-card">
+          <div class="round-header">
+            <div>
+              <h2>Round 3: Irregular Verb Flash-Echo &amp; Chronicles</h2>
+              <p class="round-subtitle">Tap any Flash-Card to hear &amp; echo the pronunciation (watch for <strong>Silent Letters</strong>!), then complete 8 historical chronicles against the clock.</p>
+            </div>
+            <div class="timer-box">
+              <span>⏱️ Clock:</span>
+              <span id="r3-timer-text" class="timer-seconds">15s</span>
+              <div class="timer-track" aria-hidden="true">
+                <div id="r3-timer-fill" class="timer-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flash-deck" aria-label="Irregular Verb Flash Cards">
+            <button type="button" class="verb-flash-card" onclick="echoVerb('build', 'built')">
+              <div style="font-size:0.78rem;color:#7dd3fc;">BASE: build</div>
+              <div class="verb-pair">BUILT</div>
+              <div class="phonetic-pill">"bílt" /bɪlt/</div>
+              <div class="silent-alert">⚠️ Silent U</div>
+            </button>
+            <button type="button" class="verb-flash-card" onclick="echoVerb('hide', 'hid')">
+              <div style="font-size:0.78rem;color:#7dd3fc;">BASE: hide</div>
+              <div class="verb-pair">HID</div>
+              <div class="phonetic-pill">"jíd" /hɪd/</div>
+              <div style="font-size:0.74rem;color:#cbd5e1;margin-top:6px;">🔊 Tap to Echo</div>
+            </button>
+            <button type="button" class="verb-flash-card" onclick="echoVerb('choose', 'chose')">
+              <div style="font-size:0.78rem;color:#7dd3fc;">BASE: choose</div>
+              <div class="verb-pair">CHOSE</div>
+              <div class="phonetic-pill">"chóuz" /tʃoʊz/</div>
+              <div style="font-size:0.74rem;color:#cbd5e1;margin-top:6px;">🔊 Tap to Echo</div>
+            </button>
+            <button type="button" class="verb-flash-card" onclick="echoVerb('fight', 'fought')">
+              <div style="font-size:0.78rem;color:#7dd3fc;">BASE: fight</div>
+              <div class="verb-pair">FOUGHT</div>
+              <div class="phonetic-pill">"fót" /fɔːt/</div>
+              <div class="silent-alert">⚠️ Silent GH</div>
+            </button>
+            <button type="button" class="verb-flash-card" onclick="echoVerb('lead', 'led')">
+              <div style="font-size:0.78rem;color:#7dd3fc;">BASE: lead</div>
+              <div class="verb-pair">LED</div>
+              <div class="phonetic-pill">"léd" /lɛd/</div>
+              <div style="font-size:0.74rem;color:#cbd5e1;margin-top:6px;">🔊 Tap to Echo</div>
+            </button>
+          </div>
+
+          <div class="stage-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <span class="speaker-badge" id="r3-progress">Chronicle 1 of 8</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="r3-mic-btn" class="btn btn-navy" style="padding:6px 12px;font-size:0.82rem;">
+                  🎤 Speak Practice
+                </button>
+                <button type="button" id="r3-start-btn" class="btn btn-gold" style="padding:6px 14px;font-size:0.85rem;">
+                  ⚡ Start Chronicle Blitz
+                </button>
+              </div>
+            </div>
+
+            <p class="quote-display" id="r3-prompt">Tap "Start Chronicle Blitz" to complete historical sentences against the clock!</p>
+            <div id="r3-phonetic-hint" style="font-size:0.9rem;color:var(--gold-300);margin-bottom:8px;"></div>
+            <div id="r3-options" class="chronicle-options"></div>
+            <div id="r3-mic-status" style="font-size:0.82rem;color:#7dd3fc;margin-top:10px;"></div>
+          </div>
+
+          <div id="r3-feedback" class="feedback-banner" hidden aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- SUMMARY / PRESS PASS PANEL -->
+      <section id="panel-summary" role="tabpanel" aria-labelledby="tab-summary" hidden>
+        <div class="panel-card">
+          <div class="press-pass">
+            <p style="margin:0;font-weight:800;color:var(--crimson-600);letter-spacing:0.08em;text-transform:uppercase;">
+              Official Studio Credential • History Channel Live
+            </p>
+            <h2 style="margin:6px 0 4px;font-family:var(--font-serif);font-size:1.7rem;color:var(--navy-900);">
+              🎙️ Junior Historical Journalist Press Pass
+            </h2>
+            <p style="margin:0;color:var(--muted);">
+              Unidad Educativa Particular "Gabriel Olmedo Arroba Espinoza" • 10.º Grado EGB • Mr. David
+            </p>
+
+            <div style="margin:18px auto;max-width:460px;background:#fff;border:1px solid var(--gold-500);border-radius:var(--radius-md);padding:14px;">
+              <label style="font-weight:700;font-size:0.9rem;display:block;margin-bottom:6px;">
+                Student Journalist Name:
+                <input id="student-name" type="text" placeholder="Type your full name..." style="width:100%;margin-top:6px;padding:9px 12px;border:1px solid #cbd5e1;border-radius:6px;font-size:1rem;" />
+              </label>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;max-width:720px;margin:0 auto;">
+              <div class="hud-chip" style="justify-content:center;background:var(--navy-900);padding:12px;">
+                Total Score: <span id="sum-score" class="val">0</span>
+              </div>
+              <div class="hud-chip" style="justify-content:center;background:var(--navy-900);padding:12px;">
+                Traps Caught: <span id="sum-r1" class="val">0 / 8</span>
+              </div>
+              <div class="hud-chip" style="justify-content:center;background:var(--navy-900);padding:12px;">
+                Guests Interviewed: <span id="sum-r2" class="val">0 / 3</span>
+              </div>
+              <div class="hud-chip" style="justify-content:center;background:var(--navy-900);padding:12px;">
+                Chronicles Solved: <span id="sum-r3" class="val">0 / 8</span>
+              </div>
+            </div>
+
+            <div class="badge-row" id="sum-badges">
+              <span class="earned-badge">📡 Time-Machine Reporter</span>
+            </div>
+
+            <div style="margin-top:16px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold" onclick="window.print()">🖨️ Print / Save Press Pass</button>
+              <button type="button" id="btn-reset-all" class="btn btn-navy">🔄 New Broadcast Session</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Native Modal Dialog: Survival Matrix ("That's a great question!") -->
+  <dialog id="survival-dialog" closedby="any" aria-labelledby="survival-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h1 id="survival-title">🎙️ "That's a great question!" — Quick Help Matrix</h1>
+        <form method="dialog">
+          <button type="submit" value="close" class="btn btn-navy" autofocus>✖ Close (+10s Added)</button>
+        </form>
+      </div>
+
+      <p style="margin-top:0;font-size:0.95rem;">
+        <strong>L1-Free Strategy:</strong> Say <em>"That's a great question!"</em> to sound like a pro journalist and gain thinking time. Use this matrix to check your verb form:
+      </p>
+
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th>Structure</th>
+            <th>Formula</th>
+            <th>Historical Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Affirmative Past</strong><br><small>(Action happened)</small></td>
+            <td>Subject + <span class="tag-past">PAST VERB</span></td>
+            <td>The Incas <span class="tag-past">built</span> temples.<br>Bolívar <span class="tag-past">led</span> armies.</td>
+          </tr>
+          <tr>
+            <td><strong>Questions &amp; Negatives</strong><br><small>(With Action)</small></td>
+            <td>Why/What + <strong>DID</strong> + Subject + <span class="tag-base">BASE VERB</span>?<br>Subject + <strong>DIDN'T</strong> + <span class="tag-base">BASE VERB</span></td>
+            <td>Why <strong>did</strong> Bolívar <span class="tag-base">choose</span> freedom?<br>Rumiñahui <strong>didn't</strong> <span class="tag-base">hide</span> from battle.</td>
+          </tr>
+          <tr>
+            <td><strong>No-Action Questions</strong><br><small>(Adjective / Place / Role)</small></td>
+            <td><span class="tag-be">WAS / WERE</span> + Subject + Adjective / Place?</td>
+            <td><span class="tag-be">Were</span> the Incas <em>courageous</em>?<br><span class="tag-be">Was</span> Quito in the empire?</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="background:#fef2f2;border:1px solid #fecaca;padding:10px 12px;border-radius:8px;font-size:0.88rem;color:#991b1b;">
+        <strong>🔇 Silent Letter Watch:</strong> <strong>BUILT</strong> (silent <u>U</u> → "bílt") • <strong>FOUGHT</strong> (silent <u>GH</u> → "fót")
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Sticky DUA / NEE Board Plan Reference Dock -->
+  <aside id="board-plan-dock" class="board-plan-dock" hidden aria-label="Board Plan Reference Mode">
+    <div class="board-plan-inner">
+      <div class="board-plan-title">
+        <span>🧩 BOARD PLAN REFERENCE MODE (DUA / NEE) — <span style="color:#7dd3fc;">BLUE = Base (after DID/DIDN'T)</span> • <span style="color:var(--gold-300);">GOLD = Past (Affirmative)</span></span>
+        <span>Connectors: First • then • so • although</span>
+      </div>
+      <div class="board-plan-grid">
+        <div class="bp-chip">
+          <span><span class="bp-base">build</span> → <span class="bp-past">built</span></span>
+          <span class="bp-silent">Silent U</span>
+        </div>
+        <div class="bp-chip">
+          <span><span class="bp-base">hide</span> → <span class="bp-past">hid</span></span>
+          <span style="font-size:0.75rem;color:#cbd5e1;">"jíd"</span>
+        </div>
+        <div class="bp-chip">
+          <span><span class="bp-base">choose</span> → <span class="bp-past">chose</span></span>
+          <span style="font-size:0.75rem;color:#cbd5e1;">"chóuz"</span>
+        </div>
+        <div class="bp-chip">
+          <span><span class="bp-base">fight</span> → <span class="bp-past">fought</span></span>
+          <span class="bp-silent">Silent GH</span>
+        </div>
+        <div class="bp-chip">
+          <span><span class="bp-base">lead</span> → <span class="bp-past">led</span></span>
+          <span style="font-size:0.75rem;color:#cbd5e1;">"léd"</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ==========================================
+      // 1. STATE & PROGRESSIVE ENHANCEMENT SETUP
+      // ==========================================
+      const state = {
+        score: 0,
+        streak: 0,
+        lastSpokenText: 'Welcome to History Channel Live: Time-Machine Press Conference!',
+        lastSpokenRole: 'journalist',
+        duaMode: false,
+        survivalUsedThisItem: false,
+        activeRound: 'r1',
+        // Round 1
+        r1Index: 0,
+        r1Started: false,
+        r1Answered: false,
+        r1TimeLeft: 12,
+        r1TimerId: null,
+        r1CorrectCount: 0,
+        // Round 2
+        r2Guest: 'inca',
+        r2Step: 0,
+        r2BuiltTokens: [],
+        r2CompletedGuests: new Set(),
+        // Round 3
+        r3Index: 0,
+        r3Started: false,
+        r3Answered: false,
+        r3TimeLeft: 15,
+        r3TimerId: null,
+        r3SolvedCount: 0
+      };
+
+      // Feature detect native <input type="checkbox" switch>
+      const duaToggle = document.getElementById('dua-toggle');
+      if (!('switch' in HTMLInputElement.prototype)) {
+        duaToggle.classList.add('poly-switch');
+        duaToggle.setAttribute('role', 'switch');
+        duaToggle.setAttribute('aria-checked', 'false');
+      }
+
+      // Feature detect <dialog closedby="any">
+      const survivalDialog = document.getElementById('survival-dialog');
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e, dialog) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        survivalDialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, survivalDialog); });
+        survivalDialog.addEventListener('pointerup', (e) => {
+          if (pressedOutside && outside(e, survivalDialog)) survivalDialog.close();
+        });
+      }
+      survivalDialog.addEventListener('close', () => {
+        survivalDialog.returnValue = '';
+      });
+
+      // ==========================================
+      // 2. WEB SPEECH API (en-US) VOICE ENGINE
+      // ==========================================
+      const speechStatus = document.getElementById('speech-status');
+      const speedSelect = document.getElementById('voice-speed');
+      let availableVoices = [];
+
+      function loadVoices() {
+        if (!('speechSynthesis' in window)) return;
+        availableVoices = window.speechSynthesis.getVoices().filter(v => v.lang.startsWith('en'));
+      }
+      if ('speechSynthesis' in window) {
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      } else {
+        speechStatus.textContent = '🔇 Speech API unavailable (Text mode active)';
+      }
+
+      function speakText(text, role = 'journalist') {
+        state.lastSpokenText = text;
+        state.lastSpokenRole = role;
+        if (!('speechSynthesis' in window)) return;
+
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        let rate = parseFloat(speedSelect.value) || 0.95;
+        if (state.duaMode && rate > 0.82) rate = 0.82;
+        utter.rate = rate;
+
+        const enUS = availableVoices.filter(v => v.lang === 'en-US' || v.lang === 'en_US');
+        const pool = enUS.length ? enUS : availableVoices;
+        if (pool.length) {
+          if (role === 'guest' && pool.length > 1) {
+            utter.voice = pool[1];
+            utter.pitch = 0.9;
+          } else {
+            utter.voice = pool[0];
+            utter.pitch = 1.05;
+          }
+        }
+
+        utter.onstart = () => { speechStatus.textContent = '🔊 Speaking live on air...'; };
+        utter.onend = () => { speechStatus.textContent = '🎙️ Web Speech en-US ready'; };
+        utter.onerror = () => { speechStatus.textContent = '🎙️ Audio ready'; };
+        window.speechSynthesis.speak(utter);
+      }
+      window.speakText = speakText;
+
+      document.getElementById('btn-replay-audio').addEventListener('click', () => {
+        speakText(state.lastSpokenText, state.lastSpokenRole);
+      });
+
+      // ==========================================
+      // 3. HUD, DUA TOGGLE & SURVIVAL BUTTON
+      // ==========================================
+      function updateHUD() {
+        document.getElementById('hud-score').textContent = state.score;
+        document.getElementById('hud-streak').textContent = state.streak;
+        document.getElementById('sum-score').textContent = state.score;
+        document.getElementById('sum-r1').textContent = `${state.r1CorrectCount} / ${r1Items.length}`;
+        document.getElementById('sum-r2').textContent = `${state.r2CompletedGuests.size} / 3`;
+        document.getElementById('sum-r3').textContent = `${state.r3SolvedCount} / ${r3Chronicles.length}`;
+        document.getElementById('r2-done-count').textContent = `${state.r2CompletedGuests.size} / 3`;
+        renderBadges();
+      }
+
+      function addPoints(pts) {
+        state.score += pts;
+        state.streak += 1;
+        updateHUD();
+      }
+
+      function resetStreak() {
+        state.streak = 0;
+        updateHUD();
+      }
+
+      duaToggle.addEventListener('change', () => {
+        state.duaMode = duaToggle.checked;
+        if (!('switch' in HTMLInputElement.prototype)) {
+          duaToggle.setAttribute('aria-checked', String(state.duaMode));
+        }
+        document.body.classList.toggle('board-mode-active', state.duaMode);
+        document.getElementById('board-plan-dock').hidden = !state.duaMode;
+        if (state.r1Started && !state.r1Answered) {
+          renderR1Sentence();
+        }
+      });
+
+      document.getElementById('btn-survival').addEventListener('click', () => {
+        speakText("That's a great question!", 'journalist');
+        if (!state.survivalUsedThisItem) {
+          state.survivalUsedThisItem = true;
+          if (state.activeRound === 'r1' && state.r1Started && !state.r1Answered) {
+            state.r1TimeLeft += 10;
+            updateR1TimerUI();
+          } else if (state.activeRound === 'r3' && state.r3Started && !state.r3Answered) {
+            state.r3TimeLeft += 10;
+            updateR3TimerUI();
+          }
+        }
+        survivalDialog.showModal();
+      });
+
+      // ==========================================
+      // 4. ACCESSIBLE TABS NAVIGATION
+      // ==========================================
+      const tabButtons = [
+        { btn: document.getElementById('tab-r1'), panel: document.getElementById('panel-r1'), key: 'r1' },
+        { btn: document.getElementById('tab-r2'), panel: document.getElementById('panel-r2'), key: 'r2' },
+        { btn: document.getElementById('tab-r3'), panel: document.getElementById('panel-r3'), key: 'r3' },
+        { btn: document.getElementById('tab-summary'), panel: document.getElementById('panel-summary'), key: 'summary' }
+      ];
+
+      function selectTab(key) {
+        state.activeRound = key;
+        tabButtons.forEach(item => {
+          const isSelected = item.key === key;
+          item.btn.setAttribute('aria-selected', String(isSelected));
+          item.panel.hidden = !isSelected;
+        });
+      }
+
+      tabButtons.forEach((item, idx) => {
+        item.btn.addEventListener('click', () => selectTab(item.key));
+        item.btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            const next = tabButtons[(idx + 1) % tabButtons.length];
+            next.btn.focus();
+            selectTab(next.key);
+          } else if (e.key === 'ArrowLeft') {
+            const prev = tabButtons[(idx - 1 + tabButtons.length) % tabButtons.length];
+            prev.btn.focus();
+            selectTab(prev.key);
+          }
+        });
+      });
+
+      // ==========================================
+      // 5. ROUND 1: GRAMMAR TRAP DETECTOR
+      // ==========================================
+      const r1Items = [
+        {
+          text: 'Why did Bolívar CHOSE freedom?',
+          htmlCue: 'Why <span class="cue-did">did</span> Bolívar <strong>CHOSE</strong> freedom?',
+          isTrap: true,
+          fixOptions: ['choose', 'chose', 'chosen'],
+          correctFix: 'choose',
+          explanation: 'After DID, always use the BASE verb: "Why did Bolívar CHOOSE freedom?"'
+        },
+        {
+          text: 'Were the Inca warriors courageous?',
+          htmlCue: '<span class="cue-be">Were</span> the Inca warriors <em>courageous</em>?',
+          isTrap: false,
+          explanation: 'Correct! There is no action verb, so "Were + subject + courageous" is right.'
+        },
+        {
+          text: "Rumiñahui didn't HID the gold in the plaza.",
+          htmlCue: "Rumiñahui <span class='cue-did'>didn't</span> <strong>HID</strong> the gold in the plaza.",
+          isTrap: true,
+          fixOptions: ['hide', 'hid', 'hiding'],
+          correctFix: 'hide',
+          explanation: "After DIDN'T, use the BASE verb: \"Rumiñahui didn't HIDE the gold.\""
+        },
+        {
+          text: 'The Incas built stone temples in the Andes.',
+          htmlCue: 'The Incas <span class="cue-past">built</span> stone temples in the Andes.',
+          isTrap: false,
+          explanation: 'Correct! Affirmative Simple Past uses "built" (remember the silent U!).'
+        },
+        {
+          text: 'What did Atahualpa FOUGHT for?',
+          htmlCue: 'What <span class="cue-did">did</span> Atahualpa <strong>FOUGHT</strong> for?',
+          isTrap: true,
+          fixOptions: ['fight', 'fought', 'fighting'],
+          correctFix: 'fight',
+          explanation: 'After DID, use the BASE verb: "What did Atahualpa FIGHT for?"'
+        },
+        {
+          text: 'Did General Rumiñahui LED the resistance?',
+          htmlCue: '<span class="cue-did">Did</span> General Rumiñahui <strong>LED</strong> the resistance?',
+          isTrap: true,
+          fixOptions: ['lead', 'led', 'leading'],
+          correctFix: 'lead',
+          explanation: 'After DID, use the BASE verb: "Did General Rumiñahui LEAD the resistance?"'
+        },
+        {
+          text: 'Was Quito an important city in the Inca empire?',
+          htmlCue: '<span class="cue-be">Was</span> Quito an important city in the Inca empire?',
+          isTrap: false,
+          explanation: 'Correct! "Was + subject + noun/place" needs no action verb.'
+        },
+        {
+          text: "Simón Bolívar didn't CHOSE an easy path, so he fought for five nations.",
+          htmlCue: "Simón Bolívar <span class='cue-did'>didn't</span> <strong>CHOSE</strong> an easy path, so he <span class='cue-past'>fought</span> for five nations.",
+          isTrap: true,
+          fixOptions: ['choose', 'chose', 'choosed'],
+          correctFix: 'choose',
+          explanation: "After DIDN'T, use the BASE verb: \"didn't CHOOSE\" (while affirmative \"fought\" stays past!)."
+        }
+      ];
+
+      const r1SentenceEl = document.getElementById('r1-sentence');
+      const r1ProgressEl = document.getElementById('r1-progress');
+      const r1BtnStart = document.getElementById('r1-btn-start');
+      const r1BtnCorrect = document.getElementById('r1-btn-correct');
+      const r1BtnTrap = document.getElementById('r1-btn-trap');
+      const r1CorrectionBox = document.getElementById('r1-correction-box');
+      const r1CorrectionOpts = document.getElementById('r1-correction-options');
+      const r1Feedback = document.getElementById('r1-feedback');
+
+      function updateR1TimerUI() {
+        const tEl = document.getElementById('r1-timer-text');
+        const fill = document.getElementById('r1-timer-fill');
+        tEl.textContent = `${state.r1TimeLeft}s`;
+        tEl.classList.toggle('urgent', state.r1TimeLeft <= 4);
+        fill.style.width = `${Math.min(100, (state.r1TimeLeft / 12) * 100)}%`;
+      }
+
+      function renderR1Sentence() {
+        const item = r1Items[state.r1Index];
+        if (state.duaMode) {
+          r1SentenceEl.innerHTML = item.htmlCue;
+        } else {
+          r1SentenceEl.textContent = item.text;
+        }
+      }
+
+      function loadR1Item() {
+        clearInterval(state.r1TimerId);
+        state.r1Answered = false;
+        state.survivalUsedThisItem = false;
+        state.r1TimeLeft = 12;
+        updateR1TimerUI();
+
+        const item = r1Items[state.r1Index];
+        r1ProgressEl.textContent = `Question ${state.r1Index + 1} of ${r1Items.length}`;
+        renderR1Sentence();
+
+        r1BtnStart.hidden = true;
+        r1BtnCorrect.hidden = false;
+        r1BtnTrap.hidden = false;
+        r1BtnCorrect.disabled = false;
+        r1BtnTrap.disabled = false;
+        r1CorrectionBox.hidden = true;
+        r1Feedback.hidden = true;
+
+        speakText(item.text, 'journalist');
+
+        state.r1TimerId = setInterval(() => {
+          state.r1TimeLeft -= 1;
+          updateR1TimerUI();
+          if (state.r1TimeLeft <= 0) {
+            clearInterval(state.r1TimerId);
+            handleR1Timeout();
+          }
+        }, 1000);
+      }
+
+      function handleR1Timeout() {
+        if (state.r1Answered) return;
+        state.r1Answered = true;
+        r1BtnCorrect.disabled = true;
+        r1BtnTrap.disabled = true;
+        resetStreak();
+        const item = r1Items[state.r1Index];
+        showR1Feedback(false, `⏰ Time's up! ${item.explanation}`);
+      }
+
+      function showR1Feedback(isGood, msg) {
+        r1Feedback.hidden = false;
+        r1Feedback.className = `feedback-banner ${isGood ? 'ok' : 'err'}`;
+        const isLast = state.r1Index >= r1Items.length - 1;
+        r1Feedback.innerHTML = `
+          <span>${msg}</span>
+          <button type="button" id="r1-next-btn" class="btn btn-gold">
+            ${isLast ? '🎤 Continue to Round 2' : 'Next Broadcast ➡️'}
+          </button>
+        `;
+        document.getElementById('r1-next-btn').addEventListener('click', () => {
+          if (isLast) {
+            selectTab('r2');
+            loadR2Stage();
+          } else {
+            state.r1Index += 1;
+            loadR1Item();
+          }
+        });
+      }
+
+      function judgeR1(pickedTrap) {
+        if (state.r1Answered) return;
+        clearInterval(state.r1TimerId);
+        state.r1Answered = true;
+        r1BtnCorrect.disabled = true;
+        r1BtnTrap.disabled = true;
+
+        const item = r1Items[state.r1Index];
+        if (pickedTrap === item.isTrap) {
+          state.r1CorrectCount += 1;
+          if (item.isTrap) {
+            // Double points opportunity!
+            r1CorrectionBox.hidden = false;
+            r1CorrectionOpts.innerHTML = '';
+            item.fixOptions.forEach(opt => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'btn btn-navy';
+              btn.textContent = opt.toUpperCase();
+              btn.addEventListener('click', () => {
+                Array.from(r1CorrectionOpts.children).forEach(b => b.disabled = true);
+                if (opt === item.correctFix) {
+                  addPoints(200);
+                  showR1Feedback(true, `🚨 DOUBLE POINTS (+200)! ${item.explanation}`);
+                } else {
+                  addPoints(100);
+                  showR1Feedback(true, `✅ Trap spotted (+100)! Correct fix was "${item.correctFix}". ${item.explanation}`);
+                }
+              });
+              r1CorrectionOpts.appendChild(btn);
+            });
+          } else {
+            addPoints(100);
+            showR1Feedback(true, `✅ Correct (+100)! ${item.explanation}`);
+          }
+        } else {
+          resetStreak();
+          showR1Feedback(false, `❌ Not quite! ${item.explanation}`);
+        }
+      }
+
+      r1BtnStart.addEventListener('click', () => {
+        state.r1Started = true;
+        state.r1Index = 0;
+        state.r1CorrectCount = 0;
+        loadR1Item();
+      });
+      r1BtnCorrect.addEventListener('click', () => judgeR1(false));
+      r1BtnTrap.addEventListener('click', () => judgeR1(true));
+      document.getElementById('r1-speak-btn').addEventListener('click', () => {
+        if (state.r1Started) speakText(r1Items[state.r1Index].text, 'journalist');
+      });
+
+      // ==========================================
+      // 6. ROUND 2: LIVE PRESS CONFERENCE ROLE-PLAY
+      // ==========================================
+      const r2Guests = {
+        inca: {
+          name: 'An Inca Architect',
+          steps: [
+            {
+              hint: 'Ask WHY they BUILT stone temples in the mountains.',
+              tokens: ['Why', 'did', 'you', 'build', 'stone', 'temples?'],
+              distractors: ['built', 'were'],
+              answers: [
+                { text: 'First, we chose high mountains, so we built strong temples against earthquakes.', ok: true },
+                { text: 'First, we choose high mountains, so we builded strong temples.', ok: false }
+              ]
+            },
+            {
+              hint: 'Ask WHAT materials the Incas CHOSE.',
+              tokens: ['What', 'materials', 'did', 'the', 'Incas', 'choose?'],
+              distractors: ['chose', 'was'],
+              answers: [
+                { text: 'Although it was difficult, we chose giant stones and led hundreds of workers.', ok: true },
+                { text: 'Although it were difficult, we choosed giant stones and lead workers.', ok: false }
+              ]
+            },
+            {
+              hint: 'Ask if the Inca builders WERE courageous.',
+              tokens: ['Were', 'the', 'Inca', 'builders', 'courageous?'],
+              distractors: ['did', 'built'],
+              answers: [
+                { text: 'Yes! They were very courageous, so our empire lasted for centuries.', ok: true },
+                { text: 'Yes! They did very courageous, so our empire lasts.', ok: false }
+              ]
+            }
+          ]
+        },
+        ruminahui: {
+          name: 'General Rumiñahui',
+          steps: [
+            {
+              hint: 'Ask WHY he HID the imperial gold.',
+              tokens: ['Why', 'did', 'you', 'hide', 'the', 'gold?'],
+              distractors: ['hid', 'were'],
+              answers: [
+                { text: 'First, Atahualpa died, so I hid the gold to protect our empire.', ok: true },
+                { text: 'First, Atahualpa died, so I hided the gold to protect our empire.', ok: false }
+              ]
+            },
+            {
+              hint: 'Ask WHAT he FOUGHT for in the Andes.',
+              tokens: ['What', 'did', 'you', 'fight', 'for?'],
+              distractors: ['fought', 'was'],
+              answers: [
+                { text: 'Although the enemy had horses, I led our warriors and fought for our land.', ok: true },
+                { text: 'Although the enemy had horses, I lead our warriors and fighted for our land.', ok: false }
+              ]
+            },
+            {
+              hint: 'Ask if the Andean warriors WERE brave.',
+              tokens: ['Were', 'your', 'warriors', 'courageous?'],
+              distractors: ['did', 'fought'],
+              answers: [
+                { text: 'Yes, they were courageous and never chose to surrender!', ok: true },
+                { text: 'Yes, they did courageous and never chose to surrender!', ok: false }
+              ]
+            }
+          ]
+        },
+        bolivar: {
+          name: 'Simón Bolívar',
+          steps: [
+            {
+              hint: 'Ask WHY he LED armies across the Andes.',
+              tokens: ['Why', 'did', 'you', 'lead', 'the', 'armies?'],
+              distractors: ['led', 'were'],
+              answers: [
+                { text: 'I chose liberty, so I led courageous soldiers toward freedom.', ok: true },
+                { text: 'I choosed liberty, so I leaded courageous soldiers toward freedom.', ok: false }
+              ]
+            },
+            {
+              hint: 'Ask WHAT nations he FOUGHT to free.',
+              tokens: ['What', 'nations', 'did', 'you', 'fight', 'for?'],
+              distractors: ['fought', 'was'],
+              answers: [
+                { text: 'First, we fought in Venezuela, then we freed Colombia, Ecuador, Peru, and Bolivia.', ok: true },
+                { text: 'First, we fighted in Venezuela, then we free five nations.', ok: false }
+              ]
+            },
+            {
+              hint: 'Ask if the journey across the Andes WAS hard.',
+              tokens: ['Was', 'the', 'Andes', 'crossing', 'difficult?'],
+              distractors: ['did', 'fought'],
+              answers: [
+                { text: 'Although it was freezing, our nations chose freedom and won!', ok: true },
+                { text: 'Although it did freezing, our nations choose freedom and won!', ok: false }
+              ]
+            }
+          ]
+        }
+      };
+
+      const guestCards = document.querySelectorAll('.guest-card');
+      guestCards.forEach(card => {
+        card.addEventListener('click', () => {
+          guestCards.forEach(c => c.setAttribute('aria-pressed', 'false'));
+          card.setAttribute('aria-pressed', 'true');
+          state.r2Guest = card.dataset.guest;
+          state.r2Step = 0;
+          loadR2Stage();
+        });
+      });
+
+      function shuffle(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function loadR2Stage() {
+        const guest = r2Guests[state.r2Guest];
+        const step = guest.steps[state.r2Step];
+        state.r2BuiltTokens = [];
+
+        document.getElementById('r2-step-badge').textContent = `Question ${state.r2Step + 1} of 3 • Assemble Journalist Question`;
+        document.getElementById('r2-guest-tag').textContent = `Guest: ${guest.name}`;
+        document.getElementById('r2-prompt-hint').textContent = step.hint;
+        document.getElementById('r2-question-phase').hidden = false;
+        document.getElementById('r2-answer-phase').hidden = true;
+        document.getElementById('r2-feedback').hidden = true;
+
+        const slotsEl = document.getElementById('r2-slots');
+        const bankEl = document.getElementById('r2-bank');
+        slotsEl.innerHTML = '<span style="color:#94a3b8;font-size:0.88rem;">Tap tiles below to build your question...</span>';
+        bankEl.innerHTML = '';
+
+        const allTiles = shuffle([...step.tokens, ...step.distractors]);
+        allTiles.forEach((word) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'bank-chip';
+          btn.textContent = word;
+          btn.addEventListener('click', () => {
+            btn.disabled = true;
+            state.r2BuiltTokens.push({ word, sourceBtn: btn });
+            renderR2Slots();
+          });
+          bankEl.appendChild(btn);
+        });
+      }
+
+      function renderR2Slots() {
+        const slotsEl = document.getElementById('r2-slots');
+        slotsEl.innerHTML = '';
+        if (!state.r2BuiltTokens.length) {
+          slotsEl.innerHTML = '<span style="color:#94a3b8;font-size:0.88rem;">Tap tiles below to build your question...</span>';
+          return;
+        }
+        state.r2BuiltTokens.forEach((item, idx) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'word-chip';
+          chip.textContent = item.word;
+          chip.title = 'Click to remove';
+          chip.addEventListener('click', () => {
+            item.sourceBtn.disabled = false;
+            state.r2BuiltTokens.splice(idx, 1);
+            renderR2Slots();
+          });
+          slotsEl.appendChild(chip);
+        });
+      }
+
+      document.getElementById('r2-clear-btn').addEventListener('click', () => {
+        state.r2BuiltTokens.forEach(t => { t.sourceBtn.disabled = false; });
+        state.r2BuiltTokens = [];
+        renderR2Slots();
+      });
+
+      document.getElementById('r2-ask-btn').addEventListener('click', () => {
+        const guest = r2Guests[state.r2Guest];
+        const step = guest.steps[state.r2Step];
+        const built = state.r2BuiltTokens.map(t => t.word).join(' ');
+        const target = step.tokens.join(' ');
+        const fb = document.getElementById('r2-feedback');
+
+        if (built !== target) {
+          resetStreak();
+          fb.hidden = false;
+          fb.className = 'feedback-banner err';
+          fb.innerHTML = `<span>🚨 Check your word order or verb form! Remember: <strong>DID + BASE VERB</strong>, or <strong>WAS/WERE + adjective/noun</strong>.</span>`;
+          return;
+        }
+
+        fb.hidden = true;
+        addPoints(120);
+        speakText(target, 'journalist');
+
+        document.getElementById('r2-question-phase').hidden = true;
+        document.getElementById('r2-answer-phase').hidden = false;
+        document.getElementById('r2-asked-q').textContent = `🎙️ You asked: "${target}"`;
+
+        const choicesEl = document.getElementById('r2-answer-choices');
+        choicesEl.innerHTML = '';
+        shuffle(step.answers).forEach(ans => {
+          const cBtn = document.createElement('button');
+          cBtn.type = 'button';
+          cBtn.className = 'choice-btn';
+          cBtn.textContent = ans.text;
+          cBtn.addEventListener('click', () => {
+            Array.from(choicesEl.children).forEach(b => b.disabled = true);
+            speakText(ans.text, 'guest');
+            if (ans.ok) {
+              addPoints(150);
+              const isLastStep = state.r2Step >= guest.steps.length - 1;
+              if (isLastStep) state.r2CompletedGuests.add(state.r2Guest);
+              updateHUD();
+              fb.hidden = false;
+              fb.className = 'feedback-banner ok';
+              fb.innerHTML = `
+                <span>🌟 Great live response (+150)! ${isLastStep ? `You completed the interview with ${guest.name}!` : ''}</span>
+                <button type="button" id="r2-next-btn" class="btn btn-gold">
+                  ${isLastStep ? '⚡ Go to Round 3 (or pick another guest)' : 'Next Question ➡️'}
+                </button>
+              `;
+              document.getElementById('r2-next-btn').addEventListener('click', () => {
+                if (isLastStep) {
+                  selectTab('r3');
+                } else {
+                  state.r2Step += 1;
+                  loadR2Stage();
+                }
+              });
+            } else {
+              resetStreak();
+              fb.hidden = false;
+              fb.className = 'feedback-banner err';
+              fb.innerHTML = `<span>❌ Watch the irregular past verb! Try the other response.</span>`;
+              Array.from(choicesEl.children).forEach(b => b.disabled = false);
+              cBtn.disabled = true;
+            }
+          });
+          choicesEl.appendChild(cBtn);
+        });
+      });
+
+      loadR2Stage();
+
+      // ==========================================
+      // 7. ROUND 3: IRREGULAR VERB FLASH-ECHO
+      // ==========================================
+      function echoVerb(base, past) {
+        const silentNote = past === 'built' ? 'Silent U!' : past === 'fought' ? 'Silent G H!' : '';
+        speakText(`${base}, ${past}. ${silentNote}`, 'journalist');
+      }
+      window.echoVerb = echoVerb;
+
+      const r3Chronicles = [
+        {
+          prompt: 'First, the Incas ____ (build) stone roads across the Andes.',
+          hint: '💡 "bílt" — Watch the SILENT U!',
+          answer: 'built',
+          options: ['built', 'build', 'builded']
+        },
+        {
+          prompt: 'Although the Spanish searched everywhere, Rumiñahui ____ (hide) the gold.',
+          hint: '💡 "jíd" — Short vowel sound!',
+          answer: 'hid',
+          options: ['hid', 'hide', 'hided']
+        },
+        {
+          prompt: 'Simón Bolívar ____ (choose) freedom over comfort.',
+          hint: '💡 "chóuz" — One O in the past!',
+          answer: 'chose',
+          options: ['chose', 'choose', 'choosed']
+        },
+        {
+          prompt: 'Courageous patriots ____ (fight) for independence in Pichincha.',
+          hint: '💡 "fót" — Watch the SILENT GH!',
+          answer: 'fought',
+          options: ['fought', 'fight', 'fighted']
+        },
+        {
+          prompt: 'General Sucre ____ (lead) the liberation army in Quito.',
+          hint: '💡 "léd" — Spelled L-E-D (no A)!',
+          answer: 'led',
+          options: ['led', 'lead', 'leaded']
+        },
+        {
+          prompt: 'Why did the Incas ____ (build) Ingapirca in Ecuador?',
+          hint: '⚠️ Trap Check! There is DID in the question!',
+          answer: 'build',
+          options: ['build', 'built', 'building']
+        },
+        {
+          prompt: "General Rumiñahui didn't ____ (choose) to surrender.",
+          hint: "⚠️ Trap Check! There is DIDN'T in the sentence!",
+          answer: 'choose',
+          options: ['choose', 'chose', 'chosen']
+        },
+        {
+          prompt: 'Bolívar ____ (lead) five South American nations to liberty.',
+          hint: '💡 Affirmative Simple Past!',
+          answer: 'led',
+          options: ['led', 'lead', 'leads']
+        }
+      ];
+
+      function updateR3TimerUI() {
+        const tEl = document.getElementById('r3-timer-text');
+        const fill = document.getElementById('r3-timer-fill');
+        tEl.textContent = `${state.r3TimeLeft}s`;
+        tEl.classList.toggle('urgent', state.r3TimeLeft <= 4);
+        fill.style.width = `${Math.min(100, (state.r3TimeLeft / 15) * 100)}%`;
+      }
+
+      function loadR3Item() {
+        clearInterval(state.r3TimerId);
+        state.r3Answered = false;
+        state.survivalUsedThisItem = false;
+        state.r3TimeLeft = 15;
+        updateR3TimerUI();
+
+        const item = r3Chronicles[state.r3Index];
+        document.getElementById('r3-progress').textContent = `Chronicle ${state.r3Index + 1} of ${r3Chronicles.length}`;
+        document.getElementById('r3-prompt').textContent = item.prompt.replace('____', '______');
+        document.getElementById('r3-phonetic-hint').textContent = item.hint;
+        document.getElementById('r3-feedback').hidden = true;
+
+        const optsEl = document.getElementById('r3-options');
+        optsEl.innerHTML = '';
+        shuffle(item.options).forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-gold';
+          btn.textContent = opt.toUpperCase();
+          btn.addEventListener('click', () => checkR3Answer(opt));
+          optsEl.appendChild(btn);
+        });
+
+        speakText(item.prompt.replace('____', 'blank'), 'journalist');
+
+        state.r3TimerId = setInterval(() => {
+          state.r3TimeLeft -= 1;
+          updateR3TimerUI();
+          if (state.r3TimeLeft <= 0) {
+            clearInterval(state.r3TimerId);
+            if (!state.r3Answered) {
+              state.r3Answered = true;
+              resetStreak();
+              showR3Feedback(false, `⏰ Time's up! Correct answer: "${item.answer}".`);
+            }
+          }
+        }, 1000);
+      }
+
+      function checkR3Answer(picked) {
+        if (state.r3Answered) return;
+        clearInterval(state.r3TimerId);
+        state.r3Answered = true;
+        const item = r3Chronicles[state.r3Index];
+        Array.from(document.getElementById('r3-options').children).forEach(b => b.disabled = true);
+
+        const completedSentence = item.prompt.replace('____', item.answer).replace(/\([^)]+\)/, '');
+        if (picked === item.answer) {
+          state.r3SolvedCount += 1;
+          addPoints(150);
+          speakText(completedSentence, 'journalist');
+          showR3Feedback(true, `⚡ Flash-Echo Master (+150)! "${completedSentence.trim()}"`);
+        } else {
+          resetStreak();
+          showR3Feedback(false, `❌ Expected "${item.answer}". Remember: ${item.hint}`);
+        }
+      }
+
+      function showR3Feedback(isGood, msg) {
+        const fb = document.getElementById('r3-feedback');
+        fb.hidden = false;
+        fb.className = `feedback-banner ${isGood ? 'ok' : 'err'}`;
+        const isLast = state.r3Index >= r3Chronicles.length - 1;
+        fb.innerHTML = `
+          <span>${msg}</span>
+          <button type="button" id="r3-next-btn" class="btn btn-gold">
+            ${isLast ? '🪪 View Broadcast Press Pass' : 'Next Chronicle ➡️'}
+          </button>
+        `;
+        document.getElementById('r3-next-btn').addEventListener('click', () => {
+          if (isLast) {
+            selectTab('summary');
+          } else {
+            state.r3Index += 1;
+            loadR3Item();
+          }
+        });
+      }
+
+      document.getElementById('r3-start-btn').addEventListener('click', () => {
+        state.r3Started = true;
+        state.r3Index = 0;
+        state.r3SolvedCount = 0;
+        loadR3Item();
+      });
+
+      // Optional Microphone Speaking Practice (SpeechRecognition)
+      document.getElementById('r3-mic-btn').addEventListener('click', () => {
+        const micStatus = document.getElementById('r3-mic-status');
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          micStatus.textContent = '🗣️ Read the sentence aloud with your partner or Mr. David! (Browser mic recognition not available here.)';
+          return;
+        }
+        const rec = new SR();
+        rec.lang = 'en-US';
+        rec.interimResults = false;
+        micStatus.textContent = '🎤 Listening... Say the chronicle or verb aloud in English!';
+        rec.onresult = (e) => {
+          const transcript = e.results[0][0].transcript;
+          micStatus.textContent = `🎙️ Heard: "${transcript}" — Great speaking practice!`;
+        };
+        rec.onerror = () => {
+          micStatus.textContent = '🗣️ Mic unavailable — read aloud with your class!';
+        };
+        rec.start();
+      });
+
+      // ==========================================
+      // 8. PRESS PASS BADGES & RESET
+      // ==========================================
+      function renderBadges() {
+        const badges = ['📡 Time-Machine Reporter'];
+        if (state.r1CorrectCount >= 6) badges.push('🚨 Trap Detector Pro');
+        if (state.r2CompletedGuests.size >= 1) badges.push('🎤 Live Anchor');
+        if (state.r2CompletedGuests.size === 3) badges.push('🏛️ Andean Historian');
+        if (state.r3SolvedCount >= 6) badges.push('⚡ Silent-Letter Master');
+        document.getElementById('sum-badges').innerHTML = badges
+          .map(b => `<span class="earned-badge">${b}</span>`)
+          .join('');
+      }
+
+      document.getElementById('btn-reset-all').addEventListener('click', () => {
+        clearInterval(state.r1TimerId);
+        clearInterval(state.r3TimerId);
+        state.score = 0;
+        state.streak = 0;
+        state.r1Index = 0;
+        state.r1Started = false;
+        state.r1CorrectCount = 0;
+        state.r2Step = 0;
+        state.r2CompletedGuests.clear();
+        state.r3Index = 0;
+        state.r3Started = false;
+        state.r3SolvedCount = 0;
+
+        r1BtnStart.hidden = false;
+        r1BtnCorrect.hidden = true;
+        r1BtnTrap.hidden = true;
+        r1SentenceEl.textContent = 'Press "Start Broadcast" to hear the first historical question!';
+        r1Feedback.hidden = true;
+        r1CorrectionBox.hidden = true;
+
+        document.getElementById('r3-prompt').textContent = 'Tap "Start Chronicle Blitz" to complete historical sentences against the clock!';
+        document.getElementById('r3-options').innerHTML = '';
+        document.getElementById('r3-feedback').hidden = true;
+
+        updateHUD();
+        loadR2Stage();
+        selectTab('r1');
+      });
+
+      updateHUD();
+    })();
+  </script>
+</body>
+</html>
