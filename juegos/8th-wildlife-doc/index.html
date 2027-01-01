@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>National Geographic Ecuador: Wildlife Documentary Host! | 8.º EGB</title>
+  <style>
+    :root {
+      --jungle-950: #05120d;
+      --jungle-900: #081c15;
+      --jungle-800: #0f2d23;
+      --jungle-700: #1b4332;
+      --jungle-600: #2d6a4f;
+      --natgeo-gold: #ffcc00;
+      --natgeo-amber: #e6b800;
+      --charcoal: #111315;
+      --cream: #fcfaf2;
+      --cream-2: #f1ede0;
+      --ink: #121815;
+      --muted: #4b5c53;
+      --emerald: #10b981;
+      --emerald-dark: #047857;
+      --crimson: #dc2626;
+      --crimson-dark: #991b1b;
+      --sky: #0ea5e9;
+      --border-gold: rgba(255, 204, 0, 0.4);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --focus-ring: #ffcc00;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-display: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: #f4f7f5;
+      background:
+        radial-gradient(circle at 10% 15%, rgba(255, 204, 0, 0.12), transparent 35%),
+        radial-gradient(circle at 90% 25%, rgba(16, 185, 129, 0.14), transparent 40%),
+        linear-gradient(165deg, var(--jungle-950) 0%, var(--jungle-900) 45%, var(--charcoal) 100%);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    /* NatGeo Studio Header */
+    .studio-header {
+      background: rgba(11, 13, 15, 0.94);
+      border-bottom: 3px solid var(--natgeo-gold);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .natgeo-frame {
+      width: 24px;
+      height: 34px;
+      border: 4px solid var(--natgeo-gold);
+      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(255, 204, 0, 0.35);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      color: #fff;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-text h1 span {
+      color: var(--natgeo-gold);
+    }
+
+    .brand-text p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    .header-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hud-pill {
+      background: var(--jungle-800);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--natgeo-gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-pill .val {
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, filter 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--natgeo-gold), var(--natgeo-amber));
+      color: var(--charcoal);
+      box-shadow: 0 4px 12px rgba(255, 204, 0, 0.28);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .btn-jungle {
+      background: var(--jungle-700);
+      color: #fff;
+      border: 1px solid var(--border-gold);
+    }
+
+    .btn-jungle:hover:not(:disabled) {
+      background: var(--jungle-600);
+    }
+
+    .btn-nee {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #fff;
+      border: 2px solid #bae6fd;
+    }
+
+    .btn-nee[aria-pressed="true"] {
+      background: linear-gradient(135deg, var(--natgeo-gold), #f59e0b);
+      color: var(--charcoal);
+      border-color: #fff;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+      color: #fff;
+    }
+
+    .btn-no {
+      background: linear-gradient(135deg, #ef4444, var(--crimson-dark));
+      color: #fff;
+    }
+
+    /* Floating L1-Free Survival Button */
+    .survival-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 38;
+      background: linear-gradient(135deg, var(--natgeo-gold), #f59e0b);
+      color: var(--charcoal);
+      border: 2px solid #fff;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .survival-fab:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+    }
+
+    /* Main Layout */
+    .studio-main {
+      max-width: 1160px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+
+    .control-bar {
+      background: rgba(15, 45, 35, 0.88);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .speed-select {
+      background: var(--charcoal);
+      color: #fff;
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* Tabs */
+    .tablist {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      border-bottom: 2px solid rgba(255, 204, 0, 0.25);
+      margin-bottom: 16px;
+    }
+
+    .tablist button[role="tab"] {
+      position: relative;
+      flex: none;
+      background: rgba(17, 19, 21, 0.8);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 204, 0, 0.22);
+      border-bottom: none;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tablist button[aria-selected="true"] {
+      background: var(--jungle-700);
+      color: var(--natgeo-gold);
+    }
+
+    .tablist button[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--natgeo-gold);
+    }
+
+    /* Stage Panel */
+    .panel-card {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: var(--radius-lg);
+      border: 3px solid var(--natgeo-gold);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+      padding: clamp(16px, 3vw, 28px);
+    }
+
+    .panel-header {
+      border-bottom: 2px solid rgba(8, 28, 21, 0.12);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+      color: var(--jungle-900);
+    }
+
+    .panel-header p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Monitor Box */
+    .monitor-box {
+      background: linear-gradient(145deg, var(--charcoal), var(--jungle-900));
+      color: #fff;
+      border: 2px solid var(--natgeo-gold);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .rec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--crimson);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Phase 1: Listening Radar */
+    .animal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .animal-btn {
+      background: var(--jungle-800);
+      color: #e2e8f0;
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .animal-btn[aria-pressed="true"] {
+      background: var(--natgeo-gold);
+      color: var(--charcoal);
+    }
+
+    .radar-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .radar-zone {
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px dashed rgba(255, 204, 0, 0.45);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      min-height: 150px;
+    }
+
+    .radar-zone.drag-over {
+      background: rgba(255, 204, 0, 0.16);
+      border-style: solid;
+    }
+
+    .radar-zone h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: var(--natgeo-gold);
+    }
+
+    .action-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .trait-card {
+      background: #fff;
+      color: var(--ink);
+      border: 2px solid var(--natgeo-gold);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: grab;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .trait-card .quick-btns {
+      display: inline-flex;
+      gap: 4px;
+      margin-left: 6px;
+    }
+
+    .mini-btn {
+      border: none;
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-weight: 900;
+      cursor: pointer;
+      font-size: 0.78rem;
+    }
+
+    .bonus-box {
+      background: #fef9c3;
+      border: 2px solid var(--natgeo-amber);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-top: 16px;
+      color: var(--ink);
+    }
+
+    /* Phase 2: Crazy Nature Fix */
+    .statement-card {
+      font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+      font-weight: 700;
+      margin: 10px 0;
+      color: #fff;
+    }
+
+    .fix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .fix-step {
+      background: #fff;
+      border: 2px solid rgba(8, 28, 21, 0.16);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .fix-step h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: var(--jungle-900);
+    }
+
+    .choice-stack {
+      display: grid;
+      gap: 8px;
+    }
+
+    .choice-opt {
+      text-align: left;
+      background: var(--cream-2);
+      color: var(--ink);
+      border: 2px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .choice-opt:hover:not(:disabled) {
+      border-color: var(--jungle-700);
+    }
+
+    .choice-opt.selected {
+      background: #dcfce7;
+      border-color: var(--emerald-dark);
+    }
+
+    /* Phase 3: Teleprompter */
+    .script-builder {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .builder-field label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--jungle-900);
+      margin-bottom: 5px;
+    }
+
+    .builder-field select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 2px solid rgba(8, 28, 21, 0.25);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-weight: 600;
+      background: #fff;
+    }
+
+    .teleprompter-screen {
+      background: #050607;
+      border: 3px solid var(--natgeo-gold);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      height: 220px;
+      overflow-y: auto;
+      color: #fef08a;
+      font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+      line-height: 1.7;
+      font-weight: 700;
+      scroll-behavior: smooth;
+    }
+
+    /* NEE Grado 3 Pictogram Mode */
+    .nee-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .nee-card {
+      background: #fff;
+      border: 3px solid var(--jungle-700);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .nee-emoji {
+      font-size: 3.4rem;
+      line-height: 1;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .nee-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--jungle-900);
+      margin: 0 0 12px;
+    }
+
+    .nee-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .nee-action-btn {
+      padding: 12px 8px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--jungle-700);
+      background: var(--cream-2);
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .nee-quiz-box {
+      margin-top: 18px;
+      background: var(--jungle-900);
+      color: #fff;
+      border: 3px solid var(--natgeo-gold);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .nee-giant-btns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .nee-giant-btns .btn {
+      padding: 18px;
+      font-size: 1.25rem;
+    }
+
+    .feedback-banner {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .feedback-banner.ok {
+      background: #ecfdf5;
+      border: 2px solid var(--emerald);
+      color: #065f46;
+    }
+
+    .feedback-banner.err {
+      background: #fef2f2;
+      border: 2px solid var(--crimson);
+      color: var(--crimson-dark);
+    }
+
+    /* Slide-over Field Notebook Drawer (<dialog>) */
+    dialog.notebook-drawer {
+      inset: 0 0 0 auto;
+      width: min(440px, 92vw);
+      max-width: none;
+      height: 100dvh;
+      max-height: none;
+      margin: 0 0 0 auto;
+      padding: 0;
+      border: none;
+      border-left: 4px solid var(--natgeo-gold);
+      background: var(--cream);
+      color: var(--ink);
+      box-shadow: -16px 0 40px rgba(0, 0, 0, 0.6);
+    }
+
+    dialog.notebook-drawer[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog.notebook-drawer:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog.notebook-drawer::backdrop {
+      background: rgba(5, 18, 13, 0.72);
+      backdrop-filter: blur(2px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .drawer-header {
+      background: var(--jungle-900);
+      color: #fff;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--natgeo-gold);
+    }
+
+    .drawer-header h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--natgeo-gold);
+    }
+
+    .drawer-body {
+      padding: 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .vocab-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid rgba(8, 28, 21, 0.16);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      margin-bottom: 8px;
+    }
+
+    .vocab-phonetic {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .survival-fab {
+        right: 12px;
+        bottom: 12px;
+        padding: 10px 14px;
+        font-size: 0.86rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="natgeo-frame" aria-hidden="true"></div>
+        <div class="brand-text">
+          <h1><span>National Geographic Ecuador:</span> Wildlife Documentary Host!</h1>
+          <p>U.E.P. "Gabriel Olmedo Arroba Espinoza" • 8.º Grado EGB • Docente: Mr. David</p>
+        </div>
+      </div>
+
+      <div class="header-hud">
+        <div class="hud-pill" aria-live="polite">
+          🎬 Score: <span id="hud-score" class="val">0</span>
+        </div>
+        <button type="button" id="btn-nee-mode" class="btn btn-nee" aria-pressed="false">
+          🌟 Visual Pictogram Mode (NEE)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="studio-main">
+    <section class="control-bar" aria-label="Documentary Audio Controls">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+        <button type="button" id="btn-replay" class="btn btn-gold">🔊 Replay Narration</button>
+        <label style="font-size:0.86rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;">
+          🎙️ Speed:
+          <select id="voice-speed" class="speed-select">
+            <option value="0.95" selected>Normal (0.95x)</option>
+            <option value="0.75">Slow (0.75x)</option>
+          </select>
+        </label>
+        <span id="speech-status" style="font-size:0.82rem;color:#cbd5e1;">🎙️ Web Speech en-US ready</span>
+      </div>
+      <div style="font-size:0.85rem;font-weight:700;color:var(--natgeo-gold);">
+        Grammar Focus: CAN / CANNOT + Base Verb Only!
+      </div>
+    </section>
+
+    <!-- Standard 3-Phase Studio View -->
+    <div id="standard-studio">
+      <div class="tablist" role="tablist" aria-label="Documentary Phases">
+        <button type="button" role="tab" id="tab-p1" aria-selected="true">📡 Phase 1: Listening Radar</button>
+        <button type="button" role="tab" id="tab-p2" aria-selected="false">🔧 Phase 2: Crazy Nature Fix!</button>
+        <button type="button" role="tab" id="tab-p3" aria-selected="false">🎥 Phase 3: 60s Teleprompter</button>
+      </div>
+
+      <!-- PHASE 1: LISTENING RADAR -->
+      <section id="panel-p1" role="tabpanel" aria-labelledby="tab-p1">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>Phase 1: Listening Radar — CAN vs. CANNOT</h2>
+              <p>Listen to the wildlife documentary capsule. Drag or click the buttons on each card to classify into <strong>✅ CAN DO</strong> or <strong>❌ CANNOT DO</strong>.</p>
+            </div>
+            <button type="button" id="p1-narrate-btn" class="btn btn-gold">🎧 Play Capsule Narration</button>
+          </div>
+
+          <div class="animal-tabs" role="group" aria-label="Select Ecuadorian Animal">
+            <button type="button" class="animal-btn" data-animal="condor" aria-pressed="true">🦅 Andean Condor</button>
+            <button type="button" class="animal-btn" data-animal="dolphin" aria-pressed="false">🐬 Amazon River Dolphin</button>
+            <button type="button" class="animal-btn" data-animal="sloth" aria-pressed="false">🦥 Three-Toed Sloth</button>
+            <button type="button" class="animal-btn" data-animal="chameleon" aria-pressed="false">🦎 Chameleon</button>
+          </div>
+
+          <div class="monitor-box">
+            <span class="rec-badge">● ON AIR CAPSULE</span>
+            <p id="p1-capsule-text" style="font-size:1.1rem;margin:10px 0;"></p>
+
+            <div style="font-size:0.85rem;color:var(--natgeo-gold);font-weight:700;">
+              Actions to classify (drag to a box below, or tap ✅ / ❌):
+            </div>
+            <div id="p1-pool" class="action-pool"></div>
+
+            <div class="radar-layout">
+              <div class="radar-zone" id="zone-can" data-target="can">
+                <h3>✅ CAN DO (Abilities)</h3>
+                <div class="zone-items" id="items-can"></div>
+              </div>
+              <div class="radar-zone" id="zone-cannot" data-target="cannot">
+                <h3>❌ CANNOT DO (Limitations)</h3>
+                <div class="zone-items" id="items-cannot"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bonus-box">
+            <strong>🎙️ Pronunciation Bonus Challenge (+150 pts):</strong>
+            How do you pronounce the <strong>"CH"</strong> in <strong>CHAMELEON</strong>?
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+              <button type="button" class="btn btn-jungle" onclick="checkChBonus('k')">/k/ like "ka-MÍ-lion"</button>
+              <button type="button" class="btn btn-jungle" onclick="checkChBonus('ch')">/tʃ/ like "cheese"</button>
+              <button type="button" class="btn btn-jungle" onclick="checkChBonus('sh')">/ʃ/ like "shoe"</button>
+            </div>
+            <div id="ch-bonus-msg" style="margin-top:8px;font-weight:700;"></div>
+          </div>
+
+          <div id="p1-feedback" class="feedback-banner" hidden aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- PHASE 2: CRAZY NATURE FIX -->
+      <section id="panel-p2" role="tabpanel" aria-labelledby="tab-p2" hidden>
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>Phase 2: Crazy Nature Fix! (Error Spotter)</h2>
+              <p>Each documentary line has <strong>1 Grammar Error</strong> AND <strong>1 Crazy Biological Mistake</strong>. Fix both to save the broadcast!</p>
+            </div>
+            <span class="hud-pill" style="background:var(--jungle-900);">Case <span id="p2-progress" class="val">1 / 4</span></span>
+          </div>
+
+          <div class="monitor-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <span class="rec-badge">🚨 SCRIPT ERROR DETECTED</span>
+              <button type="button" id="p2-hear-btn" class="btn btn-gold" style="padding:6px 12px;font-size:0.82rem;">🔊 Hear Crazy Line</button>
+            </div>
+            <p id="p2-statement" class="statement-card"></p>
+          </div>
+
+          <div class="fix-grid">
+            <div class="fix-step">
+              <h3>1️⃣ Fix the Grammar (CAN + Base Verb)</h3>
+              <div id="p2-grammar-opts" class="choice-stack"></div>
+            </div>
+            <div class="fix-step">
+              <h3>2️⃣ Fix the Biological Fact</h3>
+              <div id="p2-fact-opts" class="choice-stack"></div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <button type="button" id="p2-verify-btn" class="btn btn-gold">✅ Verify Both Fixes</button>
+          </div>
+
+          <div id="p2-feedback" class="feedback-banner" hidden aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- PHASE 3: LIVE DOCUMENTARY TELEPROMPTER -->
+      <section id="panel-p3" role="tabpanel" aria-labelledby="tab-p3" hidden>
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>Phase 3: Live Documentary Teleprompter (60 Seconds)</h2>
+              <p>Build your Ecuadorian wildlife script with <strong>2 CAN abilities</strong>, <strong>1 CANNOT limitation</strong>, and <strong>logical connectors</strong>.</p>
+            </div>
+            <div class="hud-pill" style="background:var(--jungle-900);">
+              ⏱️ Studio Clock: <span id="p3-clock" class="val">60s</span>
+            </div>
+          </div>
+
+          <div class="script-builder">
+            <div class="builder-field">
+              <label for="sel-animal">1. Choose Wildlife Star:</label>
+              <select id="sel-animal">
+                <option value="Andean condor">🦅 The Andean Condor</option>
+                <option value="Amazon river dolphin">🐬 The Amazon River Dolphin</option>
+                <option value="three-toed sloth">🦥 The Three-Toed Sloth</option>
+                <option value="chameleon">🦎 The Chameleon</option>
+              </select>
+            </div>
+            <div class="builder-field">
+              <label for="sel-can1">2. Ability #1 (CAN + Base Verb):</label>
+              <select id="sel-can1"></select>
+            </div>
+            <div class="builder-field">
+              <label for="sel-conn1">3. Connector #1:</label>
+              <select id="sel-conn1">
+                <option value="because">because (reason)</option>
+                <option value="first">First, (sequence)</option>
+              </select>
+            </div>
+            <div class="builder-field">
+              <label for="sel-can2">4. Ability #2 (CAN + Base Verb):</label>
+              <select id="sel-can2"></select>
+            </div>
+            <div class="builder-field">
+              <label for="sel-conn2">5. Contrast Connector:</label>
+              <select id="sel-conn2">
+                <option value="although">Although</option>
+                <option value="but">but</option>
+              </select>
+            </div>
+            <div class="builder-field">
+              <label for="sel-cannot">6. Limitation (CANNOT + Base Verb):</label>
+              <select id="sel-cannot"></select>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <button type="button" id="p3-launch-btn" class="btn btn-gold">🎬 Launch 60s Teleprompter</button>
+            <button type="button" id="p3-listen-btn" class="btn btn-jungle">🔊 Listen Model</button>
+            <button type="button" id="p3-speak-btn" class="btn btn-jungle">🎤 Practice Reading Aloud</button>
+          </div>
+
+          <div id="teleprompter" class="teleprompter-screen" aria-live="polite">
+            Select your options above and click "Launch 60s Teleprompter" to start your live National Geographic Ecuador narration!
+          </div>
+          <div id="p3-mic-msg" style="margin-top:8px;font-weight:700;color:var(--jungle-700);"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- NEE GRADO 3: VISUAL PICTOGRAM MODE -->
+    <section id="nee-studio" hidden aria-label="Visual Pictogram Mode (NEE Grado 3)">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2>🌟 Visual Pictogram Mode (NEE Grado 3)</h2>
+            <p>Tap any animal skill button! Listen to the question and choose <strong>✅ Yes, it can!</strong> or <strong>❌ No, it can't!</strong></p>
+          </div>
+          <button type="button" class="btn btn-jungle" onclick="toggleNeeMode(false)">↩️ Back to Full Studio</button>
+        </div>
+
+        <div class="nee-grid">
+          <article class="nee-card">
+            <span class="nee-emoji" aria-hidden="true">🦅</span>
+            <h3 class="nee-title">CONDOR</h3>
+            <div class="nee-actions">
+              <button type="button" class="nee-action-btn" onclick="askNee('condor', 'fly', true)">✓ FLY</button>
+              <button type="button" class="nee-action-btn" onclick="askNee('condor', 'swim', false)">✗ SWIM</button>
+            </div>
+          </article>
+
+          <article class="nee-card">
+            <span class="nee-emoji" aria-hidden="true">🐬</span>
+            <h3 class="nee-title">DOLPHIN</h3>
+            <div class="nee-actions">
+              <button type="button" class="nee-action-btn" onclick="askNee('dolphin', 'swim', true)">✓ SWIM</button>
+              <button type="button" class="nee-action-btn" onclick="askNee('dolphin', 'walk', false)">✗ WALK</button>
+            </div>
+          </article>
+
+          <article class="nee-card">
+            <span class="nee-emoji" aria-hidden="true">🦥</span>
+            <h3 class="nee-title">SLOTH</h3>
+            <div class="nee-actions">
+              <button type="button" class="nee-action-btn" onclick="askNee('sloth', 'climb', true)">✓ CLIMB</button>
+              <button type="button" class="nee-action-btn" onclick="askNee('sloth', 'run fast', false)">✗ RUN FAST</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="nee-quiz-box" id="nee-quiz-box">
+          <div id="nee-question" style="font-size:1.5rem;font-weight:900;color:var(--natgeo-gold);">
+            👆 Tap ✓ FLY, ✗ SWIM, ✓ CLIMB, or another card above!
+          </div>
+          <div class="nee-giant-btns" id="nee-answer-btns" hidden>
+            <button type="button" class="btn btn-yes" onclick="answerNee(true)">✅ Yes, it can!</button>
+            <button type="button" class="btn btn-no" onclick="answerNee(false)">❌ No, it can't!</button>
+          </div>
+          <div id="nee-feedback" style="margin-top:12px;font-size:1.15rem;font-weight:800;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed L1-Free Survival Button -->
+  <button type="button" id="btn-survival-notes" class="survival-fab" aria-haspopup="dialog" aria-controls="notebook-drawer">
+    📋 Let me check my notes!
+  </button>
+
+  <!-- Slide-Over Field Notebook Drawer (<dialog>) -->
+  <dialog id="notebook-drawer" class="notebook-drawer" closedby="any" aria-labelledby="notebook-title">
+    <div class="drawer-header">
+      <h1 id="notebook-title">📋 Field Notebook (L1-Free Help)</h1>
+      <form method="dialog">
+        <button type="submit" class="btn btn-gold" style="padding:6px 12px;" autofocus>✖ Close</button>
+      </form>
+    </div>
+    <div class="drawer-body">
+      <div style="background:#fef3c7;border:2px solid var(--natgeo-amber);border-radius:10px;padding:12px;margin-bottom:14px;">
+        <strong>🌟 Golden Grammar Rule:</strong><br>
+        <strong>CAN / CANNOT (CAN'T) + BASE VERB ONLY!</strong><br>
+        <small>✅ A condor <strong>can soar</strong>. / ❌ NOT <em>can soars</em> or <em>can to soar</em>.</small>
+      </div>
+
+      <h2 style="font-size:1rem;margin:0 0 8px;color:var(--jungle-900);">🔊 Tap to Hear Vocabulary &amp; Pronunciation:</h2>
+      <div id="notebook-vocab-list"></div>
+
+      <div style="background:#ecfdf5;border:1px solid var(--emerald);border-radius:10px;padding:10px;margin-top:12px;font-size:0.88rem;">
+        <strong>🔗 Connectors:</strong> <em>First</em> (order) • <em>because</em> (reason) • <em>although / but</em> (contrast).
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ==========================================
+      // 1. STATE & VOICE ENGINE (Web Speech API)
+      // ==========================================
+      const state = {
+        score: 0,
+        lastSpoken: 'Welcome to National Geographic Ecuador: Wildlife Documentary Host!',
+        p1Animal: 'condor',
+        p1Classified: {},
+        p2Index: 0,
+        p2PickedGrammar: null,
+        p2PickedFact: null,
+        p3TimerId: null,
+        p3ScrollId: null,
+        p3Seconds: 60,
+        neeCurrent: null
+      };
+
+      const speechStatus = document.getElementById('speech-status');
+      const speedSelect = document.getElementById('voice-speed');
+      let voices = [];
+
+      function loadVoices() {
+        if (!('speechSynthesis' in window)) return;
+        voices = window.speechSynthesis.getVoices().filter(v => v.lang.startsWith('en'));
+      }
+      if ('speechSynthesis' in window) {
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      } else {
+        speechStatus.textContent = '🔇 Speech API unavailable (Text mode)';
+      }
+
+      function speak(text) {
+        state.lastSpoken = text;
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = parseFloat(speedSelect.value) || 0.95;
+        const enUS = voices.filter(v => v.lang === 'en-US' || v.lang === 'en_US');
+        if (enUS.length) u.voice = enUS[0];
+        u.onstart = () => { speechStatus.textContent = '🔊 Narrating...'; };
+        u.onend = () => { speechStatus.textContent = '🎙️ Web Speech en-US ready'; };
+        window.speechSynthesis.speak(u);
+      }
+      window.speak = speak;
+
+      document.getElementById('btn-replay').addEventListener('click', () => speak(state.lastSpoken));
+
+      function addScore(pts) {
+        state.score += pts;
+        document.getElementById('hud-score').textContent = state.score;
+      }
+
+      // ==========================================
+      // 2. FIELD NOTEBOOK DRAWER (<dialog>)
+      // ==========================================
+      const drawer = document.getElementById('notebook-drawer');
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e, d) => {
+          const r = d.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let downOut = false;
+        drawer.addEventListener('pointerdown', e => { downOut = outside(e, drawer); });
+        drawer.addEventListener('pointerup', e => { if (downOut && outside(e, drawer)) drawer.close(); });
+      }
+      drawer.addEventListener('close', () => { drawer.returnValue = ''; });
+
+      document.getElementById('btn-survival-notes').addEventListener('click', () => {
+        speak("Let me check my notes!");
+        drawer.showModal();
+      });
+
+      const vocabList = [
+        { word: 'Andean condor', guide: '"an-DÍ-an KÓN-dor"' },
+        { word: 'Amazon river dolphin', guide: '"Á-ma-zon RÍ-ver DÓL-fin"' },
+        { word: 'three-toed sloth', guide: '"zrí-toud slóz"' },
+        { word: 'chameleon', guide: '⚠️ CH = /k/ → "ka-MÍ-lion"' },
+        { word: 'soar', guide: '"sór" (fly high without flapping)' },
+        { word: 'echolocation', guide: '"e-ko-lo-KÉI-shon"' },
+        { word: 'camouflage', guide: '"KÁ-mo-flazh"' },
+        { word: 'sprint', guide: '"sprint" (run very fast)' },
+        { word: 'climb', guide: '"kláim" (silent B)' },
+        { word: 'adaptations / endangered', guide: '"a-dap-TÉI-shonz / en-DÉIN-yerd"' }
+      ];
+
+      const vocabContainer = document.getElementById('notebook-vocab-list');
+      vocabList.forEach(v => {
+        const row = document.createElement('div');
+        row.className = 'vocab-item';
+        row.innerHTML = `
+          <div>
+            <strong>${v.word}</strong><br>
+            <span class="vocab-phonetic">${v.guide}</span>
+          </div>
+          <button type="button" class="btn btn-jungle" style="padding:6px 10px;font-size:0.8rem;">🔊 Hear</button>
+        `;
+        row.querySelector('button').addEventListener('click', () => speak(v.word.replace(' / ', ', ')));
+        vocabContainer.appendChild(row);
+      });
+
+      // ==========================================
+      // 3. TABS & NEE MODE SWITCH
+      // ==========================================
+      const tabs = [
+        { btn: document.getElementById('tab-p1'), panel: document.getElementById('panel-p1'), key: 'p1' },
+        { btn: document.getElementById('tab-p2'), panel: document.getElementById('panel-p2'), key: 'p2' },
+        { btn: document.getElementById('tab-p3'), panel: document.getElementById('panel-p3'), key: 'p3' }
+      ];
+
+      function selectTab(key) {
+        tabs.forEach(t => {
+          const active = t.key === key;
+          t.btn.setAttribute('aria-selected', String(active));
+          t.panel.hidden = !active;
+        });
+      }
+      tabs.forEach((t, i) => {
+        t.btn.addEventListener('click', () => selectTab(t.key));
+        t.btn.addEventListener('keydown', e => {
+          if (e.key === 'ArrowRight') {
+            const n = tabs[(i + 1) % tabs.length];
+            n.btn.focus(); selectTab(n.key);
+          } else if (e.key === 'ArrowLeft') {
+            const p = tabs[(i - 1 + tabs.length) % tabs.length];
+            p.btn.focus(); selectTab(p.key);
+          }
+        });
+      });
+
+      const btnNee = document.getElementById('btn-nee-mode');
+      function toggleNeeMode(forceState) {
+        const next = typeof forceState === 'boolean' ? forceState : btnNee.getAttribute('aria-pressed') !== 'true';
+        btnNee.setAttribute('aria-pressed', String(next));
+        document.getElementById('standard-studio').hidden = next;
+        document.getElementById('nee-studio').hidden = !next;
+      }
+      window.toggleNeeMode = toggleNeeMode;
+      btnNee.addEventListener('click', () => toggleNeeMode());
+
+      // ==========================================
+      // 4. PHASE 1: LISTENING RADAR (DRAG OR CLICK)
+      // ==========================================
+      const p1Data = {
+        condor: {
+          narration: 'The endangered Andean condor has huge wings, so it can soar high over the mountains. However, it cannot swim underwater.',
+          traits: [
+            { id: 'c1', label: '🦅 Soar high over the Andes', target: 'can' },
+            { id: 'c2', label: '🌊 Swim underwater', target: 'cannot' }
+          ]
+        },
+        dolphin: {
+          narration: 'The Amazon river dolphin lives in murky rivers. It can use echolocation to find fish, but it cannot walk on land.',
+          traits: [
+            { id: 'd1', label: '📡 Use echolocation', target: 'can' },
+            { id: 'd2', label: '🥾 Walk on land', target: 'cannot' }
+          ]
+        },
+        sloth: {
+          narration: 'The three-toed sloth has amazing adaptations. It can camouflage in the trees and climb slowly, although it cannot sprint fast.',
+          traits: [
+            { id: 's1', label: '🌿 Camouflage & climb trees', target: 'can' },
+            { id: 's2', label: '⚡ Sprint fast', target: 'cannot' }
+          ]
+        },
+        chameleon: {
+          narration: 'A chameleon can change skin colors to hide from predators, but it cannot fly in the sky.',
+          traits: [
+            { id: 'ch1', label: '🎨 Camouflage with colors', target: 'can' },
+            { id: 'ch2', label: '☁️ Fly in the sky', target: 'cannot' }
+          ]
+        }
+      };
+
+      const animalBtns = document.querySelectorAll('.animal-btn');
+      animalBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          animalBtns.forEach(b => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          state.p1Animal = btn.dataset.animal;
+          renderP1Animal(true);
+        });
+      });
+
+      function renderP1Animal(autoSpeak = false) {
+        const data = p1Data[state.p1Animal];
+        document.getElementById('p1-capsule-text').textContent = data.narration;
+        document.getElementById('p1-feedback').hidden = true;
+        const pool = document.getElementById('p1-pool');
+        const zoneCan = document.getElementById('items-can');
+        const zoneCannot = document.getElementById('items-cannot');
+        pool.innerHTML = '';
+        zoneCan.innerHTML = '';
+        zoneCannot.innerHTML = '';
+
+        data.traits.forEach(trait => {
+          const placed = state.p1Classified[trait.id];
+          const card = document.createElement('div');
+          card.className = 'trait-card';
+          card.draggable = !placed;
+          card.id = `trait-${trait.id}`;
+          card.innerHTML = `<span>${trait.label}</span>`;
+
+          if (!placed) {
+            card.addEventListener('dragstart', e => {
+              e.dataTransfer.setData('text/plain', trait.id);
+            });
+            const quick = document.createElement('span');
+            quick.className = 'quick-btns';
+            quick.innerHTML = `
+              <button type="button" class="mini-btn" style="background:#10b981;color:#fff;" title="CAN DO">✅</button>
+              <button type="button" class="mini-btn" style="background:#ef4444;color:#fff;" title="CANNOT DO">❌</button>
+            `;
+            quick.children[0].addEventListener('click', () => classifyTrait(trait, 'can'));
+            quick.children[1].addEventListener('click', () => classifyTrait(trait, 'cannot'));
+            card.appendChild(quick);
+            pool.appendChild(card);
+          } else {
+            (placed === 'can' ? zoneCan : zoneCannot).appendChild(card);
+          }
+        });
+
+        if (autoSpeak) speak(data.narration);
+      }
+
+      function classifyTrait(trait, chosenZone) {
+        const fb = document.getElementById('p1-feedback');
+        fb.hidden = false;
+        if (trait.target === chosenZone) {
+          state.p1Classified[trait.id] = chosenZone;
+          addScore(100);
+          fb.className = 'feedback-banner ok';
+          fb.textContent = `✅ Correct (+100)! "${trait.label}" goes in ${chosenZone === 'can' ? 'CAN DO' : 'CANNOT DO'}.`;
+          renderP1Animal(false);
+        } else {
+          fb.className = 'feedback-banner err';
+          fb.textContent = `❌ Listen again! Think: CAN this animal do "${trait.label}"?`;
+        }
+      }
+
+      document.querySelectorAll('.radar-zone').forEach(zone => {
+        zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+        zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+        zone.addEventListener('drop', e => {
+          e.preventDefault();
+          zone.classList.remove('drag-over');
+          const id = e.dataTransfer.getData('text/plain');
+          const trait = p1Data[state.p1Animal].traits.find(t => t.id === id);
+          if (trait) classifyTrait(trait, zone.dataset.target);
+        });
+      });
+
+      document.getElementById('p1-narrate-btn').addEventListener('click', () => {
+        speak(p1Data[state.p1Animal].narration);
+      });
+
+      window.checkChBonus = (choice) => {
+        const msg = document.getElementById('ch-bonus-msg');
+        if (choice === 'k') {
+          addScore(150);
+          speak('Chameleon! Ka-mi-lion!');
+          msg.style.color = '#047857';
+          msg.textContent = '🎉 Spot-on (+150)! In "chameleon", CH sounds like /k/ ("ka-MÍ-lion")!';
+        } else {
+          msg.style.color = '#991b1b';
+          msg.textContent = '❌ Not quite! Tap the /k/ sound — remember "ka-MÍ-lion"!';
+        }
+      };
+
+      renderP1Animal(false);
+
+      // ==========================================
+      // 5. PHASE 2: CRAZY NATURE FIX!
+      // ==========================================
+      const p2Cases = [
+        {
+          crazy: 'A condor can soars in the ocean.',
+          grammarOpts: ['can soar (base verb)', 'can soaring', 'can to soar'],
+          correctGrammar: 0,
+          factOpts: ['over the Andes', 'inside a cave', 'under the desert'],
+          correctFact: 0,
+          fixedSentence: 'A condor can soar over the Andes.'
+        },
+        {
+          crazy: 'A three-toed sloth can to run fast in the city.',
+          grammarOpts: ['can run (no "to")', 'cans run', 'can running'],
+          correctGrammar: 0,
+          factOpts: ['cannot sprint fast; it climbs in trees', 'can fly over rivers', 'can use echolocation'],
+          correctFact: 0,
+          fixedSentence: 'A three-toed sloth cannot sprint fast; it climbs in trees.'
+        },
+        {
+          crazy: "An Amazon river dolphin can't using echolocation in trees.",
+          grammarOpts: ['can use (base verb)', 'can uses', 'can to use'],
+          correctGrammar: 0,
+          factOpts: ['in murky rivers', 'on snowy mountains', 'in the sky'],
+          correctFact: 0,
+          fixedSentence: 'An Amazon river dolphin can use echolocation in murky rivers.'
+        },
+        {
+          crazy: 'A chameleon cans camouflages like a polar bear.',
+          grammarOpts: ['can camouflage (no -s)', 'can to camouflage', 'can camouflaging'],
+          correctGrammar: 0,
+          factOpts: ['like leaves and branches', 'like an iceberg', 'like a submarine'],
+          correctFact: 0,
+          fixedSentence: 'A chameleon can camouflage like leaves and branches.'
+        }
+      ];
+
+      function renderP2Case() {
+        const item = p2Cases[state.p2Index];
+        state.p2PickedGrammar = null;
+        state.p2PickedFact = null;
+        document.getElementById('p2-progress').textContent = `${state.p2Index + 1} / ${p2Cases.length}`;
+        document.getElementById('p2-statement').textContent = `"${item.crazy}"`;
+        document.getElementById('p2-feedback').hidden = true;
+
+        const gBox = document.getElementById('p2-grammar-opts');
+        const fBox = document.getElementById('p2-fact-opts');
+        gBox.innerHTML = '';
+        fBox.innerHTML = '';
+
+        item.grammarOpts.forEach((opt, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'choice-opt';
+          b.textContent = opt;
+          b.addEventListener('click', () => {
+            Array.from(gBox.children).forEach(x => x.classList.remove('selected'));
+            b.classList.add('selected');
+            state.p2PickedGrammar = idx;
+          });
+          gBox.appendChild(b);
+        });
+
+        item.factOpts.forEach((opt, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'choice-opt';
+          b.textContent = opt;
+          b.addEventListener('click', () => {
+            Array.from(fBox.children).forEach(x => x.classList.remove('selected'));
+            b.classList.add('selected');
+            state.p2PickedFact = idx;
+          });
+          fBox.appendChild(b);
+        });
+      }
+
+      document.getElementById('p2-hear-btn').addEventListener('click', () => {
+        speak(p2Cases[state.p2Index].crazy);
+      });
+
+      document.getElementById('p2-verify-btn').addEventListener('click', () => {
+        const item = p2Cases[state.p2Index];
+        const fb = document.getElementById('p2-feedback');
+        fb.hidden = false;
+
+        if (state.p2PickedGrammar === null || state.p2PickedFact === null) {
+          fb.className = 'feedback-banner err';
+          fb.textContent = '⚠️ Please select 1 Grammar Fix AND 1 Biological Fact Fix!';
+          return;
+        }
+
+        if (state.p2PickedGrammar === item.correctGrammar && state.p2PickedFact === item.correctFact) {
+          addScore(150);
+          speak(item.fixedSentence);
+          fb.className = 'feedback-banner ok';
+          const isLast = state.p2Index >= p2Cases.length - 1;
+          fb.innerHTML = `
+            <span>🌟 Broadcast Saved (+150)! "${item.fixedSentence}"</span>
+            <button type="button" id="p2-next-btn" class="btn btn-gold">
+              ${isLast ? '🎥 Go to Phase 3 Teleprompter' : 'Next Case ➡️'}
+            </button>
+          `;
+          document.getElementById('p2-next-btn').addEventListener('click', () => {
+            if (isLast) {
+              selectTab('p3');
+            } else {
+              state.p2Index += 1;
+              renderP2Case();
+            }
+          });
+        } else {
+          fb.className = 'feedback-banner err';
+          fb.textContent = '❌ Check both columns! Remember: CAN + Base Verb (no -s, no "to") and real Ecuadorian biology.';
+        }
+      });
+
+      renderP2Case();
+
+      // ==========================================
+      // 6. PHASE 3: LIVE DOCUMENTARY TELEPROMPTER
+      // ==========================================
+      const p3Options = {
+        'Andean condor': {
+          can1: ['soar high over the Andes', 'glide for hours without flapping'],
+          can2: ['spot food from far away', 'adapt to cold mountain winds'],
+          cannot: ['swim underwater', 'survive without protected habitats']
+        },
+        'Amazon river dolphin': {
+          can1: ['use echolocation in murky rivers', 'swim through flooded forests'],
+          can2: ['turn its flexible neck', 'hunt fish in the dark'],
+          cannot: ['walk on land', 'live in dry deserts']
+        },
+        'three-toed sloth': {
+          can1: ['camouflage in green treetops', 'climb slowly with strong claws'],
+          can2: ['hang upside down safely', 'save energy all day'],
+          cannot: ['sprint fast on the ground', 'fly in the sky']
+        },
+        'chameleon': {
+          can1: ['camouflage with changing colors', 'move its eyes in two directions'],
+          can2: ['catch insects with its fast tongue', 'climb thin branches'],
+          cannot: ['live in freezing snow', 'swim across the ocean']
+        }
+      };
+
+      const selAnimal = document.getElementById('sel-animal');
+      const selCan1 = document.getElementById('sel-can1');
+      const selCan2 = document.getElementById('sel-can2');
+      const selCannot = document.getElementById('sel-cannot');
+
+      function populateP3Selects() {
+        const cfg = p3Options[selAnimal.value];
+        const fill = (el, arr) => {
+          el.innerHTML = arr.map(v => `<option value="${v}">${v}</option>`).join('');
+        };
+        fill(selCan1, cfg.can1);
+        fill(selCan2, cfg.can2);
+        fill(selCannot, cfg.cannot);
+      }
+      selAnimal.addEventListener('change', populateP3Selects);
+      populateP3Selects();
+
+      function buildScriptText() {
+        const animal = selAnimal.value;
+        const can1 = selCan1.value;
+        const conn1 = document.getElementById('sel-conn1').value;
+        const can2 = selCan2.value;
+        const conn2 = document.getElementById('sel-conn2').value;
+        const cannot = selCannot.value;
+
+        const part1 = conn1 === 'first'
+          ? `First, the ${animal} can ${can1}. Also, it can ${can2}.`
+          : `The ${animal} can ${can1} because of its special adaptations, and it can ${can2}.`;
+        const part2 = conn2 === 'although'
+          ? `Although it is amazing in Ecuador, it cannot ${cannot}.`
+          : `It is amazing in Ecuador, but it cannot ${cannot}.`;
+
+        return `Welcome to National Geographic Ecuador! Today we explore the ${animal}. ${part1} ${part2} Let's protect our endangered wildlife!`;
+      }
+
+      document.getElementById('p3-launch-btn').addEventListener('click', () => {
+        clearInterval(state.p3TimerId);
+        clearInterval(state.p3ScrollId);
+        const screen = document.getElementById('teleprompter');
+        const script = buildScriptText();
+        screen.textContent = script;
+        screen.scrollTop = 0;
+
+        state.p3Seconds = 60;
+        document.getElementById('p3-clock').textContent = '60s';
+        addScore(100);
+
+        state.p3TimerId = setInterval(() => {
+          state.p3Seconds -= 1;
+          document.getElementById('p3-clock').textContent = `${state.p3Seconds}s`;
+          if (state.p3Seconds <= 0) clearInterval(state.p3TimerId);
+        }, 1000);
+
+        state.p3ScrollId = setInterval(() => {
+          if (screen.scrollTop + screen.clientHeight < screen.scrollHeight) {
+            screen.scrollTop += 1;
+          }
+        }, 140);
+      });
+
+      document.getElementById('p3-listen-btn').addEventListener('click', () => {
+        const script = buildScriptText();
+        document.getElementById('teleprompter').textContent = script;
+        speak(script);
+      });
+
+      document.getElementById('p3-speak-btn').addEventListener('click', () => {
+        const msg = document.getElementById('p3-mic-msg');
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          msg.textContent = '🗣️ Read the teleprompter aloud like a National Geographic host! (Mic recognition unavailable in this browser.)';
+          return;
+        }
+        const rec = new SR();
+        rec.lang = 'en-US';
+        msg.textContent = '🎤 Recording live... Read your 60s script aloud!';
+        rec.onresult = e => {
+          msg.textContent = `🌟 Great broadcast! Heard: "${e.results[0][0].transcript}"`;
+          addScore(100);
+        };
+        rec.onerror = () => {
+          msg.textContent = '🗣️ Read your script aloud to your class or partner!';
+        };
+        rec.start();
+      });
+
+      // ==========================================
+      // 7. NEE GRADO 3: VISUAL PICTOGRAM MODE
+      // ==========================================
+      window.askNee = (animal, action, canDo) => {
+        state.neeCurrent = { animal, action, canDo };
+        const q = `Can the ${animal} ${action}?`;
+        document.getElementById('nee-question').textContent = `🎙️ "${q}"`;
+        document.getElementById('nee-answer-btns').hidden = false;
+        document.getElementById('nee-feedback').textContent = '';
+        speak(q);
+      };
+
+      window.answerNee = (pickedYes) => {
+        if (!state.neeCurrent) return;
+        const { animal, action, canDo } = state.neeCurrent;
+        const fb = document.getElementById('nee-feedback');
+        if (pickedYes === canDo) {
+          addScore(100);
+          const praise = canDo
+            ? `🌟 Awesome! Yes, the ${animal} can ${action}!`
+            : `🌟 Great job! No, the ${animal} can't ${action}!`;
+          fb.style.color = '#6ee7b7';
+          fb.textContent = praise;
+          speak(praise.replace('🌟 ', ''));
+        } else {
+          const hint = `Try again! Think about the ${animal}.`;
+          fb.style.color = '#fca5a5';
+          fb.textContent = `💡 ${hint}`;
+          speak(hint);
+        }
+      };
+    })();
+  </script>
+</body>
+</html>
