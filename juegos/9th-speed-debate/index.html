@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Speed Debate Ring: Which Option Is Better? — 9th Grade EFL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Confetti Layer -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation Bar -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">🥊</div>
+        <div class="brand-copy">
+          <span class="brand-kicker">9th Grade EFL • Comparatives &amp; Superlatives</span>
+          <h1 class="brand-title">The Speed Debate Ring: <span class="brand-accent">Which Option Is Better?</span></h1>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="Game Modes">
+        <button
+          type="button"
+          class="mode-tab active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-trap"
+          id="tab-trap"
+          data-mode="trap"
+        >
+          <span aria-hidden="true">🚨</span>
+          <span>1. Grammar Trap Alarm</span>
+        </button>
+
+        <button
+          type="button"
+          class="mode-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-ring"
+          id="tab-ring"
+          data-mode="ring"
+        >
+          <span aria-hidden="true">⚡</span>
+          <span>2. 3-Round Debate Ring</span>
+        </button>
+
+        <button
+          type="button"
+          class="mode-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-custom"
+          id="tab-custom"
+          data-mode="custom"
+        >
+          <span aria-hidden="true">🏆</span>
+          <span>3. Build Your Own Champion</span>
+        </button>
+      </nav>
+
+      <button
+        type="button"
+        id="sfx-toggle-btn"
+        class="sfx-pill-btn"
+        aria-pressed="true"
+        title="Toggle boxing bell and buzzer sound effects"
+      >
+        <span id="sfx-icon" aria-hidden="true">🔔</span>
+        <span id="sfx-label">SFX On</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="main-container">
+
+    <!-- =========================================================
+         MODE 1: GRAMMAR TRAP ALARM (REGULAR & IRREGULAR CHAMPIONS)
+         ========================================================= -->
+    <section
+      id="panel-trap"
+      class="game-panel active"
+      role="tabpanel"
+      aria-labelledby="tab-trap"
+    >
+      <div class="panel-header-row">
+        <div>
+          <span class="eyebrow">Mode 1 • Regular &amp; Irregular Champions</span>
+          <h2 class="panel-title">🚨 Grammar Trap Alarm</h2>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <span class="stat-label">Score</span>
+            <strong id="trap-score" class="stat-val">0</strong>
+          </div>
+          <div class="stat-card stat-amber">
+            <span class="stat-label">Streak</span>
+            <strong id="trap-streak" class="stat-val">0 🔥</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Grammar Champions Strip -->
+      <div class="rules-strip" aria-label="Comparative and Superlative Rules">
+        <div class="rule-chip chip-blue">
+          <strong>Short:</strong> -er / -est <em>(bigger / calmest)</em>
+        </div>
+        <div class="rule-chip chip-blue">
+          <strong>-Y →</strong> -ier / -iest <em>(noisier)</em>
+        </div>
+        <div class="rule-chip chip-emerald">
+          <strong>Long:</strong> more / the most <em>(more expensive)</em>
+        </div>
+        <button type="button" class="rule-chip chip-amber clickable-chip" data-speak="good, better than, the best">
+          🔊 <strong>good → better → best</strong> ("BÉ-rer dan" / "de bést")
+        </button>
+        <button type="button" class="rule-chip chip-red clickable-chip" data-speak="bad, worse than, the worst">
+          🔊 <strong>bad → worse → worst</strong> ("guérs dan" / "de guérst")
+        </button>
+      </div>
+
+      <!-- Round Selector Dots -->
+      <div class="round-dots" id="trap-round-dots" aria-label="Select Grammar Round"></div>
+
+      <!-- Main Arena Card -->
+      <div class="card trap-arena-card">
+        <div class="arena-top-bar">
+          <div class="badge-group">
+            <span id="trap-round-badge" class="badge-blue">ROUND 1 OF 8</span>
+            <span id="trap-rule-tag" class="badge-amber">Irregular Champion</span>
+          </div>
+          <button type="button" id="trap-listen-btn" class="tts-btn">
+            🔊 Listen to Sentence
+          </button>
+        </div>
+
+        <!-- Sentence Display -->
+        <div class="sentence-stage" id="trap-sentence-stage">
+          <p id="trap-sentence-text" class="stage-sentence"></p>
+        </div>
+
+        <!-- Step 1 Decision Buttons: VALID vs GRAMMAR TRAP -->
+        <div id="trap-decision-row" class="decision-grid">
+          <button type="button" id="btn-choose-valid" class="decision-btn btn-valid">
+            <span class="decision-icon" aria-hidden="true">✅</span>
+            <div>
+              <strong>VALID</strong>
+              <span>This sentence is 100% correct!</span>
+            </div>
+          </button>
+
+          <button type="button" id="btn-choose-trap" class="decision-btn btn-trap">
+            <span class="decision-icon" aria-hidden="true">🚨</span>
+            <div>
+              <strong>GRAMMAR TRAP!</strong>
+              <span>Spot the mistake &amp; fix it!</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Step 2: 3 Multiple-Choice Fixes (revealed when sentence is a trap) -->
+        <div id="trap-fix-panel" class="fix-panel hidden">
+          <div class="fix-panel-header">
+            <span class="fix-alert-tag">🔧 TRAP CAUGHT! PICK THE CHAMPION FIX:</span>
+            <span id="trap-phonetic-hint" class="phonetic-pill hidden"></span>
+          </div>
+          <div id="trap-fix-options" class="fix-options-grid"></div>
+        </div>
+
+        <!-- Feedback & Next Row -->
+        <div id="trap-feedback" class="feedback-box hidden" role="status" aria-live="polite"></div>
+
+        <div class="arena-footer-row">
+          <button type="button" id="trap-listen-correct-btn" class="btn btn-soft-blue hidden">
+            🔊 Listen to Champion Sentence
+          </button>
+          <button type="button" id="trap-next-btn" class="btn btn-primary btn-lg hidden">
+            Next Challenge ➡️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODE 2: 3-ROUND SPEED DEBATE RING
+         ========================================================= -->
+    <section
+      id="panel-ring"
+      class="game-panel"
+      role="tabpanel"
+      aria-labelledby="tab-ring"
+    >
+      <div class="panel-header-row">
+        <div>
+          <span class="eyebrow">Mode 2 • Live Class Versus Arena</span>
+          <h2 class="panel-title">⚡ 3-Round Speed Debate Ring</h2>
+        </div>
+
+        <div class="round-switcher" role="group" aria-label="Choose Debate Round">
+          <button type="button" class="round-switch-btn active" data-round="0">
+            💻 Round 1: Tech
+          </button>
+          <button type="button" class="round-switch-btn" data-round="1">
+            🌋 Round 2: Cities
+          </button>
+          <button type="button" class="round-switch-btn" data-round="2">
+            🍲 Round 3: Cuisine
+          </button>
+        </div>
+      </div>
+
+      <!-- Battle Arena Card -->
+      <div class="card arena-battle-card">
+        <div class="battle-header">
+          <div>
+            <span id="ring-category-badge" class="badge-blue">ROUND 1 • TECHNOLOGY</span>
+            <h3 id="ring-matchup-title" class="matchup-title">Laptop vs. Tablet for School</h3>
+          </div>
+          <div class="battle-vote-meta">
+            <span>🗳️ Class Votes: <strong id="ring-total-votes">0</strong></span>
+            <button type="button" id="ring-reset-votes" class="btn btn-soft-slate btn-sm">
+              Clear Votes
+            </button>
+          </div>
+        </div>
+
+        <!-- Contenders Grid (2 or 3 columns dynamically) -->
+        <div id="ring-contenders-grid" class="contenders-grid"></div>
+
+        <!-- Animated Tug-of-War Progress Bar -->
+        <div class="tug-of-war-wrap">
+          <div class="tug-header">
+            <span class="tug-label">🔥 LIVE CHAT TUG-OF-WAR</span>
+            <strong id="ring-leader-label" class="tug-leader">Cast votes from the chat!</strong>
+          </div>
+          <div id="ring-tug-bar" class="tug-bar-track" aria-label="Live vote distribution"></div>
+        </div>
+
+        <!-- Vocabulary Clues Bar -->
+        <div class="clues-bar">
+          <span class="clues-title">💡 Power Adjectives (Click to Listen):</span>
+          <div id="ring-clues-list" class="clues-pills"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Split: 3-Step Debate Formula + 30-Second Debate Bell -->
+      <div class="debate-bottom-grid">
+        <!-- Interactive 3-Step Debate Formula -->
+        <div class="card formula-card">
+          <div class="formula-header">
+            <div>
+              <span class="eyebrow">Speaking Scaffold • Click Steps as You Speak</span>
+              <h3 class="card-subtitle">🎤 3-Step Debate Formula</h3>
+            </div>
+            <div class="formula-controls">
+              <button type="button" id="ring-next-step-btn" class="btn btn-emerald btn-sm">
+                ▶ Light Up Next Step
+              </button>
+              <button type="button" id="ring-reset-step-btn" class="btn btn-soft-slate btn-sm">
+                ↺ Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="formula-steps" id="ring-formula-steps">
+            <div class="formula-step active-step" data-step="0">
+              <div class="step-top">
+                <span class="step-pill pill-blue">STEP 1 • OPINE</span>
+                <button type="button" class="tts-btn tts-sm" data-speak="In my opinion, I think that...">
+                  🔊 Listen
+                </button>
+              </div>
+              <p class="step-frame">"In my opinion, <span class="frame-blank">[Option A]</span> is awesome!"</p>
+            </div>
+
+            <div class="formula-step" data-step="1">
+              <div class="step-top">
+                <span class="step-pill pill-amber">STEP 2 • COMPARE</span>
+                <button type="button" class="tts-btn tts-sm" data-speak="It is better than the other option because...">
+                  🔊 Listen
+                </button>
+              </div>
+              <p class="step-frame">"...is <span class="frame-blank">[adjective + than]</span> <span class="frame-blank">[Option B]</span>!"</p>
+            </div>
+
+            <div class="formula-step" data-step="2">
+              <div class="step-top">
+                <span class="step-pill pill-emerald">STEP 3 • CROWN #1</span>
+                <button type="button" class="tts-btn tts-sm" data-speak="It is the best of all!">
+                  🔊 Listen
+                </button>
+              </div>
+              <p class="step-frame">"...is the <span class="frame-blank">[superlative]</span> of all!"</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 30-Second Debate Bell Timer -->
+        <div class="card bell-timer-card">
+          <span class="eyebrow">⏱️ SPEED DEBATE CLOCK</span>
+          <h3 class="card-subtitle">🔔 30-Second Debate Bell</h3>
+
+          <div class="ring-timer-wrap">
+            <svg class="ring-timer-svg" viewBox="0 0 150 150" aria-hidden="true">
+              <circle class="timer-bg-track" cx="75" cy="75" r="62" />
+              <circle id="ring-timer-circle" class="timer-fg-progress" cx="75" cy="75" r="62" />
+            </svg>
+            <div class="ring-timer-readout">
+              <strong id="ring-timer-seconds">30</strong>
+              <span>seconds</span>
+            </div>
+          </div>
+
+          <p id="ring-timer-status" class="timer-status-text">Ready in the ring!</p>
+
+          <div class="timer-btn-row">
+            <button type="button" id="ring-timer-start" class="btn btn-amber">
+              🔔 Ring Bell &amp; Start
+            </button>
+            <button type="button" id="ring-timer-reset" class="btn btn-soft-slate">
+              ↺ Reset
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODE 3: BUILD YOUR OWN CHAMPION (OPEN CHALLENGE)
+         ========================================================= -->
+    <section
+      id="panel-custom"
+      class="game-panel"
+      role="tabpanel"
+      aria-labelledby="tab-custom"
+    >
+      <div class="panel-header-row">
+        <div>
+          <span class="eyebrow">Mode 3 • Open Classroom Challenge</span>
+          <h2 class="panel-title">🏆 Build Your Own Champion</h2>
+        </div>
+      </div>
+
+      <!-- Generator Card -->
+      <div class="card generator-card" id="custom-generator-card">
+        <h3 class="card-subtitle">1. Pick a Category</h3>
+        <div class="category-pills" id="custom-category-pills" role="group" aria-label="Debate Categories">
+          <button type="button" class="cat-pill active" data-cat="Video Games" data-a="Minecraft" data-b="Fortnite" data-emoji-a="⛏️" data-emoji-b="🎮">
+            🎮 Video Games
+          </button>
+          <button type="button" class="cat-pill" data-cat="Soccer Teams" data-a="Barcelona SC" data-b="LDU Quito" data-emoji-a="⚽" data-emoji-b="🏆">
+            ⚽ Soccer Teams
+          </button>
+          <button type="button" class="cat-pill" data-cat="School Subjects" data-a="English" data-b="Math" data-emoji-a="🗣️" data-emoji-b="➗">
+            📚 School Subjects
+          </button>
+          <button type="button" class="cat-pill" data-cat="Snacks" data-a="Empanadas" data-b="Chifles" data-emoji-a="🥟" data-emoji-b="🍌">
+            🍿 Snacks
+          </button>
+        </div>
+
+        <form id="custom-battle-form" class="custom-battle-form">
+          <div class="contender-inputs-grid">
+            <div class="input-card input-blue">
+              <label for="custom-contender-a">🔵 Contender 1</label>
+              <input type="text" id="custom-contender-a" value="Minecraft" maxlength="40" required placeholder="Type Contender 1..." />
+            </div>
+
+            <div class="vs-badge-circle" aria-hidden="true">VS</div>
+
+            <div class="input-card input-amber">
+              <label for="custom-contender-b">🟠 Contender 2</label>
+              <input type="text" id="custom-contender-b" value="Fortnite" maxlength="40" required placeholder="Type Contender 2..." />
+            </div>
+          </div>
+
+          <div class="launch-row">
+            <button type="submit" class="btn btn-primary btn-xl">
+              🔔 Launch Live 30-Second Speed Debate!
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Live Custom Debate Arena (shown after launching) -->
+      <div id="custom-live-arena" class="hidden">
+        <div class="card arena-battle-card">
+          <div class="battle-header">
+            <div>
+              <span id="custom-arena-cat" class="badge-emerald">LIVE CHALLENGE • VIDEO GAMES</span>
+              <h3 id="custom-arena-title" class="matchup-title">Minecraft vs. Fortnite</h3>
+            </div>
+            <div class="battle-vote-meta">
+              <span>🗳️ Votes: <strong id="custom-total-votes">0</strong></span>
+              <button type="button" id="custom-edit-btn" class="btn btn-soft-blue btn-sm">
+                ✏️ Change Contenders
+              </button>
+            </div>
+          </div>
+
+          <div id="custom-contenders-grid" class="contenders-grid"></div>
+
+          <div class="tug-of-war-wrap">
+            <div class="tug-header">
+              <span class="tug-label">🔥 LIVE CHAT TUG-OF-WAR</span>
+              <strong id="custom-leader-label" class="tug-leader">Tally student votes!</strong>
+            </div>
+            <div id="custom-tug-bar" class="tug-bar-track"></div>
+          </div>
+        </div>
+
+        <div class="debate-bottom-grid">
+          <!-- Custom 3-Step Debate Formula -->
+          <div class="card formula-card">
+            <div class="formula-header">
+              <div>
+                <span class="eyebrow">Live Speaking Scaffold</span>
+                <h3 class="card-subtitle">🎤 3-Step Debate Formula</h3>
+              </div>
+              <div class="formula-controls">
+                <button type="button" id="custom-next-step-btn" class="btn btn-emerald btn-sm">
+                  ▶ Light Up Next Step
+                </button>
+                <button type="button" id="custom-reset-step-btn" class="btn btn-soft-slate btn-sm">
+                  ↺ Reset
+                </button>
+              </div>
+            </div>
+
+            <div class="formula-steps" id="custom-formula-steps">
+              <div class="formula-step active-step" data-step="0">
+                <div class="step-top">
+                  <span class="step-pill pill-blue">STEP 1 • OPINE</span>
+                  <button type="button" id="custom-step1-tts" class="tts-btn tts-sm">🔊 Listen</button>
+                </div>
+                <p id="custom-step1-text" class="step-frame"></p>
+              </div>
+
+              <div class="formula-step" data-step="1">
+                <div class="step-top">
+                  <span class="step-pill pill-amber">STEP 2 • COMPARE</span>
+                  <button type="button" id="custom-step2-tts" class="tts-btn tts-sm">🔊 Listen</button>
+                </div>
+                <p id="custom-step2-text" class="step-frame"></p>
+              </div>
+
+              <div class="formula-step" data-step="2">
+                <div class="step-top">
+                  <span class="step-pill pill-emerald">STEP 3 • CROWN #1</span>
+                  <button type="button" id="custom-step3-tts" class="tts-btn tts-sm">🔊 Listen</button>
+                </div>
+                <p id="custom-step3-text" class="step-frame"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom 30-Second Debate Bell -->
+          <div class="card bell-timer-card">
+            <span class="eyebrow">⏱️ OPEN CHALLENGE CLOCK</span>
+            <h3 class="card-subtitle">🔔 30-Second Debate Bell</h3>
+
+            <div class="ring-timer-wrap">
+              <svg class="ring-timer-svg" viewBox="0 0 150 150" aria-hidden="true">
+                <circle class="timer-bg-track" cx="75" cy="75" r="62" />
+                <circle id="custom-timer-circle" class="timer-fg-progress" cx="75" cy="75" r="62" />
+              </svg>
+              <div class="ring-timer-readout">
+                <strong id="custom-timer-seconds">30</strong>
+                <span>seconds</span>
+              </div>
+            </div>
+
+            <p id="custom-timer-status" class="timer-status-text">Ready in the ring!</p>
+
+            <div class="timer-btn-row">
+              <button type="button" id="custom-timer-start" class="btn btn-amber">
+                🔔 Ring Bell &amp; Start
+              </button>
+              <button type="button" id="custom-timer-reset" class="btn btn-soft-slate">
+                ↺ Reset
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       PERSISTENT FLOATING SURVIVAL PHRASES BAR (BOTTOM)
+       ========================================================= -->
+  <div class="survival-dock" role="region" aria-label="Debate Survival Phrases">
+    <span class="dock-label">🎙️ Survival Phrases:</span>
+    <button
+      type="button"
+      class="survival-pill pill-opinion"
+      data-speak="In my opinion, I think that..."
+    >
+      <span aria-hidden="true">💬</span>
+      <span>"In my opinion, I think that..."</span>
+      <span class="pill-audio-tag" aria-hidden="true">🔊</span>
+    </button>
+
+    <button
+      type="button"
+      class="survival-pill pill-rebuttal"
+      data-speak="I see your point, but..."
+    >
+      <span aria-hidden="true">🤝</span>
+      <span>"I see your point, but..."</span>
+      <span class="pill-audio-tag" aria-hidden="true">🔊</span>
+    </button>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
