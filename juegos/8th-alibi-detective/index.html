@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alibi Detective HQ: Yesterday vs. Every Day! — 8th Grade EFL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Confetti Layer -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Dark Navy Detective Header -->
+  <header class="detective-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">🕵️‍♂️</div>
+        <div class="brand-copy">
+          <span class="brand-kicker">8th Grade EFL • Case File #08</span>
+          <h1 class="brand-title">Alibi Detective HQ: <span class="hl-orange">Yesterday</span> vs. <span class="hl-blue">Every Day!</span></h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="sfx-toggle-btn"
+          class="header-pill-btn"
+          aria-pressed="true"
+          title="Toggle detective sound effects"
+        >
+          <span id="sfx-icon" aria-hidden="true">🔊</span>
+          <span id="sfx-label">SFX On</span>
+        </button>
+
+        <button
+          type="button"
+          id="visual-mode-toggle"
+          class="visual-mode-btn"
+          aria-pressed="false"
+        >
+          <span aria-hidden="true">🌟</span>
+          <span>Chief Detective Visual Mode (Simplified)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs-bar">
+      <nav class="tabs-inner" role="tablist" aria-label="Detective HQ Missions">
+        <button
+          type="button"
+          class="nav-tab active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="tab-radar"
+          id="btn-tab-radar"
+          data-tab="radar"
+        >
+          <span aria-hidden="true">📡</span>
+          <span>1. Time Marker Radar</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab-phonetics"
+          id="btn-tab-phonetics"
+          data-tab="phonetics"
+        >
+          <span aria-hidden="true">🗣️</span>
+          <span>2. Speak Like a Native &amp; Negative Rule</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab-case"
+          id="btn-tab-case"
+          data-tab="case"
+        >
+          <span aria-hidden="true">🏆</span>
+          <span>3. The Golden Trophy Case</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Pastel Light-Blue Workspace -->
+  <main class="workspace" id="main-workspace">
+
+    <!-- Color-Coded Grammar Key Strip -->
+    <div class="grammar-legend" aria-label="Grammar Color Key">
+      <div class="legend-pill legend-blue">
+        <span class="legend-dot dot-blue" aria-hidden="true"></span>
+        <span><strong>BLUE = Present Routine</strong> • DO / DOES • Every day / Usually</span>
+      </div>
+      <div class="legend-pill legend-orange">
+        <span class="legend-dot dot-orange" aria-hidden="true"></span>
+        <span><strong>ORANGE = Past</strong> • DID / DIDN'T • Yesterday / Last night</span>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 1: TIME MARKER RADAR (LISTENING & SPEED GAME)
+         ========================================================= -->
+    <section
+      id="tab-radar"
+      class="tab-panel active"
+      role="tabpanel"
+      aria-labelledby="btn-tab-radar"
+    >
+      <div class="section-header-row">
+        <div>
+          <span class="eyebrow">Mission 1 • Listening &amp; Speed Radar</span>
+          <h2 class="section-title">📡 Time Marker Radar</h2>
+        </div>
+
+        <div class="radar-top-controls">
+          <label class="toggle-switch-pill" for="listening-only-toggle">
+            <input type="checkbox" id="listening-only-toggle" />
+            <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+            <span class="toggle-label">🎧 Hide Text (Listening Only Mode)</span>
+          </label>
+
+          <div class="mini-stat-box">
+            <span class="mini-stat-label">Score</span>
+            <strong id="radar-score" class="mini-stat-val">0</strong>
+          </div>
+          <div class="mini-stat-box stat-amber">
+            <span class="mini-stat-label">Streak</span>
+            <strong id="radar-streak" class="mini-stat-val">0 🔥</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Round Progress Dots -->
+      <div class="round-dots-row" id="radar-round-dots" aria-label="Radar Rounds 1 to 10"></div>
+
+      <!-- Detective Radar Console Card -->
+      <div class="card radar-console-card">
+        <div class="radar-screen-wrap">
+          <!-- Animated Radar Dish Visual -->
+          <div class="radar-dish" id="radar-dish" aria-hidden="true">
+            <div class="radar-ring ring-1"></div>
+            <div class="radar-ring ring-2"></div>
+            <div class="radar-ring ring-3"></div>
+            <div class="radar-cross-h"></div>
+            <div class="radar-cross-v"></div>
+            <div class="radar-sweep"></div>
+            <div class="radar-blip" id="radar-blip"></div>
+          </div>
+
+          <!-- Radar Readout Area -->
+          <div class="radar-readout">
+            <div class="radar-readout-top">
+              <span id="radar-round-badge" class="navy-badge">SIGNAL 1 OF 10</span>
+              <div class="radar-audio-btns">
+                <button type="button" id="radar-play-clue-btn" class="btn btn-radar-audio">
+                  🔊 Play Audio Clue
+                </button>
+                <button type="button" id="radar-reveal-text-btn" class="btn btn-ghost-light hidden">
+                  👁️ Reveal Text
+                </button>
+              </div>
+            </div>
+
+            <div id="radar-sentence-box" class="radar-sentence-box">
+              <p id="radar-sentence-text" class="radar-sentence-text"></p>
+              <p id="radar-listening-mask" class="radar-listening-mask hidden">
+                🎧 <strong>LISTENING ONLY MODE</strong><br />
+                <span>Press "Play Audio Clue" and listen for the Time Marker!</span>
+              </p>
+            </div>
+
+            <div id="radar-feedback" class="radar-feedback hidden" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Two Giant Color-Coded Choice Buttons -->
+        <div class="radar-choices-grid">
+          <button type="button" id="radar-btn-routine" class="giant-choice-btn choice-blue">
+            <span class="choice-symbol" aria-hidden="true">🔵</span>
+            <div class="choice-text-group">
+              <span class="choice-kicker">BLUE CIRCLE • PRESENT ROUTINE</span>
+              <strong class="choice-main">DO / DOES</strong>
+              <span class="choice-sub">every day • usually • on weekdays</span>
+            </div>
+          </button>
+
+          <button type="button" id="radar-btn-past" class="giant-choice-btn choice-orange">
+            <span class="choice-symbol" aria-hidden="true">🟠👈</span>
+            <div class="choice-text-group">
+              <span class="choice-kicker">ORANGE THUMB BACK • PAST</span>
+              <strong class="choice-main">DID</strong>
+              <span class="choice-sub">yesterday • last night • last weekend</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Next Signal Row -->
+        <div class="radar-footer-row">
+          <button type="button" id="radar-listen-full-btn" class="btn btn-blue-soft hidden">
+            🔊 Listen to Full Question
+          </button>
+          <button type="button" id="radar-next-btn" class="btn btn-navy btn-lg hidden">
+            Next Radar Signal ➡️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: SPEAK LIKE A NATIVE & GOLDEN NEGATIVE RULE
+         ========================================================= -->
+    <section
+      id="tab-phonetics"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="btn-tab-phonetics"
+    >
+      <!-- PART A: Phonetics Soundboard -->
+      <div class="section-header-row">
+        <div>
+          <span class="eyebrow">Mission 2A • Undercover Pronunciation</span>
+          <h2 class="section-title">🗣️ Part A: Speak Like a Native (Phonetics Soundboard)</h2>
+        </div>
+      </div>
+
+      <div class="soundboard-grid">
+        <!-- Card 1: Did you...? -->
+        <article class="card sound-card">
+          <div class="sound-card-top">
+            <span class="badge-orange">LINKED SPEECH</span>
+            <button type="button" class="tts-pill" data-speak="Did you visit the museum?">
+              🔊 Example
+            </button>
+          </div>
+          <h3 class="sound-word">"Did you...?"</h3>
+          <div class="phonetic-callout">
+            <span class="phonetic-arrow" aria-hidden="true">➡️</span>
+            <div>
+              <strong class="phonetic-guide">"Didja...?"</strong>
+              <span class="ipa-tag">/ˈdɪdʒ.uː/</span>
+            </div>
+          </div>
+          <p class="sound-tip">Native speakers blend <strong>d + y</strong> into a soft <strong>"j"</strong> sound!</p>
+          <button type="button" class="btn btn-orange sound-play-btn" data-speak="Did you? Did you visit the museum?">
+            🎧 Listen &amp; Repeat
+          </button>
+        </article>
+
+        <!-- Card 2: Cooked -->
+        <article class="card sound-card">
+          <div class="sound-card-top">
+            <span class="badge-orange">FINAL /t/ SOUND</span>
+            <button type="button" class="tts-pill" data-speak="I cooked dinner last night.">
+              🔊 Example
+            </button>
+          </div>
+          <h3 class="sound-word">"Cooked"</h3>
+          <div class="phonetic-callout">
+            <span class="phonetic-arrow" aria-hidden="true">➡️</span>
+            <div>
+              <strong class="phonetic-guide">"Kúkt"</strong>
+              <span class="ipa-tag warn-tag">No "ed"!</span>
+            </div>
+          </div>
+          <p class="sound-tip">Don't say <em>"cook-ed"</em>! End with a quick, crisp <strong>-t</strong> sound.</p>
+          <button type="button" class="btn btn-orange sound-play-btn" data-speak="Cooked. I cooked dinner.">
+            🎧 Listen &amp; Repeat
+          </button>
+        </article>
+
+        <!-- Card 3: Cleaned -->
+        <article class="card sound-card">
+          <div class="sound-card-top">
+            <span class="badge-orange">FINAL /d/ SOUND</span>
+            <button type="button" class="tts-pill" data-speak="She cleaned her room yesterday.">
+              🔊 Example
+            </button>
+          </div>
+          <h3 class="sound-word">"Cleaned"</h3>
+          <div class="phonetic-callout">
+            <span class="phonetic-arrow" aria-hidden="true">➡️</span>
+            <div>
+              <strong class="phonetic-guide">"Klínd"</strong>
+              <span class="ipa-tag warn-tag">No "ed"!</span>
+            </div>
+          </div>
+          <p class="sound-tip">One smooth syllable! End with a gentle <strong>-d</strong> sound.</p>
+          <button type="button" class="btn btn-orange sound-play-btn" data-speak="Cleaned. I cleaned my room.">
+            🎧 Listen &amp; Repeat
+          </button>
+        </article>
+      </div>
+
+      <!-- PART B: Golden Negative Rule — Alibi Fixer -->
+      <div class="section-header-row mt-section">
+        <div>
+          <span class="eyebrow">Mission 2B • Spot &amp; Fix the Trap</span>
+          <h2 class="section-title">⚖️ Part B: Alibi Fixer — The Golden Negative Rule</h2>
+        </div>
+        <div class="fixer-header-right">
+          <span id="fixer-progress-badge" class="navy-badge">0 / 6 Alibis Fixed</span>
+          <button type="button" id="fixer-reset-btn" class="btn btn-soft-slate btn-sm">
+            ↺ Reset Traps
+          </button>
+        </div>
+      </div>
+
+      <div class="golden-rule-banner">
+        <span class="golden-icon" aria-hidden="true">💡</span>
+        <div>
+          <strong>GOLDEN NEGATIVE RULE:</strong> After <span class="code-pill-orange">didn't</span>, ALWAYS use the
+          <strong>BASE VERB</strong>! (<code>didn't</code> already shows the past!)
+        </div>
+      </div>
+
+      <div class="fixer-grid" id="alibi-fixer-grid">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: THE GOLDEN TROPHY CASE (INTERROGATION BOARD)
+         ========================================================= -->
+    <section
+      id="tab-case"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="btn-tab-case"
+    >
+      <!-- Story Banner -->
+      <div class="case-story-banner">
+        <div class="story-icon" aria-hidden="true">🏆</div>
+        <div class="story-content">
+          <span class="story-tag">🚨 TOP SECRET CASE FILE</span>
+          <h2 class="story-headline">Mystery: The 8th Grade Soccer Trophy vanished yesterday at 4:00 PM!</h2>
+          <p class="story-sub">Build each suspect's alibi below, then interrogate two suspects and compare their stories!</p>
+        </div>
+        <button
+          type="button"
+          id="story-tts-btn"
+          class="btn btn-gold"
+        >
+          🔊 Read Case Briefing
+        </button>
+      </div>
+
+      <!-- 3-Step Interactive Alibi Sentence Builder -->
+      <div class="card builder-card">
+        <div class="builder-header">
+          <div>
+            <span class="eyebrow">Step-by-Step Suspect Statement</span>
+            <h3 class="card-heading">🧩 3-Step Alibi Sentence Builder</h3>
+          </div>
+          <button type="button" id="random-alibi-btn" class="btn btn-blue-soft btn-sm">
+            🎲 Random Alibi
+          </button>
+        </div>
+
+        <div class="builder-steps-grid">
+          <!-- Step 1: Blue Routine -->
+          <div class="builder-col col-blue">
+            <div class="col-header">
+              <span class="step-num num-blue">1</span>
+              <div>
+                <strong>Usual Routine (BLUE)</strong>
+                <span class="col-sub">"I usually..."</span>
+              </div>
+            </div>
+            <div class="chip-stack" id="builder-step1-chips"></div>
+          </div>
+
+          <!-- Step 2: Contrast Link -->
+          <div class="builder-col col-navy">
+            <div class="col-header">
+              <span class="step-num num-navy">2</span>
+              <div>
+                <strong>Contrast Link</strong>
+                <span class="col-sub">"...but..."</span>
+              </div>
+            </div>
+            <div class="chip-stack" id="builder-step2-chips"></div>
+          </div>
+
+          <!-- Step 3: Orange Past Alibi -->
+          <div class="builder-col col-orange">
+            <div class="col-header">
+              <span class="step-num num-orange">3</span>
+              <div>
+                <strong>Past Alibi (ORANGE)</strong>
+                <span class="col-sub">What really happened!</span>
+              </div>
+            </div>
+            <div class="chip-stack" id="builder-step3-chips"></div>
+          </div>
+        </div>
+
+        <!-- Live Assembled Alibi Output -->
+        <div class="assembled-alibi-box">
+          <div class="assembled-top">
+            <span class="navy-badge">🎙️ SUSPECT ALIBI STATEMENT</span>
+            <button type="button" id="speak-alibi-btn" class="btn btn-navy">
+              🔊 Speak Full Alibi
+            </button>
+          </div>
+          <p id="assembled-alibi-text" class="assembled-alibi-text"></p>
+        </div>
+      </div>
+
+      <!-- Suspect Comparison Checklist -->
+      <div class="card checklist-card">
+        <div class="checklist-header">
+          <div>
+            <span class="eyebrow">Live Classroom Interrogation</span>
+            <h3 class="card-heading">📋 Suspect Comparison Checklist</h3>
+          </div>
+          <button type="button" id="checklist-reset-btn" class="btn btn-soft-slate btn-sm">
+            ↺ Clear Stamps
+          </button>
+        </div>
+
+        <!-- Editable Suspect Names + Live Verdicts -->
+        <div class="suspects-name-row">
+          <div class="suspect-profile-card">
+            <span class="suspect-avatar" aria-hidden="true">🧑</span>
+            <div class="suspect-input-wrap">
+              <label for="suspect-a-name">Suspect A Name</label>
+              <input type="text" id="suspect-a-name" value="Suspect A" maxlength="28" />
+            </div>
+            <span id="verdict-a-badge" class="verdict-pill verdict-pending">Pending</span>
+          </div>
+
+          <div class="suspect-profile-card">
+            <span class="suspect-avatar" aria-hidden="true">👩</span>
+            <div class="suspect-input-wrap">
+              <label for="suspect-b-name">Suspect B Name</label>
+              <input type="text" id="suspect-b-name" value="Suspect B" maxlength="28" />
+            </div>
+            <span id="verdict-b-badge" class="verdict-pill verdict-pending">Pending</span>
+          </div>
+        </div>
+
+        <!-- 3 Interrogation Questions Table -->
+        <div class="interrogation-list" id="interrogation-list">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       ACCESSIBILITY OVERLAY: CHIEF DETECTIVE VISUAL MODE (SIMPLIFIED)
+       ========================================================= -->
+  <div
+    id="visual-mode-overlay"
+    class="visual-mode-overlay hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="visual-mode-title"
+  >
+    <div class="vm-container">
+      <header class="vm-header">
+        <div class="vm-brand">
+          <span class="vm-star" aria-hidden="true">🌟</span>
+          <div>
+            <span class="vm-kicker">SIMPLIFIED HIGH-CONTRAST VIEW</span>
+            <h2 id="visual-mode-title" class="vm-title">Chief Detective Visual Mode</h2>
+          </div>
+        </div>
+        <button type="button" id="visual-mode-exit" class="btn btn-navy btn-lg">
+          ✕ Exit Simplified Mode
+        </button>
+      </header>
+
+      <!-- Two Giant High-Contrast Cue Cards -->
+      <div class="vm-cards-grid">
+        <!-- ORANGE CARD: YESTERDAY (PAST) -->
+        <article class="vm-card vm-card-orange">
+          <div class="vm-card-badge vm-badge-orange">📅 YESTERDAY (PAST)</div>
+
+          <div class="vm-activity-pills" id="vm-past-pills" aria-label="Choose past activity">
+            <button type="button" class="vm-pill active" data-activity="play soccer">⚽ play soccer</button>
+            <button type="button" class="vm-pill" data-activity="cook dinner">🍳 cook dinner</button>
+            <button type="button" class="vm-pill" data-activity="visit the park">🌳 visit the park</button>
+          </div>
+
+          <p id="vm-past-question" class="vm-big-question">
+            <span class="vm-aux-orange">DID</span> you <u>play soccer</u>?
+          </p>
+
+          <button type="button" id="vm-past-listen" class="btn vm-listen-btn vm-listen-orange">
+            🔊 Listen to Question
+          </button>
+
+          <div class="vm-answer-row">
+            <button type="button" class="vm-huge-ans ans-yes" data-speak="Yes, I did!">
+              ✅ YES, I DID!
+            </button>
+            <button type="button" class="vm-huge-ans ans-no" data-speak="No, I didn't!">
+              ❌ NO, I DIDN'T!
+            </button>
+          </div>
+        </article>
+
+        <!-- BLUE CARD: EVERY DAY (ROUTINE) -->
+        <article class="vm-card vm-card-blue">
+          <div class="vm-card-badge vm-badge-blue">🔄 EVERY DAY (ROUTINE)</div>
+
+          <div class="vm-activity-pills" id="vm-routine-pills" aria-label="Choose routine activity">
+            <button type="button" class="vm-pill active" data-activity="drink water">💧 drink water</button>
+            <button type="button" class="vm-pill" data-activity="play sports">🏀 play sports</button>
+            <button type="button" class="vm-pill" data-activity="study English">📘 study English</button>
+          </div>
+
+          <p id="vm-routine-question" class="vm-big-question">
+            <span class="vm-aux-blue">DO</span> you <u>drink water</u>?
+          </p>
+
+          <button type="button" id="vm-routine-listen" class="btn vm-listen-btn vm-listen-blue">
+            🔊 Listen to Question
+          </button>
+
+          <div class="vm-answer-row">
+            <button type="button" class="vm-huge-ans ans-yes" data-speak="Yes, I do!">
+              ✅ YES, I DO!
+            </button>
+            <button type="button" class="vm-huge-ans ans-no" data-speak="No, I don't!">
+              ❌ NO, I DON'T!
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Chief Detective Stamp Bar -->
+      <div class="vm-stamp-bar">
+        <div class="vm-stamp-controls">
+          <button type="button" id="vm-stamp-match" class="vm-stamp-btn stamp-match">
+            ✓ MATCH — INNOCENT!
+          </button>
+          <button type="button" id="vm-stamp-lie" class="vm-stamp-btn stamp-lie">
+            ✗ LIE — GUILTY!
+          </button>
+        </div>
+        <div id="vm-stamp-display" class="vm-stamp-display hidden" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PERSISTENT FLOATING SURVIVAL PHRASE BUTTON (BOTTOM-RIGHT)
+       ========================================================= -->
+  <div class="survival-widget" id="survival-widget">
+    <div id="survival-callout" class="survival-callout hidden" role="region" aria-label="Survival Phrase">
+      <div class="survival-top">
+        <span class="survival-badge">🕵️ DETECTIVE SURVIVAL PHRASE</span>
+        <button type="button" id="survival-close-btn" class="close-circle-btn" aria-label="Close">✕</button>
+      </div>
+
+      <p class="survival-phrase-text">"Wait a second, let me think!"</p>
+
+      <!-- 3-Second Thinking Animation -->
+      <div class="thinking-box" id="thinking-box">
+        <div class="thinking-status-row">
+          <span class="thinking-dots" id="thinking-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <strong id="thinking-countdown-text">Thinking... 3s</strong>
+        </div>
+        <div class="thinking-bar-track">
+          <div id="thinking-bar-fill" class="thinking-bar-fill"></div>
+        </div>
+      </div>
+
+      <button type="button" id="survival-replay-btn" class="btn btn-navy btn-sm survival-replay">
+        🔊 Play &amp; Think (3s)
+      </button>
+    </div>
+
+    <button
+      type="button"
+      id="survival-fab"
+      class="survival-fab"
+      aria-expanded="false"
+      aria-controls="survival-callout"
+    >
+      <span class="fab-emoji" aria-hidden="true">🤔</span>
+      <span>Survival Phrase: Wait a second, let me think!</span>
+    </button>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
