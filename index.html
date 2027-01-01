@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio Docente — David Santiago Valverde Castillo</title>
+  <meta name="description" content="Portafolio digital de David Santiago Valverde Castillo: Docente de Inglés (EGB), Maestrando en IA para la Educación, juegos educativos interactivos, infografías y logros.">
+  <style>
+    :root {
+      --navy: #1B365D;
+      --navy-dark: #0F2340;
+      --navy-mid: #244675;
+      --blue: #2B6CB0;
+      --blue-light: #DBEAFE;
+      --blue-soft: #F0F6FC;
+      --bg: #F4F7FA;
+      --surface: #FFFFFF;
+      --border: #DCE4EE;
+      --border-strong: #CBD5E1;
+      --text: #1F2937;
+      --text-muted: #475569;
+      --text-subtle: #64748B;
+      --green-bg: #DCFCE7;
+      --green-text: #166534;
+      --amber-bg: #FEF3C7;
+      --amber-text: #92400E;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.10);
+      --shadow-lg: 0 24px 64px rgba(15, 23, 42, 0.38);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --max-w: 1140px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--max-w));
+      margin-inline: auto;
+    }
+
+    /* ── SKIP LINK ── */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 200;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      padding-block: 8px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      background: var(--blue-soft);
+      color: var(--navy);
+      outline: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid #93C5FD;
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(27, 54, 93, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue);
+      transform: translateY(-1px);
+    }
+
+    .btn-nav {
+      padding: 8px 14px;
+      font-size: 0.86rem;
+    }
+
+    .btn-light {
+      background: #FFFFFF;
+      color: var(--navy);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+    }
+
+    .btn-light:hover {
+      background: var(--blue-soft);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--navy);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 48%, #2B548C 100%);
+      color: #FFFFFF;
+      border-bottom: 4px solid var(--blue);
+      padding-block: 52px 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #BFDBFE;
+      margin-bottom: 10px;
+    }
+
+    .hero-name {
+      font-size: clamp(1.95rem, 3.8vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.8vw, 1.18rem);
+      color: #E2E8F0;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #F1F5F9;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .hero-pill svg {
+      width: 14px;
+      height: 14px;
+      opacity: 0.92;
+    }
+
+    .hero-bio {
+      max-width: 660px;
+      font-size: 0.97rem;
+      color: #E2E8F0;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 10px;
+      max-width: 680px;
+    }
+
+    .metric-chip {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+    }
+
+    .metric-value {
+      display: block;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .metric-label {
+      display: block;
+      font-size: 0.76rem;
+      color: #CBD5E1;
+      margin-top: 2px;
+    }
+
+    .hero-photo-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-photo-frame {
+      width: 210px;
+      aspect-ratio: 4 / 5;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 4px solid rgba(255, 255, 255, 0.92);
+      background: var(--navy-dark);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      padding-block: 56px;
+    }
+
+    .section-alt {
+      background: #FFFFFF;
+      border-block: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      max-width: 680px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--blue-soft);
+      color: var(--navy);
+      border: 1px solid #BFDBFE;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ── FILTER BAR ── */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 7px 15px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--blue);
+      color: var(--navy);
+      background: var(--blue-soft);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+      box-shadow: 0 2px 8px rgba(27, 54, 93, 0.22);
+    }
+
+    .filter-btn:focus-visible {
+      outline: 3px solid #93C5FD;
+      outline-offset: 2px;
+    }
+
+    /* ── GAMES GRID ── */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .game-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .game-card[hidden] {
+      display: none;
+    }
+
+    .game-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #93C5FD;
+    }
+
+    .game-thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: var(--navy-dark);
+      overflow: hidden;
+    }
+
+    .game-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.25s ease;
+    }
+
+    .game-card:hover .game-thumb {
+      transform: scale(1.03);
+    }
+
+    .game-grade-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(27, 54, 93, 0.92);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
+    }
+
+    .game-card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .game-card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .game-card-desc {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+      flex: 1;
+    }
+
+    .game-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .skill-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid #BFDBFE;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .game-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .game-actions .btn {
+      font-size: 0.82rem;
+      padding: 8px 12px;
+    }
+
+    .game-actions .btn-primary {
+      flex: 1;
+    }
+
+    /* ── INFOGRAPHICS GRID ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--bg);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .info-card.has-file {
+      background: #FFFFFF;
+      border-style: solid;
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card.has-file:hover {
+      transform: translateY(-2px);
+      border-color: #93C5FD;
+      box-shadow: var(--shadow-md);
+    }
+
+    .info-preview {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, #EBF3FB 0%, #DCE8F5 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--navy);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .info-preview img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .info-preview-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(27, 54, 93, 0.12);
+    }
+
+    .info-preview-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .info-preview-note {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .info-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .info-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .info-category {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue);
+    }
+
+    .status-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .status-pill.ready {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+    }
+
+    .status-pill.live {
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
+
+    .info-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .info-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .info-tip {
+      margin-top: 22px;
+      background: var(--blue-soft);
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid var(--blue);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      color: var(--navy);
+    }
+
+    .info-tip code {
+      background: rgba(27, 54, 93, 0.08);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.84em;
+    }
+
+    /* ── ACHIEVEMENTS GRID ── */
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .ach-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ach-card.accent {
+      border-top-color: var(--blue);
+    }
+
+    .ach-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ach-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .ach-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .ach-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-light);
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .ach-tag.active {
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
+
+    .ach-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .ach-org {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    .ach-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--navy-dark);
+      color: #E2E8F0;
+      padding-block: 40px 28px;
+      border-top: 4px solid var(--blue);
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+
+    .footer-subtitle {
+      font-size: 0.9rem;
+      color: #CBD5E1;
+    }
+
+    .footer-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-bottom {
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: #94A3B8;
+    }
+
+    /* ── NATIVE MODALS ── */
+    dialog.preview-dialog {
+      width: min(94vw, 1180px);
+      height: min(90vh, 820px);
+      margin: auto;
+      padding: 0;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      background: #0F172A;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    dialog.preview-dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgba(15, 23, 42, 0.74);
+      backdrop-filter: blur(4px);
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--navy);
+      color: #FFFFFF;
+      border-bottom: 2px solid var(--blue);
+      flex-shrink: 0;
+    }
+
+    .dialog-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .dialog-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--blue-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .dialog-header h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dialog-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .dialog-controls form {
+      margin: 0;
+    }
+
+    .dialog-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+
+    .dialog-btn-link {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .dialog-btn-link:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .dialog-btn-close {
+      background: #FFFFFF;
+      color: var(--navy);
+    }
+
+    .dialog-btn-close:hover {
+      background: #E2E8F0;
+    }
+
+    .dialog-frame {
+      width: 100%;
+      flex: 1;
+      border: none;
+      background: #FFFFFF;
+    }
+
+    .dialog-image-wrap {
+      flex: 1;
+      overflow: auto;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: #0F172A;
+    }
+
+    .dialog-image-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 8px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 980px) {
+      .games-grid,
+      .info-grid,
+      .achievements-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+
+      .hero-photo-wrap {
+        order: -1;
+        justify-content: flex-start;
+      }
+
+      .hero-photo-frame {
+        width: 140px;
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .games-grid,
+      .info-grid,
+      .achievements-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .navbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .hero {
+        padding-block: 36px 34px;
+      }
+
+      .section {
+        padding-block: 40px;
+      }
+
+      .game-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- NAVEGACIÓN -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-mark" aria-hidden="true">DV</span>
+        <span>David Valverde · Portafolio</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#juegos" class="nav-link">Juegos</a>
+        <a href="#infografias" class="nav-link">Infografías</a>
+        <a href="#logros" class="nav-link">Logros y Certificados</a>
+        <a href="#contacto" class="btn btn-primary btn-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          Contactar
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-kicker">Portafolio Profesional Interactivo</span>
+          <h1 class="hero-name">David Santiago Valverde Castillo</h1>
+          <p class="hero-subtitle">
+            <strong>Docente de Inglés (EGB)</strong> · Maestrando en Inteligencia Artificial para la Educación
+          </p>
+          <div class="hero-badges">
+            <span class="hero-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Guayaquil, Ecuador
+            </span>
+            <span class="hero-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg>
+              Certificación Inglés B2 · UNEMI
+            </span>
+          </div>
+          <p class="hero-bio">
+            Explora los juegos educativos interactivos creados con inteligencia artificial (Antigravity), infografías didácticas, capacitaciones docentes en IA y mis principales logros académicos y profesionales.
+          </p>
+          <div class="hero-actions">
+            <a href="#juegos" class="btn btn-light">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="11" r="1"/><circle cx="17" cy="13" r="1"/></svg>
+              Explorar Juegos
+            </a>
+            <a href="mailto:davidsantiagovalverdecastillo@gmail.com?subject=Solicitud%20de%20CV%20-%20David%20Valverde" class="btn btn-outline-light">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              Solicitar CV por correo
+            </a>
+          </div>
+          <div class="metrics-grid" aria-label="Resumen destacado">
+            <div class="metric-chip">
+              <span class="metric-value">6 Juegos</span>
+              <span class="metric-label">Web interactivos</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-value">4.º–10.º EGB</span>
+              <span class="metric-label">Experiencia docente</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-value">Nivel B2</span>
+              <span class="metric-label">Certificado UNEMI</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-value">Capacitador</span>
+              <span class="metric-label">IA en Educación</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-photo-wrap">
+          <div class="hero-photo-frame">
+            <img src="./assets/foto-david.png" alt="Retrato de David Santiago Valverde Castillo">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 1: JUEGOS EDUCATIVOS -->
+    <section id="juegos" class="section" aria-labelledby="titulo-juegos">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Gamificación · Creados con Antigravity</span>
+            <h2 id="titulo-juegos" class="section-title">Juegos Educativos Interactivos</h2>
+            <p class="section-desc">
+              Aplicaciones web lúdicas con audio, soporte visual (DUA/NEE) y retos comunicativos diseñados e implementados en mis clases virtuales de inglés de 6.º a 10.º año de EGB.
+            </p>
+          </div>
+          <span class="count-badge" id="gamesCount">6 juegos disponibles</span>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filtrar juegos por grado">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Todos</button>
+          <button type="button" class="filter-btn" data-filter="6" aria-pressed="false">6.º EGB</button>
+          <button type="button" class="filter-btn" data-filter="7" aria-pressed="false">7.º EGB</button>
+          <button type="button" class="filter-btn" data-filter="8" aria-pressed="false">8.º EGB</button>
+          <button type="button" class="filter-btn" data-filter="9" aria-pressed="false">9.º EGB</button>
+          <button type="button" class="filter-btn" data-filter="10" aria-pressed="false">10.º EGB</button>
+        </div>
+
+        <div class="games-grid" id="gamesGrid">
+          <article class="game-card" data-grade="6">
+            <div class="game-thumb-wrap">
+              <img class="game-thumb" src="./assets/game-6th-campus-quest.jpg" alt="Vista previa del juego Campus Quest: New Student Welcome Tour!" loading="lazy">
+              <span class="game-grade-badge">6.º EGB</span>
+            </div>
+            <div class="game-card-body">
+              <h3 class="game-card-title">Campus Quest: New Student Welcome Tour!</h3>
+              <p class="game-card-desc">Recorrido interactivo del campus con misiones de listening, construcción gramatical (there is / there are) y role-play teleprompter.</p>
+              <div class="game-skills">
+                <span class="skill-pill">Listening</span>
+                <span class="skill-pill">Grammar</span>
+                <span class="skill-pill">Role-Play</span>
+              </div>
+              <div class="game-actions">
+                <button type="button" class="btn btn-primary" data-game-src="./juegos/6th-campus-quest/index.html" data-game-title="Campus Quest: New Student Welcome Tour!" data-game-grade="6.º EGB">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  Jugar ahora
+                </button>
+                <a class="btn btn-secondary" href="./juegos/6th-campus-quest/index.html" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                  Abrir en pestaña
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card" data-grade="7">
+            <div class="game-thumb-wrap">
+              <img class="game-thumb" src="./assets/game-7th-ecuador-holiday.jpg" alt="Vista previa del juego Ecuador Holiday English Studio" loading="lazy">
+              <span class="game-grade-badge">7.º EGB</span>
+            </div>
+            <div class="game-card-body">
+              <h3 class="game-card-title">Ecuador Holiday English Studio</h3>
+              <p class="game-card-desc">Word Order Detective, ruleta de festividades ecuatorianas y Two Truths &amp; One Lie para practicar adverbios de frecuencia.</p>
+              <div class="game-skills">
+                <span class="skill-pill">Word Order</span>
+                <span class="skill-pill">Frequency</span>
+                <span class="skill-pill">Speaking</span>
+              </div>
+              <div class="game-actions">
+                <button type="button" class="btn btn-primary" data-game-src="./juegos/7th-ecuador-holiday/index.html" data-game-title="Ecuador Holiday English Studio" data-game-grade="7.º EGB">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  Jugar ahora
+                </button>
+                <a class="btn btn-secondary" href="./juegos/7th-ecuador-holiday/index.html" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                  Abrir en pestaña
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card" data-grade="8">
+            <div class="game-thumb-wrap">
+              <img class="game-thumb" src="./assets/game-8th-alibi-detective.jpg" alt="Vista previa del juego Alibi Detective HQ: Yesterday vs. Every Day!" loading="lazy">
+              <span class="game-grade-badge">8.º EGB</span>
+            </div>
+            <div class="game-card-body">
+              <h3 class="game-card-title">Alibi Detective HQ: Yesterday vs. Every Day!</h3>
+              <p class="game-card-desc">Radar de marcadores temporales (do/does vs. did), tablero de fonética y regla negativa en pasado y presente.</p>
+              <div class="game-skills">
+                <span class="skill-pill">Listening Radar</span>
+                <span class="skill-pill">Phonetics</span>
+                <span class="skill-pill">Past/Present</span>
+              </div>
+              <div class="game-actions">
+                <button type="button" class="btn btn-primary" data-game-src="./juegos/8th-alibi-detective/index.html" data-game-title="Alibi Detective HQ: Yesterday vs. Every Day!" data-game-grade="8.º EGB">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  Jugar ahora
+                </button>
+                <a class="btn btn-secondary" href="./juegos/8th-alibi-detective/index.html" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                  Abrir en pestaña
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card" data-grade="8">
+            <div class="game-thumb-wrap">
+              <img class="game-thumb" src="./assets/game-8th-wildlife-doc.jpg" alt="Vista previa del juego National Geographic Ecuador: Wildlife Documentary Host!" loading="lazy">
+              <span class="game-grade-badge">8.º EGB</span>
+            </div>
+            <div class="game-card-body">
+              <h3 class="game-card-title">National Geographic Ecuador: Wildlife Documentary Host!</h3>
+              <p class="game-card-desc">Radar de escucha CAN vs. CANNOT sobre fauna ecuatoriana, detector de errores y narración documental de 60 segundos.</p>
+              <div class="game-skills">
+                <span class="skill-pill">CAN / CANNOT</span>
+                <span class="skill-pill">Error Spotter</span>
+                <span class="skill-pill">Teleprompter</span>
+              </div>
+              <div class="game-actions">
+                <button type="button" class="btn btn-primary" data-game-src="./juegos/8th-wildlife-doc/index.html" data-game-title="National Geographic Ecuador: Wildlife Documentary Host!" data-game-grade="8.º EGB">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  Jugar ahora
+                </button>
+                <a class="btn btn-secondary" href="./juegos/8th-wildlife-doc/index.html" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                  Abrir en pestaña
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card" data-grade="9">
+            <div class="game-thumb-wrap">
+              <img class="game-thumb" src="./assets/game-9th-speed-debate.jpg" alt="Vista previa del juego The Speed Debate Ring: Which Option Is Better?" loading="lazy">
+              <span class="game-grade-badge">9.º EGB</span>
+            </div>
+            <div class="game-card-body">
+              <h3 class="game-card-title">The Speed Debate Ring: Which Option Is Better?</h3>
+              <p class="game-card-desc">Alarma de trampas gramaticales y debates rápidos en 3 rondas para dominar comparativos y superlativos.</p>
+              <div class="game-skills">
+                <span class="skill-pill">Comparatives</span>
+                <span class="skill-pill">Superlatives</span>
+                <span class="skill-pill">Debate</span>
+              </div>
+              <div class="game-actions">
+                <button type="button" class="btn btn-primary" data-game-src="./juegos/9th-speed-debate/index.html" data-game-title="The Speed Debate Ring: Which Option Is Better?" data-game-grade="9.º EGB">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  Jugar ahora
+                </button>
+                <a class="btn btn-secondary" href="./juegos/9th-speed-debate/index.html" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                  Abrir en pestaña
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card" data-grade="10">
+            <div class="game-thumb-wrap">
+              <img class="game-thumb" src="./assets/game-10th-history-channel.jpg" alt="Vista previa del juego History Channel Live: Time-Machine Press Conference!" loading="lazy">
+              <span class="game-grade-badge">10.º EGB</span>
+            </div>
+            <div class="game-card-body">
+              <h3 class="game-card-title">History Channel Live: Time-Machine Press Conference!</h3>
+              <p class="game-card-desc">Detector de trampas gramaticales, rueda de prensa histórica con audio y práctica de verbos irregulares.</p>
+              <div class="game-skills">
+                <span class="skill-pill">Grammar Trap</span>
+                <span class="skill-pill">Press Role-Play</span>
+                <span class="skill-pill">Irregular Verbs</span>
+              </div>
+              <div class="game-actions">
+                <button type="button" class="btn btn-primary" data-game-src="./juegos/10th-history-channel/index.html" data-game-title="History Channel Live: Time-Machine Press Conference!" data-game-grade="10.º EGB">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  Jugar ahora
+                </button>
+                <a class="btn btn-secondary" href="./juegos/10th-history-channel/index.html" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                  Abrir en pestaña
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: INFOGRAFÍAS Y RECURSOS -->
+    <section id="infografias" class="section section-alt" aria-labelledby="titulo-infografias">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Material visual · Recursos descargables</span>
+            <h2 id="titulo-infografias" class="section-title">Infografías y Recursos Didácticos</h2>
+            <p class="section-desc">
+              Galería preparada para tus infografías en PNG, JPG o PDF sobre inteligencia artificial en el aula, estrategias inclusivas DUA/NEE y gamificación para la enseñanza del inglés.
+            </p>
+          </div>
+          <span class="count-badge" id="infoCount">3 espacios listos</span>
+        </div>
+
+        <div class="info-grid" id="infoGrid"></div>
+
+        <div class="info-tip">
+          <strong>¿Cómo agregar tus infografías?</strong> Copia tus imágenes o PDFs dentro de la carpeta <code>infografias/</code> y edita la lista <code>INFOGRAFIAS</code> al final de este archivo <code>index.html</code> (consulta <code>infografias/COMO_AGREGAR_INFOGRAFIAS.txt</code> para ver el ejemplo paso a paso).
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: LOGROS, CAPACITACIONES Y CERTIFICADOS -->
+    <section id="logros" class="section" aria-labelledby="titulo-logros">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Trayectoria · Formación continua</span>
+            <h2 id="titulo-logros" class="section-title">Logros, Capacitaciones en IA y Certificados</h2>
+            <p class="section-desc">
+              Respaldo académico, experiencia en el aula y formación en Inteligencia Artificial Generativa aplicada a la enseñanza del idioma inglés.
+            </p>
+          </div>
+        </div>
+
+        <div class="achievements-grid">
+          <article class="ach-card accent">
+            <div class="ach-top">
+              <div class="ach-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg>
+              </div>
+              <span class="ach-tag active">En curso</span>
+            </div>
+            <h3 class="ach-title">Maestría en Inteligencia Artificial para la Educación</h3>
+            <p class="ach-org">Universidad Estatal de Milagro (UNEMI)</p>
+            <p class="ach-desc">Posgrado enfocado en el diseño de experiencias educativas innovadoras, IA generativa y evaluación académica asistida por tecnología.</p>
+          </article>
+
+          <article class="ach-card">
+            <div class="ach-top">
+              <div class="ach-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </div>
+              <span class="ach-tag">Certificado</span>
+            </div>
+            <h3 class="ach-title">Certificación de Suficiencia en Inglés B2</h3>
+            <p class="ach-org">Universidad Estatal de Milagro (UNEMI)</p>
+            <p class="ach-desc">Acreditación oficial de dominio intermedio-alto del idioma inglés según el Marco Común Europeo de Referencia (MCER).</p>
+          </article>
+
+          <article class="ach-card">
+            <div class="ach-top">
+              <div class="ach-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <span class="ach-tag">Título de 3.er nivel</span>
+            </div>
+            <h3 class="ach-title">Licenciado en Pedagogía del Idioma Inglés</h3>
+            <p class="ach-org">Universidad Estatal de Milagro (UNEMI)</p>
+            <p class="ach-desc">Formación pedagógica y didáctica para la enseñanza del inglés como lengua extranjera en educación básica y media.</p>
+          </article>
+
+          <article class="ach-card accent">
+            <div class="ach-top">
+              <div class="ach-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+              </div>
+              <span class="ach-tag">Formación · IAG</span>
+            </div>
+            <h3 class="ach-title">Capacitaciones sobre IA Generativa en la Educación</h3>
+            <p class="ach-org">Talleres Docentes y Práctica Independiente</p>
+            <p class="ach-desc">Dictado de capacitaciones prácticas sobre el uso ético y pedagógico de la IA para diseño de recursos didácticos, juegos web y evaluación académica.</p>
+          </article>
+
+          <article class="ach-card">
+            <div class="ach-top">
+              <div class="ach-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <span class="ach-tag">Logro docente</span>
+            </div>
+            <h3 class="ach-title">Mejora de Comprensión Lectora y Fluidez (6.º EGB)</h3>
+            <p class="ach-org">Escuela Gabriel Olmedo · Guayaquil</p>
+            <p class="ach-desc">Implementación de metodologías activas orientadas al fortalecimiento de la expresión oral y la comprensión lectora (<em>reading comprehension</em>).</p>
+          </article>
+
+          <article class="ach-card accent">
+            <div class="ach-top">
+              <div class="ach-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <span class="ach-tag">2023 – Presente</span>
+            </div>
+            <h3 class="ach-title">Docencia de Inglés y Tutoría de Grado (4.º–10.º EGB)</h3>
+            <p class="ach-org">Escuela Gabriel Olmedo &amp; Escuela Oswaldo Guayasamín</p>
+            <p class="ach-desc">Planificación curricular, enseñanza comunicativa presencial y en línea, y liderazgo en tutoría de 8.º y 10.º año de Educación General Básica.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="contacto" class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">David Santiago Valverde Castillo</p>
+          <p class="footer-subtitle">Docente de Inglés (EGB) · Guayaquil, Ecuador</p>
+        </div>
+        <div class="footer-contacts">
+          <a class="btn btn-outline-light" href="tel:+593999947859">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            099 994 7859
+          </a>
+          <a class="btn btn-outline-light" href="mailto:davidsantiagovalverdecastillo@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Enviar correo
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Portafolio docente interactivo · Recursos creados con Antigravity</span>
+        <span>Guayaquil, Ecuador</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL NATIVO PARA JUEGOS -->
+  <dialog id="gameModal" class="preview-dialog" closedby="any" aria-labelledby="gameModalTitle">
+    <div class="dialog-header">
+      <div class="dialog-title-group">
+        <span id="gameModalGrade" class="dialog-badge"></span>
+        <h2 id="gameModalTitle">Vista previa del juego</h2>
+      </div>
+      <div class="dialog-controls">
+        <a id="gameModalExternal" class="dialog-btn dialog-btn-link" href="#" target="_blank" rel="noopener">Abrir en pestaña</a>
+        <form method="dialog">
+          <button type="submit" class="dialog-btn dialog-btn-close" autofocus>Cerrar</button>
+        </form>
+      </div>
+    </div>
+    <iframe id="gameModalFrame" class="dialog-frame" title="Juego educativo interactivo" src="about:blank"></iframe>
+  </dialog>
+
+  <!-- MODAL NATIVO PARA INFOGRAFÍAS -->
+  <dialog id="infoModal" class="preview-dialog" closedby="any" aria-labelledby="infoModalTitle">
+    <div class="dialog-header">
+      <div class="dialog-title-group">
+        <span id="infoModalBadge" class="dialog-badge">Infografía</span>
+        <h2 id="infoModalTitle">Vista previa del recurso</h2>
+      </div>
+      <div class="dialog-controls">
+        <a id="infoModalExternal" class="dialog-btn dialog-btn-link" href="#" target="_blank" rel="noopener">Abrir / Descargar</a>
+        <form method="dialog">
+          <button type="submit" class="dialog-btn dialog-btn-close" autofocus>Cerrar</button>
+        </form>
+      </div>
+    </div>
+    <div id="infoModalImageWrap" class="dialog-image-wrap" hidden>
+      <img id="infoModalImage" src="" alt="">
+    </div>
+    <iframe id="infoModalFrame" class="dialog-frame" title="Vista previa de infografía PDF" src="about:blank" hidden></iframe>
+  </dialog>
+
+  <script>
+    // =========================================================================
+    // INFOGRAFÍAS Y RECURSOS — Edita esta lista cuando agregues tus archivos
+    // en la carpeta `infografias/`. Ejemplo:
+    // archivo: "./infografias/guia-ia-docentes.png" (o ".jpg", ".webp", ".pdf")
+    // =========================================================================
+    const INFOGRAFIAS = [
+      {
+        titulo: "Guía Práctica de IA Generativa para Docentes",
+        categoria: "IA Educativa",
+        formato: "PNG / PDF",
+        descripcion: "Resumen visual de herramientas de IAG y buenas prácticas para planificar clases, diseñar actividades y apoyar la evaluación académica.",
+        archivo: "",
+        estado: "Próximamente"
+      },
+      {
+        titulo: "Estrategias DUA / NEE en la Clase de Inglés",
+        categoria: "Inclusión y Didáctica",
+        formato: "PNG / PDF",
+        descripcion: "Infografía sobre apoyos visuales, lectura guiada y adaptaciones accesibles para fortalecer el aprendizaje en 4.º a 10.º EGB.",
+        archivo: "",
+        estado: "Próximamente"
+      },
+      {
+        titulo: "Gamificación y Evaluación Activa en EGB",
+        categoria: "Metodologías Activas",
+        formato: "PNG / PDF",
+        descripcion: "Cómo integrar dinámicas lúdicas, retos de listening/speaking y retroalimentación inmediata en clases presenciales y en línea.",
+        archivo: "",
+        estado: "Próximamente"
+      }
+    ];
+
+    (function () {
+      // ── Helper para cerrar <dialog> al hacer clic fuera en navegadores sin closedBy ──
+      function attachDialogLightDismiss(dialog, onClose) {
+        dialog.addEventListener('close', () => {
+          if (onClose) onClose();
+          dialog.returnValue = '';
+        });
+
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          const isOutside = (e) => {
+            const r = dialog.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          };
+          let pressedOutside = false;
+          dialog.addEventListener('pointerdown', (e) => {
+            pressedOutside = isOutside(e);
+          });
+          dialog.addEventListener('pointerup', (e) => {
+            if (pressedOutside && isOutside(e)) dialog.close();
+            pressedOutside = false;
+          });
+        }
+      }
+
+      // ── Filtro de juegos por grado ──
+      const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
+      const gameCards = Array.from(document.querySelectorAll('#gamesGrid .game-card'));
+      const gamesCount = document.getElementById('gamesCount');
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+
+          let visible = 0;
+          gameCards.forEach((card) => {
+            const show = filter === 'all' || card.getAttribute('data-grade') === filter;
+            card.hidden = !show;
+            if (show) visible += 1;
+          });
+
+          if (gamesCount) {
+            gamesCount.textContent = visible === 1 ? '1 juego disponible' : `${visible} juegos disponibles`;
+          }
+        });
+      });
+
+      // ── Modal de juegos ──
+      const gameModal = document.getElementById('gameModal');
+      const gameFrame = document.getElementById('gameModalFrame');
+      const gameTitle = document.getElementById('gameModalTitle');
+      const gameGrade = document.getElementById('gameModalGrade');
+      const gameExternal = document.getElementById('gameModalExternal');
+
+      if (gameModal && gameFrame) {
+        attachDialogLightDismiss(gameModal, () => {
+          gameFrame.setAttribute('src', 'about:blank');
+        });
+
+        document.querySelectorAll('[data-game-src]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const src = btn.getAttribute('data-game-src');
+            const title = btn.getAttribute('data-game-title') || 'Juego educativo';
+            const grade = btn.getAttribute('data-game-grade') || '';
+
+            gameTitle.textContent = title;
+            gameGrade.textContent = grade;
+            gameGrade.hidden = !grade;
+            gameExternal.setAttribute('href', src);
+            gameFrame.setAttribute('title', title);
+            gameFrame.setAttribute('src', src);
+            gameModal.showModal();
+          });
+        });
+      }
+
+      // ── Renderizado de infografías ──
+      const infoGrid = document.getElementById('infoGrid');
+      const infoCount = document.getElementById('infoCount');
+      const infoModal = document.getElementById('infoModal');
+      const infoModalBadge = document.getElementById('infoModalBadge');
+      const infoModalTitle = document.getElementById('infoModalTitle');
+      const infoModalExternal = document.getElementById('infoModalExternal');
+      const infoModalImageWrap = document.getElementById('infoModalImageWrap');
+      const infoModalImage = document.getElementById('infoModalImage');
+      const infoModalFrame = document.getElementById('infoModalFrame');
+
+      if (infoModal) {
+        attachDialogLightDismiss(infoModal, () => {
+          infoModalFrame.setAttribute('src', 'about:blank');
+          infoModalImage.setAttribute('src', '');
+          infoModalFrame.hidden = true;
+          infoModalImageWrap.hidden = true;
+        });
+      }
+
+      function createIconSvg() {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        const paths = [
+          ['rect', { x: '3', y: '3', width: '18', height: '18', rx: '2' }],
+          ['line', { x1: '7', y1: '8', x2: '17', y2: '8' }],
+          ['line', { x1: '7', y1: '12', x2: '13', y2: '12' }],
+          ['line', { x1: '7', y1: '16', x2: '11', y2: '16' }]
+        ];
+        paths.forEach(([tag, attrs]) => {
+          const el = document.createElementNS(ns, tag);
+          Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+          svg.appendChild(el);
+        });
+        return svg;
+      }
+
+      if (infoGrid) {
+        const published = INFOGRAFIAS.filter((item) => item.archivo && item.archivo.trim() !== '').length;
+        if (infoCount) {
+          infoCount.textContent = published > 0
+            ? `${published} publicadas · ${INFOGRAFIAS.length} en total`
+            : `${INFOGRAFIAS.length} espacios listos`;
+        }
+
+        INFOGRAFIAS.forEach((item) => {
+          const hasFile = Boolean(item.archivo && item.archivo.trim() !== '');
+          const isPdf = hasFile && item.archivo.toLowerCase().endsWith('.pdf');
+
+          const card = document.createElement('article');
+          card.className = hasFile ? 'info-card has-file' : 'info-card';
+
+          const preview = document.createElement('div');
+          preview.className = 'info-preview';
+          if (hasFile && !isPdf) {
+            const img = document.createElement('img');
+            img.src = item.archivo;
+            img.alt = item.titulo;
+            img.loading = 'lazy';
+            preview.appendChild(img);
+          } else {
+            const iconWrap = document.createElement('div');
+            iconWrap.className = 'info-preview-icon';
+            iconWrap.appendChild(createIconSvg());
+            preview.appendChild(iconWrap);
+
+            const note = document.createElement('span');
+            note.className = 'info-preview-note';
+            note.textContent = hasFile ? 'Documento PDF listo' : 'Espacio listo para tu infografía';
+            preview.appendChild(note);
+          }
+
+          const body = document.createElement('div');
+          body.className = 'info-body';
+
+          const metaRow = document.createElement('div');
+          metaRow.className = 'info-meta-row';
+
+          const cat = document.createElement('span');
+          cat.className = 'info-category';
+          cat.textContent = `${item.categoria} · ${item.formato}`;
+
+          const status = document.createElement('span');
+          status.className = hasFile ? 'status-pill live' : 'status-pill ready';
+          status.textContent = hasFile ? 'Disponible' : (item.estado || 'Próximamente');
+
+          metaRow.appendChild(cat);
+          metaRow.appendChild(status);
+
+          const title = document.createElement('h3');
+          title.className = 'info-title';
+          title.textContent = item.titulo;
+
+          const desc = document.createElement('p');
+          desc.className = 'info-desc';
+          desc.textContent = item.descripcion;
+
+          body.appendChild(metaRow);
+          body.appendChild(title);
+          body.appendChild(desc);
+
+          if (hasFile) {
+            const actions = document.createElement('div');
+            actions.className = 'game-actions';
+
+            const viewBtn = document.createElement('button');
+            viewBtn.type = 'button';
+            viewBtn.className = 'btn btn-primary';
+            viewBtn.textContent = isPdf ? 'Ver PDF' : 'Ver infografía';
+            viewBtn.addEventListener('click', () => {
+              infoModalTitle.textContent = item.titulo;
+              infoModalBadge.textContent = isPdf ? 'PDF' : 'Infografía';
+              infoModalExternal.setAttribute('href', item.archivo);
+              if (isPdf) {
+                infoModalImageWrap.hidden = true;
+                infoModalFrame.hidden = false;
+                infoModalFrame.setAttribute('src', item.archivo);
+              } else {
+                infoModalFrame.hidden = true;
+                infoModalImageWrap.hidden = false;
+                infoModalImage.src = item.archivo;
+                infoModalImage.alt = item.titulo;
+              }
+              infoModal.showModal();
+            });
+
+            const openLink = document.createElement('a');
+            openLink.className = 'btn btn-secondary';
+            openLink.href = item.archivo;
+            openLink.target = '_blank';
+            openLink.rel = 'noopener';
+            openLink.textContent = 'Descargar';
+
+            actions.appendChild(viewBtn);
+            actions.appendChild(openLink);
+            body.appendChild(actions);
+          }
+
+          card.appendChild(preview);
+          card.appendChild(body);
+          infoGrid.appendChild(card);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
