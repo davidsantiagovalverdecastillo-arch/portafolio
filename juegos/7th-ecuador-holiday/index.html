@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ecuador Holiday English Studio — 7th Grade EFL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Confetti Layer -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation Bar -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">🎉</span>
+        <div class="brand-text">
+          <span class="brand-title">Holiday English Studio</span>
+          <span class="brand-subtitle">7th Grade EFL • Frequency &amp; Holidays</span>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" aria-label="Game Modes" role="tablist">
+        <button
+          type="button"
+          class="mode-tab active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-detective"
+          id="tab-detective"
+          data-mode="detective"
+        >
+          <span class="tab-icon" aria-hidden="true">🕵️</span>
+          <span class="tab-label">1. Word Order Detective</span>
+        </button>
+
+        <button
+          type="button"
+          class="mode-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-spinner"
+          id="tab-spinner"
+          data-mode="spinner"
+        >
+          <span class="tab-icon" aria-hidden="true">🎡</span>
+          <span class="tab-label">2. Talk Show Spinner</span>
+        </button>
+
+        <button
+          type="button"
+          class="mode-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-truths"
+          id="tab-truths"
+          data-mode="truths"
+        >
+          <span class="tab-icon" aria-hidden="true">🎭</span>
+          <span class="tab-label">3. Two Truths &amp; One Lie</span>
+        </button>
+      </nav>
+
+      <div class="nav-controls">
+        <button
+          type="button"
+          id="sound-toggle-btn"
+          class="icon-pill-btn"
+          aria-pressed="true"
+          title="Toggle sound effects"
+        >
+          <span id="sound-toggle-icon" aria-hidden="true">🔊</span>
+          <span id="sound-toggle-label">SFX On</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="main-container">
+
+    <!-- =========================================================
+         MODE 1: WORD ORDER DETECTIVE (SPOT THE TRAP!)
+         ========================================================= -->
+    <section
+      id="panel-detective"
+      class="game-panel active"
+      role="tabpanel"
+      aria-labelledby="tab-detective"
+    >
+      <!-- Mode Header & Stats -->
+      <div class="panel-header-row">
+        <div>
+          <span class="mode-eyebrow">Mode 1 • Grammar Mission</span>
+          <h1 class="panel-title">🕵️ Word Order Detective <span class="title-accent">(Spot the Trap!)</span></h1>
+        </div>
+        <div class="stats-cluster">
+          <div class="stat-pill stat-score" aria-live="polite">
+            <span class="stat-icon" aria-hidden="true">⭐</span>
+            <div>
+              <span class="stat-label">Score</span>
+              <strong id="detective-score" class="stat-value">0</strong>
+            </div>
+          </div>
+          <div class="stat-pill stat-streak" aria-live="polite">
+            <span class="stat-icon" aria-hidden="true">🔥</span>
+            <div>
+              <span class="stat-label">Streak</span>
+              <strong id="detective-streak" class="stat-value">0</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grammar Rule Cheat Sheet Banner -->
+      <div class="rule-banner" aria-label="Grammar Rules">
+        <div class="rule-item rule-order">
+          <span class="rule-badge">RULE 1</span>
+          <span><strong>Adverb BEFORE Verb</strong> (e.g., <em>always open</em>)</span>
+        </div>
+        <div class="rule-item rule-third">
+          <span class="rule-badge badge-amber">RULE 2</span>
+          <span><strong>He / She / It → Verb + -s</strong> (e.g., <em>She eat<u>s</u></em>)</span>
+        </div>
+        <div class="rule-meters">
+          <span class="freq-chip chip-always">100% always</span>
+          <span class="freq-chip chip-usually">80% usually</span>
+          <span class="freq-chip chip-never">0% never</span>
+        </div>
+      </div>
+
+      <!-- Level Navigator -->
+      <div class="level-nav-bar" id="detective-level-dots" aria-label="Select Level"></div>
+
+      <!-- Detective Game Card -->
+      <div class="card detective-card">
+        <div class="detective-card-top">
+          <div class="level-tag-group">
+            <span id="detective-level-badge" class="level-badge">Level 1 of 8</span>
+            <span id="detective-theme-badge" class="theme-badge">🎁 Presents</span>
+            <span id="detective-alert-badge" class="alert-badge hidden">🚨 3rd Person -S Alert!</span>
+          </div>
+          <div class="detective-top-actions">
+            <button type="button" id="detective-hint-btn" class="btn btn-soft-amber">
+              💡 Hint
+            </button>
+            <button type="button" id="detective-reset-btn" class="btn btn-soft-slate">
+              ↺ Reset Tiles
+            </button>
+          </div>
+        </div>
+
+        <!-- Trapped Sentence Display -->
+        <div class="trap-box">
+          <div class="trap-box-header">
+            <span class="trap-label">⚠️ SPOT THE TRAP!</span>
+            <button
+              type="button"
+              id="detective-trap-tts"
+              class="tts-btn tts-btn-sm"
+              title="Listen to the trapped sentence"
+            >
+              🔊 Listen
+            </button>
+          </div>
+          <p id="detective-trap-text" class="trap-sentence"></p>
+          <p id="detective-hint-text" class="hint-callout hidden"></p>
+        </div>
+
+        <!-- 3rd Person -S Special Fix Banner (shown on Level 6) -->
+        <div id="third-person-fix-box" class="third-person-box hidden">
+          <div class="third-person-header">
+            <span class="third-person-icon" aria-hidden="true">🚨</span>
+            <div>
+              <strong>3rd Person -S Alert!</strong>
+              <p>With <strong>She / He / It</strong>, the verb needs an <strong>-s</strong>! Click the verb below to fix it, then build the sentence:</p>
+            </div>
+          </div>
+          <div class="verb-fix-choices">
+            <button type="button" id="verb-choice-wrong" class="verb-choice-btn">
+              eat <span class="verb-tag">missing -s</span>
+            </button>
+            <span class="verb-arrow" aria-hidden="true">➡️</span>
+            <button type="button" id="verb-choice-right" class="verb-choice-btn verb-choice-target">
+              eat<span class="s-highlight">s</span> <span class="verb-tag">+s for She!</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Answer Drop Zone -->
+        <div class="zone-wrapper">
+          <div class="zone-label">
+            <span>✅ Your Fixed Sentence</span>
+            <span class="zone-sublabel">Click tiles below in the right order (click a placed tile to remove it)</span>
+          </div>
+          <div id="detective-answer-zone" class="tile-zone answer-zone" aria-label="Answer sentence area">
+            <span class="zone-placeholder">Click the word tiles below to build the correct sentence...</span>
+          </div>
+        </div>
+
+        <!-- Word Bank -->
+        <div class="zone-wrapper">
+          <div class="zone-label">
+            <span>🧩 Word Tiles</span>
+          </div>
+          <div id="detective-bank-zone" class="tile-zone bank-zone" aria-label="Available word tiles"></div>
+        </div>
+
+        <!-- Feedback & Check Controls -->
+        <div class="detective-footer">
+          <div id="detective-feedback" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+
+          <div class="detective-action-row">
+            <button type="button" id="detective-check-btn" class="btn btn-primary btn-lg">
+              🔍 Check Sentence
+            </button>
+            <button type="button" id="detective-solved-tts" class="btn btn-tts-big hidden">
+              🔊 Listen to Correct Sentence
+            </button>
+            <button type="button" id="detective-next-btn" class="btn btn-success btn-lg hidden">
+              Next Level ➡️
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODE 2: ECUADORIAN HOLIDAY TALK SHOW SPINNER
+         ========================================================= -->
+    <section
+      id="panel-spinner"
+      class="game-panel"
+      role="tabpanel"
+      aria-labelledby="tab-spinner"
+    >
+      <div class="panel-header-row">
+        <div>
+          <span class="mode-eyebrow">Mode 2 • Speaking Practice</span>
+          <h1 class="panel-title">🎡 Ecuadorian Holiday Talk Show Spinner</h1>
+        </div>
+        <button type="button" id="spin-both-btn" class="btn btn-primary btn-xl pulse-glow">
+          🎲 SPIN BOTH WHEELS!
+        </button>
+      </div>
+
+      <!-- Two Wheels Side-by-Side -->
+      <div class="wheels-grid">
+        <!-- Wheel 1: Holiday -->
+        <div class="card wheel-card">
+          <div class="wheel-card-header">
+            <h2 class="wheel-title">🎊 Wheel 1: Holiday</h2>
+            <button type="button" id="spin-holiday-btn" class="btn btn-soft-blue btn-sm">
+              Spin Holiday
+            </button>
+          </div>
+          <div class="wheel-stage">
+            <div class="wheel-pointer" aria-hidden="true">▼</div>
+            <canvas id="holiday-wheel-canvas" width="320" height="320" aria-label="Holiday spinner wheel"></canvas>
+          </div>
+          <div class="wheel-result-pill" id="holiday-result-pill">
+            <span class="result-emoji" id="holiday-result-emoji">🎄</span>
+            <div class="result-info">
+              <strong id="holiday-result-name">Spin to pick a holiday!</strong>
+              <span id="holiday-result-phonetic" class="phonetic-tag hidden"></span>
+            </div>
+            <button
+              type="button"
+              id="holiday-result-tts"
+              class="tts-btn tts-btn-sm hidden"
+              title="Listen to holiday pronunciation"
+            >
+              🔊 Listen
+            </button>
+          </div>
+        </div>
+
+        <!-- Wheel 2: Frequency Meter -->
+        <div class="card wheel-card">
+          <div class="wheel-card-header">
+            <h2 class="wheel-title">📊 Wheel 2: Frequency Meter</h2>
+            <button type="button" id="spin-freq-btn" class="btn btn-soft-blue btn-sm">
+              Spin Frequency
+            </button>
+          </div>
+          <div class="wheel-stage">
+            <div class="wheel-pointer" aria-hidden="true">▼</div>
+            <canvas id="freq-wheel-canvas" width="320" height="320" aria-label="Frequency meter spinner wheel"></canvas>
+          </div>
+          <div class="wheel-result-pill" id="freq-result-pill">
+            <span class="result-emoji" id="freq-result-emoji">📊</span>
+            <div class="result-info">
+              <strong id="freq-result-name">Spin to pick frequency!</strong>
+              <span id="freq-result-sub" class="phonetic-tag hidden"></span>
+            </div>
+            <button
+              type="button"
+              id="freq-result-tts"
+              class="tts-btn tts-btn-sm hidden"
+              title="Listen to frequency adverb"
+            >
+              🔊 Listen
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conversation Flow Card + 20-Second Speaking Timer -->
+      <div class="card talk-show-card" id="talk-show-card">
+        <div class="talk-show-grid">
+          <!-- Conversation Prompts -->
+          <div class="conversation-flow">
+            <div class="flow-header">
+              <span class="flow-badge">🎙️ LIVE TALK SHOW CONVERSATION FLOW</span>
+              <span id="flow-combo-badge" class="combo-badge hidden"></span>
+            </div>
+
+            <div class="flow-step flow-question">
+              <div class="flow-step-top">
+                <span class="step-tag tag-blue">1. HOST QUESTION</span>
+                <button type="button" id="flow-q-tts" class="tts-btn tts-btn-sm" title="Listen to question">
+                  🔊 Listen
+                </button>
+              </div>
+              <p id="flow-question-text" class="flow-big-text">
+                How does your family celebrate <span class="blank-pill">[Holiday]</span>?
+              </p>
+            </div>
+
+            <div class="flow-step flow-starter">
+              <div class="flow-step-top">
+                <span class="step-tag tag-green">2. STUDENT STARTER FRAME</span>
+                <button type="button" id="flow-starter-tts" class="tts-btn tts-btn-sm" title="Listen to starter frame">
+                  🔊 Listen
+                </button>
+              </div>
+              <p id="flow-starter-text" class="flow-big-text">
+                We <span class="blank-pill">[adverb]</span> <span class="blank-line">______</span> on <span class="blank-pill">[Holiday]</span>!
+              </p>
+            </div>
+
+            <div class="flow-step flow-followup">
+              <div class="flow-step-top">
+                <span class="step-tag tag-purple">3. FOLLOW-UP</span>
+                <button type="button" id="flow-followup-tts" class="tts-btn tts-btn-sm" title="Listen to follow-up question">
+                  🔊 Listen
+                </button>
+              </div>
+              <p id="flow-followup-text" class="flow-big-text">
+                What do you usually eat or do?
+              </p>
+            </div>
+          </div>
+
+          <!-- 20-Second Visual Countdown Timer -->
+          <div class="timer-panel">
+            <span class="timer-eyebrow">⏱️ SPEAKING TURN TIMER</span>
+            <div class="timer-ring-wrap">
+              <svg class="timer-svg" viewBox="0 0 140 140" aria-hidden="true">
+                <circle class="timer-track" cx="70" cy="70" r="58" />
+                <circle id="timer-progress-circle" class="timer-progress" cx="70" cy="70" r="58" />
+              </svg>
+              <div class="timer-center-text">
+                <span id="timer-seconds" class="timer-number">20</span>
+                <span class="timer-unit">seconds</span>
+              </div>
+            </div>
+            <p id="timer-status-msg" class="timer-status">Ready to speak!</p>
+            <div class="timer-controls">
+              <button type="button" id="timer-start-btn" class="btn btn-success">
+                ▶ Start 20s
+              </button>
+              <button type="button" id="timer-reset-btn" class="btn btn-soft-slate">
+                ↺ Reset
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODE 3: TWO HOLIDAY TRUTHS & ONE LIE
+         ========================================================= -->
+    <section
+      id="panel-truths"
+      class="game-panel"
+      role="tabpanel"
+      aria-labelledby="tab-truths"
+    >
+      <div class="panel-header-row">
+        <div>
+          <span class="mode-eyebrow">Mode 3 • Class Guessing Game</span>
+          <h1 class="panel-title">🎭 Two Holiday Truths &amp; One Lie</h1>
+        </div>
+        <div class="truths-header-actions">
+          <button type="button" id="custom-round-open-btn" class="btn btn-purple">
+            ✏️ Custom Round
+          </button>
+        </div>
+      </div>
+
+      <!-- Round Selector Bar -->
+      <div class="rounds-bar">
+        <div class="rounds-pills" id="truths-round-pills" aria-label="Select Round"></div>
+        <div class="vote-summary-bar">
+          <span>🗳️ Total Chat Votes: <strong id="total-votes-count">0</strong></span>
+          <button type="button" id="reset-votes-btn" class="btn btn-soft-slate btn-sm">
+            Clear Votes
+          </button>
+        </div>
+      </div>
+
+      <!-- Current Round Banner -->
+      <div class="round-banner">
+        <div>
+          <span id="truths-round-tag" class="level-badge">Round 1 of 4</span>
+          <h2 id="truths-round-title" class="round-title">Ecuadorian Celebrations</h2>
+        </div>
+        <p class="round-instruction">
+          Read all 3 sentences aloud. Tally student votes from the chat, then reveal the LIE!
+        </p>
+      </div>
+
+      <!-- 3 Statement Cards -->
+      <div class="truths-cards-grid" id="truths-cards-grid">
+        <!-- Populated dynamically by app.js -->
+      </div>
+
+      <!-- Reveal Controls -->
+      <div class="truths-footer-bar">
+        <button type="button" id="reveal-lie-btn" class="btn btn-danger btn-xl">
+          🔍 Reveal the Lie!
+        </button>
+        <button type="button" id="next-truths-round-btn" class="btn btn-primary btn-lg">
+          Next Round ➡️
+        </button>
+      </div>
+
+      <!-- Reveal Explanation Callout -->
+      <div id="truths-reveal-note" class="reveal-note hidden" role="status" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       PERSISTENT FLOATING SURVIVAL PHRASE BUTTON & POPOVER
+       ========================================================= -->
+  <div class="survival-widget" id="survival-widget">
+    <div id="survival-callout" class="survival-callout hidden" role="region" aria-label="Survival Phrase Guide">
+      <div class="survival-callout-header">
+        <span class="survival-badge">🌟 CLASSROOM SURVIVAL PHRASE</span>
+        <button type="button" id="survival-close-btn" class="survival-close" aria-label="Close phonetic guide">
+          ✕
+        </button>
+      </div>
+      <p class="survival-english">"Can I ask a question?"</p>
+      <div class="survival-phonetic-box">
+        <span class="phonetic-label">Pronunciation Guide:</span>
+        <strong class="survival-phonetic">"kan ái ásk a KUÉS-chon?"</strong>
+      </div>
+      <button type="button" id="survival-replay-btn" class="btn btn-primary btn-sm survival-replay">
+        🔊 Play Pronunciation Again
+      </button>
+    </div>
+
+    <button
+      type="button"
+      id="survival-fab"
+      class="survival-fab"
+      aria-expanded="false"
+      aria-controls="survival-callout"
+    >
+      <span class="fab-icon" aria-hidden="true">🙋</span>
+      <span class="fab-text">Survival Phrase: Can I ask a question?</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       CUSTOM ROUND MODAL (<dialog>) FOR MODE 3
+       ========================================================= -->
+  <dialog id="custom-round-dialog" class="custom-dialog" aria-labelledby="custom-dialog-title">
+    <form id="custom-round-form" method="dialog" class="custom-dialog-form">
+      <div class="dialog-header">
+        <div>
+          <span class="mode-eyebrow">Teacher Live Tool</span>
+          <h2 id="custom-dialog-title">✏️ Create a Custom Student Round</h2>
+        </div>
+        <button type="button" id="custom-dialog-close" class="survival-close" aria-label="Close modal">
+          ✕
+        </button>
+      </div>
+
+      <p class="dialog-subtitle">
+        Type a student's 3 sentences live during class and choose which statement is the secret lie.
+      </p>
+
+      <div class="form-group">
+        <label for="custom-round-name">Round / Student Name (Optional)</label>
+        <input
+          type="text"
+          id="custom-round-name"
+          placeholder="e.g., Sofia's Holiday Round"
+          maxlength="50"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="custom-stmt-1">
+          <span class="freq-chip chip-always">1. Always</span> Sentence
+        </label>
+        <input
+          type="text"
+          id="custom-stmt-1"
+          placeholder="We always..."
+          required
+          maxlength="140"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="custom-stmt-2">
+          <span class="freq-chip chip-usually">2. Usually</span> Sentence
+        </label>
+        <input
+          type="text"
+          id="custom-stmt-2"
+          placeholder="We usually..."
+          required
+          maxlength="140"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="custom-stmt-3">
+          <span class="freq-chip chip-never">3. Never</span> Sentence
+        </label>
+        <input
+          type="text"
+          id="custom-stmt-3"
+          placeholder="I never..."
+          required
+          maxlength="140"
+        />
+      </div>
+
+      <fieldset class="lie-selector-fieldset">
+        <legend>🤫 Which statement is the LIE?</legend>
+        <div class="lie-radio-row">
+          <label class="lie-radio-pill">
+            <input type="radio" name="custom-lie-index" value="0" />
+            <span>1. Always</span>
+          </label>
+          <label class="lie-radio-pill">
+            <input type="radio" name="custom-lie-index" value="1" />
+            <span>2. Usually</span>
+          </label>
+          <label class="lie-radio-pill">
+            <input type="radio" name="custom-lie-index" value="2" checked />
+            <span>3. Never</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="dialog-actions">
+        <button type="button" id="custom-dialog-cancel" class="btn btn-soft-slate">
+          Cancel
+        </button>
+        <button type="submit" class="btn btn-primary">
+          🚀 Start Custom Round
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
